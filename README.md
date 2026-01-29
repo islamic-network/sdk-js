@@ -9,11 +9,11 @@ Supported APIs:
 ## Installation
 
 ```bash
-npm install @islamic-network/sdk
+npm install @islamicnetwork/sdk
 # or
-pnpm add @islamic-network/sdk
+pnpm add @islamicnetwork/sdk
 # or
-yarn add @islamic-network/sdk
+yarn add @islamicnetwork/sdk
 ```
 
 ## Usage
