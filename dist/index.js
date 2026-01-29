@@ -1,0 +1,1954 @@
+var __defProp = Object.defineProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+
+// src/utils/http.ts
+var normalizeValue = (value) => {
+  if (typeof value === "boolean") {
+    return value ? "1" : "0";
+  }
+  return String(value);
+};
+var buildUrl = (baseUrl, path, query = {}) => {
+  const trimmedBase = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+  const trimmedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = new URL(`${trimmedBase}${trimmedPath}`);
+  for (const [key, value] of Object.entries(query)) {
+    if (value === null || value === void 0) {
+      continue;
+    }
+    url.searchParams.set(key, normalizeValue(value));
+  }
+  return url.toString();
+};
+
+// src/http/types.ts
+var ApiException = class _ApiException extends Error {
+  constructor(message, statusCode, error = null) {
+    super(message);
+    this.statusCode = statusCode;
+    this.error = error;
+  }
+  static async fromResponse(response) {
+    const statusCode = response.status;
+    let error = null;
+    try {
+      const payload = await response.json();
+      if (payload && typeof payload === "object" && typeof payload.code === "number" && typeof payload.status === "string") {
+        const data = typeof payload.data === "string" || payload.data === null || typeof payload.data === "object" ? payload.data : null;
+        error = { code: payload.code, status: payload.status, data };
+      }
+    } catch {
+      error = null;
+    }
+    const message = error?.status ?? "API request failed";
+    return new _ApiException(message, statusCode, error);
+  }
+};
+
+// src/http/http-client.ts
+var _HttpClient = class _HttpClient {
+  constructor(config) {
+    this.baseUrl = config.baseUrl;
+    this.defaultHeaders = config.defaultHeaders ?? {};
+    this.defaultQuery = config.defaultQuery ?? {};
+    this.timeoutMs = config.timeoutMs ?? null;
+    this.userAgent = config.userAgent ?? null;
+    if (config.fetch) {
+      this.fetchImpl = config.fetch;
+    } else if (typeof fetch !== "undefined") {
+      this.fetchImpl = fetch.bind(globalThis);
+    } else {
+      throw new Error("Global fetch is not available. Provide a fetch implementation.");
+    }
+  }
+  async getJson(path, query = {}, headers = {}) {
+    const response = await this.sendWithRetry(path, query, headers);
+    if (!response.ok) {
+      throw await ApiException.fromResponse(response);
+    }
+    const payload = await response.json();
+    if (payload === null || typeof payload !== "object") {
+      throw new ApiException("Expected JSON response body", response.status, null);
+    }
+    return payload;
+  }
+  async getBinary(path, query = {}, headers = {}) {
+    const response = await this.sendWithRetry(path, query, headers);
+    if (!response.ok) {
+      throw await ApiException.fromResponse(response);
+    }
+    const contentType = response.headers.get("Content-Type") ?? "application/octet-stream";
+    const buffer = new Uint8Array(await response.arrayBuffer());
+    return { contentType, body: buffer };
+  }
+  mergeQuery(query) {
+    return { ...this.defaultQuery, ...query };
+  }
+  mergeHeaders(headers) {
+    const merged = { ...this.defaultHeaders, ...headers };
+    if (this.userAgent) {
+      merged["User-Agent"] = this.userAgent;
+    }
+    return merged;
+  }
+  async sendWithRetry(path, query, headers) {
+    const url = buildUrl(this.baseUrl, path, this.mergeQuery(query));
+    const mergedHeaders = this.mergeHeaders(headers);
+    let attempt = 0;
+    while (true) {
+      attempt += 1;
+      let controller = null;
+      let timeoutId = null;
+      if (this.timeoutMs !== null && typeof AbortController !== "undefined") {
+        controller = new AbortController();
+        timeoutId = setTimeout(() => controller?.abort(), this.timeoutMs);
+      }
+      try {
+        const requestInit = {
+          method: "GET",
+          headers: mergedHeaders
+        };
+        if (controller) {
+          requestInit.signal = controller.signal;
+        }
+        const response = await this.fetchImpl(url, requestInit);
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+        }
+        if (response.status === 429 && attempt < _HttpClient.MAX_ATTEMPTS) {
+          await this.delay(1e3);
+          continue;
+        }
+        return response;
+      } catch (error) {
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+        }
+        if (attempt < _HttpClient.MAX_ATTEMPTS) {
+          await this.delay(1e3);
+          continue;
+        }
+        throw error;
+      }
+    }
+  }
+  delay(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+};
+_HttpClient.MAX_ATTEMPTS = 2;
+var HttpClient = _HttpClient;
+
+// src/aladhan/asma-al-husna-client.ts
+var AsmaAlHusnaClient = class {
+  constructor(http) {
+    this.http = http;
+  }
+  all(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  byNumber(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+};
+
+// src/aladhan/islamic-calendar-client.ts
+var IslamicCalendarClient = class {
+  constructor(http) {
+    this.http = http;
+  }
+  gToHCalendar(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hToGCalendar(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  gToH(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hToG(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  nextHijriHoliday(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  currentIslamicYear(acceptEncoding) {
+    return this.http.getJson("/currentIslamicYear", {}, this.encodingHeader(acceptEncoding));
+  }
+  currentIslamicMonth(acceptEncoding) {
+    return this.http.getJson("/currentIslamicMonth", {}, this.encodingHeader(acceptEncoding));
+  }
+  islamicYearFromGregorianForRamadan(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  hijriHolidays(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  specialDays(acceptEncoding) {
+    return this.http.getJson("/specialDays", {}, this.encodingHeader(acceptEncoding));
+  }
+  islamicMonths(acceptEncoding) {
+    return this.http.getJson("/islamicMonths", {}, this.encodingHeader(acceptEncoding));
+  }
+  islamicHolidaysByHijriYear(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  methods(acceptEncoding) {
+    return this.http.getJson("/islamicCalendar/methods", {}, this.encodingHeader(acceptEncoding));
+  }
+  encodingHeader(encoding) {
+    if (!encoding) {
+      return {};
+    }
+    return { "Accept-Encoding": encoding };
+  }
+};
+
+// src/aladhan/prayer-times-client.ts
+var PrayerTimesClient = class {
+  constructor(http) {
+    this.http = http;
+  }
+  dailyByCoordinates(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  dailyByAddress(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  dailyByCity(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  nextPrayerByCoordinates(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  nextPrayerByAddress(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hijriCalendarByCoordinatesYear(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hijriCalendarByCoordinatesMonth(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  gregorianCalendarByCoordinatesYear(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  gregorianCalendarByCoordinatesMonth(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  calendarByCoordinatesDateRange(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hijriCalendarByAddressYear(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hijriCalendarByAddressMonth(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  gregorianCalendarByAddressYear(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  gregorianCalendarByAddressMonth(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  calendarByAddressDateRange(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hijriCalendarByCityYear(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hijriCalendarByCityMonth(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  gregorianCalendarByCityYear(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  gregorianCalendarByCityMonth(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  calendarByCityDateRange(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  methods() {
+    return this.http.getJson("/methods");
+  }
+};
+
+// src/aladhan/qibla-client.ts
+var QiblaClient = class {
+  constructor(http) {
+    this.http = http;
+  }
+  direction(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  async compass(request) {
+    return this.http.getBinary(request.path(), {}, request.toHeaders());
+  }
+};
+
+// src/aladhan/aladhan-client.ts
+var _AlAdhanClient = class _AlAdhanClient {
+  constructor(http) {
+    this.http = http;
+    this.prayerTimesClient = new PrayerTimesClient(this.http);
+    this.islamicCalendarClient = new IslamicCalendarClient(this.http);
+    this.qiblaClient = new QiblaClient(this.http);
+    this.asmaAlHusnaClient = new AsmaAlHusnaClient(this.http);
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _AlAdhanClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _AlAdhanClient(http);
+  }
+  prayerTimes() {
+    return this.prayerTimesClient;
+  }
+  islamicCalendar() {
+    return this.islamicCalendarClient;
+  }
+  qibla() {
+    return this.qiblaClient;
+  }
+  asmaAlHusna() {
+    return this.asmaAlHusnaClient;
+  }
+};
+_AlAdhanClient.DEFAULT_BASE_URL = "https://api.aladhan.com/v1";
+var AlAdhanClient = _AlAdhanClient;
+
+// src/alquran/alquran-client.ts
+var _AlQuranClient = class _AlQuranClient {
+  constructor(http) {
+    this.http = http;
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _AlQuranClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _AlQuranClient(http);
+  }
+  randomAyah(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  randomAyahByEdition(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  randomAyahByEditions(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  ayahByNumber(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  ayahByNumberEdition(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  ayahByNumberEditions(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  editions(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  editionTypes(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  editionsByType(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  editionFormats(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  editionsByFormat(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  editionLanguages(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  editionsByLanguage(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  hizbQuarter(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hizbQuarterByEdition(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  juz(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  juzByEdition(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  manzil(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  manzilByEdition(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  page(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  pageByEdition(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  ruku(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  rukuByEdition(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  meta(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  quran(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  quranByEdition(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  sajda(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  sajdaByEdition(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  search(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  searchBySurah(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  searchBySurahLanguage(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  surahList(request) {
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  surah(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  surahByEdition(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  surahByEditions(request) {
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+};
+_AlQuranClient.DEFAULT_BASE_URL = "https://api.alquran.cloud/v1";
+var AlQuranClient = _AlQuranClient;
+
+// src/aladhan/enums.ts
+var enums_exports = {};
+__export(enums_exports, {
+  CalendarMethod: () => CalendarMethod,
+  ContentEncoding: () => ContentEncoding,
+  LatitudeAdjustmentMethod: () => LatitudeAdjustmentMethod,
+  PrayerCalculationMethod: () => PrayerCalculationMethod,
+  PrayerMidnightMode: () => PrayerMidnightMode,
+  PrayerSchool: () => PrayerSchool,
+  PrayerShafaq: () => PrayerShafaq
+});
+var PrayerCalculationMethod = /* @__PURE__ */ ((PrayerCalculationMethod2) => {
+  PrayerCalculationMethod2[PrayerCalculationMethod2["JAFARI"] = 0] = "JAFARI";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["KARACHI"] = 1] = "KARACHI";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["ISNA"] = 2] = "ISNA";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["MWL"] = 3] = "MWL";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["UMM_AL_QURA"] = 4] = "UMM_AL_QURA";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["EGYPT"] = 5] = "EGYPT";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["METHOD_6"] = 6] = "METHOD_6";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["TEHRAN"] = 7] = "TEHRAN";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["GULF"] = 8] = "GULF";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["KUWAIT"] = 9] = "KUWAIT";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["QATAR"] = 10] = "QATAR";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["SINGAPORE"] = 11] = "SINGAPORE";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["FRANCE"] = 12] = "FRANCE";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["DIYANET"] = 13] = "DIYANET";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["RUSSIA"] = 14] = "RUSSIA";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["MOONSIGHTING"] = 15] = "MOONSIGHTING";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["DUBAI"] = 16] = "DUBAI";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["MALAYSIA"] = 17] = "MALAYSIA";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["TUNISIA"] = 18] = "TUNISIA";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["ALGERIA"] = 19] = "ALGERIA";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["INDONESIA"] = 20] = "INDONESIA";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["MOROCCO"] = 21] = "MOROCCO";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["LISBON"] = 22] = "LISBON";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["JORDAN"] = 23] = "JORDAN";
+  PrayerCalculationMethod2[PrayerCalculationMethod2["CUSTOM"] = 99] = "CUSTOM";
+  return PrayerCalculationMethod2;
+})(PrayerCalculationMethod || {});
+var PrayerShafaq = /* @__PURE__ */ ((PrayerShafaq2) => {
+  PrayerShafaq2["GENERAL"] = "general";
+  PrayerShafaq2["AHMER"] = "ahmer";
+  PrayerShafaq2["ABYAD"] = "abyad";
+  return PrayerShafaq2;
+})(PrayerShafaq || {});
+var PrayerSchool = /* @__PURE__ */ ((PrayerSchool2) => {
+  PrayerSchool2[PrayerSchool2["SHAFI"] = 0] = "SHAFI";
+  PrayerSchool2[PrayerSchool2["HANAFI"] = 1] = "HANAFI";
+  return PrayerSchool2;
+})(PrayerSchool || {});
+var PrayerMidnightMode = /* @__PURE__ */ ((PrayerMidnightMode2) => {
+  PrayerMidnightMode2[PrayerMidnightMode2["STANDARD"] = 0] = "STANDARD";
+  PrayerMidnightMode2[PrayerMidnightMode2["JAFARI"] = 1] = "JAFARI";
+  return PrayerMidnightMode2;
+})(PrayerMidnightMode || {});
+var LatitudeAdjustmentMethod = /* @__PURE__ */ ((LatitudeAdjustmentMethod2) => {
+  LatitudeAdjustmentMethod2[LatitudeAdjustmentMethod2["MIDDLE_OF_THE_NIGHT"] = 1] = "MIDDLE_OF_THE_NIGHT";
+  LatitudeAdjustmentMethod2[LatitudeAdjustmentMethod2["ONE_SEVENTH"] = 2] = "ONE_SEVENTH";
+  LatitudeAdjustmentMethod2[LatitudeAdjustmentMethod2["ANGLE_BASED"] = 3] = "ANGLE_BASED";
+  return LatitudeAdjustmentMethod2;
+})(LatitudeAdjustmentMethod || {});
+var CalendarMethod = /* @__PURE__ */ ((CalendarMethod2) => {
+  CalendarMethod2["HJCOSA"] = "HJCoSA";
+  CalendarMethod2["UAQ"] = "UAQ";
+  CalendarMethod2["DIYANET"] = "DIYANET";
+  CalendarMethod2["MATHEMATICAL"] = "MATHEMATICAL";
+  return CalendarMethod2;
+})(CalendarMethod || {});
+var ContentEncoding = /* @__PURE__ */ ((ContentEncoding3) => {
+  ContentEncoding3["GZIP"] = "gzip";
+  ContentEncoding3["ZSTD"] = "zstd";
+  return ContentEncoding3;
+})(ContentEncoding || {});
+
+// src/aladhan/requests.ts
+var requests_exports = {};
+__export(requests_exports, {
+  AsmaAlHusnaAllRequest: () => AsmaAlHusnaAllRequest,
+  AsmaAlHusnaByNumberRequest: () => AsmaAlHusnaByNumberRequest,
+  CalendarByAddressDateRangeRequest: () => CalendarByAddressDateRangeRequest,
+  CalendarByCityDateRangeRequest: () => CalendarByCityDateRangeRequest,
+  CalendarByCoordinatesDateRangeRequest: () => CalendarByCoordinatesDateRangeRequest,
+  CalendarOptions: () => CalendarOptions,
+  DailyPrayerTimesByAddressRequest: () => DailyPrayerTimesByAddressRequest,
+  DailyPrayerTimesByCityRequest: () => DailyPrayerTimesByCityRequest,
+  DailyPrayerTimesByCoordinatesRequest: () => DailyPrayerTimesByCoordinatesRequest,
+  GToHCalendarRequest: () => GToHCalendarRequest,
+  GToHRequest: () => GToHRequest,
+  GregorianCalendarByAddressMonthRequest: () => GregorianCalendarByAddressMonthRequest,
+  GregorianCalendarByAddressYearRequest: () => GregorianCalendarByAddressYearRequest,
+  GregorianCalendarByCityMonthRequest: () => GregorianCalendarByCityMonthRequest,
+  GregorianCalendarByCityYearRequest: () => GregorianCalendarByCityYearRequest,
+  GregorianCalendarByCoordinatesMonthRequest: () => GregorianCalendarByCoordinatesMonthRequest,
+  GregorianCalendarByCoordinatesYearRequest: () => GregorianCalendarByCoordinatesYearRequest,
+  HToGCalendarRequest: () => HToGCalendarRequest,
+  HToGRequest: () => HToGRequest,
+  HijriCalendarByAddressMonthRequest: () => HijriCalendarByAddressMonthRequest,
+  HijriCalendarByAddressYearRequest: () => HijriCalendarByAddressYearRequest,
+  HijriCalendarByCityMonthRequest: () => HijriCalendarByCityMonthRequest,
+  HijriCalendarByCityYearRequest: () => HijriCalendarByCityYearRequest,
+  HijriCalendarByCoordinatesMonthRequest: () => HijriCalendarByCoordinatesMonthRequest,
+  HijriCalendarByCoordinatesYearRequest: () => HijriCalendarByCoordinatesYearRequest,
+  HijriHolidaysRequest: () => HijriHolidaysRequest,
+  IslamicHolidaysByHijriYearRequest: () => IslamicHolidaysByHijriYearRequest,
+  IslamicYearFromGregorianForRamadanRequest: () => IslamicYearFromGregorianForRamadanRequest,
+  NextHijriHolidayRequest: () => NextHijriHolidayRequest,
+  NextPrayerByAddressRequest: () => NextPrayerByAddressRequest,
+  NextPrayerByCoordinatesRequest: () => NextPrayerByCoordinatesRequest,
+  PrayerTimesOptions: () => PrayerTimesOptions,
+  PrayerTimesTune: () => PrayerTimesTune,
+  QiblaCompassRequest: () => QiblaCompassRequest,
+  QiblaDirectionRequest: () => QiblaDirectionRequest
+});
+var PrayerTimesTune = class {
+  constructor(params) {
+    this.imsak = params.imsak;
+    this.fajr = params.fajr;
+    this.sunrise = params.sunrise;
+    this.dhuhr = params.dhuhr;
+    this.asr = params.asr;
+    this.maghrib = params.maghrib;
+    this.sunset = params.sunset;
+    this.isha = params.isha;
+    this.midnight = params.midnight;
+  }
+  toString() {
+    return [
+      this.imsak,
+      this.fajr,
+      this.sunrise,
+      this.dhuhr,
+      this.asr,
+      this.maghrib,
+      this.sunset,
+      this.isha,
+      this.midnight
+    ].join(",");
+  }
+};
+var PrayerTimesOptions = class {
+  constructor(params = {}) {
+    this.method = params.method ?? null;
+    this.shafaq = params.shafaq ?? null;
+    this.tune = params.tune ?? null;
+    this.school = params.school ?? null;
+    this.midnightMode = params.midnightMode ?? null;
+    this.timeZone = params.timeZone ?? null;
+    this.latitudeAdjustmentMethod = params.latitudeAdjustmentMethod ?? null;
+    this.calendarMethod = params.calendarMethod ?? null;
+    this.adjustment = params.adjustment ?? null;
+    this.iso8601 = params.iso8601 ?? null;
+    this.annual = params.annual ?? null;
+    this.x7xApiKey = params.x7xApiKey ?? null;
+    this.acceptEncoding = params.acceptEncoding ?? null;
+  }
+  toQuery() {
+    const query = {};
+    if (this.method !== null && this.method !== void 0) {
+      query.method = this.method;
+    }
+    if (this.shafaq !== null && this.shafaq !== void 0) {
+      query.shafaq = this.shafaq;
+    }
+    if (this.tune) {
+      query.tune = this.tune.toString();
+    }
+    if (this.school !== null && this.school !== void 0) {
+      query.school = this.school;
+    }
+    if (this.midnightMode !== null && this.midnightMode !== void 0) {
+      query.midnightMode = this.midnightMode;
+    }
+    if (this.timeZone) {
+      query.timezonestring = this.timeZone;
+    }
+    if (this.latitudeAdjustmentMethod !== null && this.latitudeAdjustmentMethod !== void 0) {
+      query.latitudeAdjustmentMethod = this.latitudeAdjustmentMethod;
+    }
+    if (this.calendarMethod !== null && this.calendarMethod !== void 0) {
+      query.calendarMethod = this.calendarMethod;
+    }
+    if (this.adjustment !== null && this.adjustment !== void 0) {
+      query.adjustment = this.adjustment;
+    }
+    if (this.iso8601 !== null && this.iso8601 !== void 0) {
+      query.iso8601 = this.iso8601;
+    }
+    if (this.annual !== null && this.annual !== void 0) {
+      query.annual = this.annual;
+    }
+    if (this.x7xApiKey) {
+      query.x7xapikey = this.x7xApiKey;
+    }
+    return query;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var CalendarOptions = class {
+  constructor(params = {}) {
+    this.calendarMethod = params.calendarMethod ?? null;
+    this.adjustment = params.adjustment ?? null;
+    this.acceptEncoding = params.acceptEncoding ?? null;
+  }
+  toQuery() {
+    const query = {};
+    if (this.calendarMethod !== null && this.calendarMethod !== void 0) {
+      query.calendarMethod = this.calendarMethod;
+    }
+    if (this.adjustment !== null && this.adjustment !== void 0) {
+      query.adjustment = this.adjustment;
+    }
+    return query;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var DailyPrayerTimesByCoordinatesRequest = class {
+  constructor(date, latitude, longitude, options = new PrayerTimesOptions()) {
+    this.date = date;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.options = options;
+  }
+  path() {
+    return `/timings/${this.date}`;
+  }
+  toQuery() {
+    return {
+      latitude: this.latitude,
+      longitude: this.longitude,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var DailyPrayerTimesByAddressRequest = class {
+  constructor(date, address, options = new PrayerTimesOptions()) {
+    this.date = date;
+    this.address = address;
+    this.options = options;
+  }
+  path() {
+    return `/timingsByAddress/${this.date}`;
+  }
+  toQuery() {
+    return {
+      address: this.address,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var DailyPrayerTimesByCityRequest = class {
+  constructor(date, city, country, state = null, options = new PrayerTimesOptions()) {
+    this.date = date;
+    this.city = city;
+    this.country = country;
+    this.state = state;
+    this.options = options;
+  }
+  path() {
+    return `/timingsByCity/${this.date}`;
+  }
+  toQuery() {
+    const query = {
+      city: this.city,
+      country: this.country
+    };
+    if (this.state) {
+      query.state = this.state;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var NextPrayerByCoordinatesRequest = class {
+  constructor(date, latitude, longitude, options = new PrayerTimesOptions()) {
+    this.date = date;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.options = options;
+  }
+  path() {
+    return `/nextPrayer/${this.date}`;
+  }
+  toQuery() {
+    return {
+      latitude: this.latitude,
+      longitude: this.longitude,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var NextPrayerByAddressRequest = class {
+  constructor(date, address, options = new PrayerTimesOptions()) {
+    this.date = date;
+    this.address = address;
+    this.options = options;
+  }
+  path() {
+    return `/nextPrayerByAddress/${this.date}`;
+  }
+  toQuery() {
+    return {
+      address: this.address,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var GregorianCalendarByCoordinatesYearRequest = class {
+  constructor(year, latitude, longitude, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.options = options;
+  }
+  path() {
+    return `/calendar/${this.year}`;
+  }
+  toQuery() {
+    return {
+      latitude: this.latitude,
+      longitude: this.longitude,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var GregorianCalendarByCoordinatesMonthRequest = class {
+  constructor(year, month, latitude, longitude, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.month = month;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.options = options;
+  }
+  path() {
+    return `/calendar/${this.year}/${this.month}`;
+  }
+  toQuery() {
+    return {
+      latitude: this.latitude,
+      longitude: this.longitude,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var CalendarByCoordinatesDateRangeRequest = class {
+  constructor(start, end, latitude, longitude, options = new PrayerTimesOptions()) {
+    this.start = start;
+    this.end = end;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.options = options;
+  }
+  path() {
+    return `/calendar/from/${this.start}/to/${this.end}`;
+  }
+  toQuery() {
+    return {
+      latitude: this.latitude,
+      longitude: this.longitude,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HijriCalendarByCoordinatesYearRequest = class {
+  constructor(year, latitude, longitude, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.options = options;
+  }
+  path() {
+    return `/hijriCalendar/${this.year}`;
+  }
+  toQuery() {
+    return {
+      latitude: this.latitude,
+      longitude: this.longitude,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HijriCalendarByCoordinatesMonthRequest = class {
+  constructor(year, month, latitude, longitude, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.month = month;
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.options = options;
+  }
+  path() {
+    return `/hijriCalendar/${this.year}/${this.month}`;
+  }
+  toQuery() {
+    return {
+      latitude: this.latitude,
+      longitude: this.longitude,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var GregorianCalendarByAddressYearRequest = class {
+  constructor(year, address, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.address = address;
+    this.options = options;
+  }
+  path() {
+    return `/calendarByAddress/${this.year}`;
+  }
+  toQuery() {
+    return {
+      address: this.address,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var GregorianCalendarByAddressMonthRequest = class {
+  constructor(year, month, address, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.month = month;
+    this.address = address;
+    this.options = options;
+  }
+  path() {
+    return `/calendarByAddress/${this.year}/${this.month}`;
+  }
+  toQuery() {
+    return {
+      address: this.address,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var CalendarByAddressDateRangeRequest = class {
+  constructor(start, end, address, options = new PrayerTimesOptions()) {
+    this.start = start;
+    this.end = end;
+    this.address = address;
+    this.options = options;
+  }
+  path() {
+    return `/calendarByAddress/from/${this.start}/to/${this.end}`;
+  }
+  toQuery() {
+    return {
+      address: this.address,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HijriCalendarByAddressYearRequest = class {
+  constructor(year, address, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.address = address;
+    this.options = options;
+  }
+  path() {
+    return `/hijriCalendarByAddress/${this.year}`;
+  }
+  toQuery() {
+    return {
+      address: this.address,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HijriCalendarByAddressMonthRequest = class {
+  constructor(year, month, address, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.month = month;
+    this.address = address;
+    this.options = options;
+  }
+  path() {
+    return `/hijriCalendarByAddress/${this.year}/${this.month}`;
+  }
+  toQuery() {
+    return {
+      address: this.address,
+      ...this.options.toQuery()
+    };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var GregorianCalendarByCityYearRequest = class {
+  constructor(year, city, country, state = null, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.city = city;
+    this.country = country;
+    this.state = state;
+    this.options = options;
+  }
+  path() {
+    return `/calendarByCity/${this.year}`;
+  }
+  toQuery() {
+    const query = {
+      city: this.city,
+      country: this.country
+    };
+    if (this.state) {
+      query.state = this.state;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var GregorianCalendarByCityMonthRequest = class {
+  constructor(year, month, city, country, state = null, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.month = month;
+    this.city = city;
+    this.country = country;
+    this.state = state;
+    this.options = options;
+  }
+  path() {
+    return `/calendarByCity/${this.year}/${this.month}`;
+  }
+  toQuery() {
+    const query = {
+      city: this.city,
+      country: this.country
+    };
+    if (this.state) {
+      query.state = this.state;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var CalendarByCityDateRangeRequest = class {
+  constructor(start, end, city, country, state = null, options = new PrayerTimesOptions()) {
+    this.start = start;
+    this.end = end;
+    this.city = city;
+    this.country = country;
+    this.state = state;
+    this.options = options;
+  }
+  path() {
+    return `/calendarByCity/from/${this.start}/to/${this.end}`;
+  }
+  toQuery() {
+    const query = {
+      city: this.city,
+      country: this.country
+    };
+    if (this.state) {
+      query.state = this.state;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HijriCalendarByCityYearRequest = class {
+  constructor(year, city, country, state = null, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.city = city;
+    this.country = country;
+    this.state = state;
+    this.options = options;
+  }
+  path() {
+    return `/hijriCalendarByCity/${this.year}`;
+  }
+  toQuery() {
+    const query = {
+      city: this.city,
+      country: this.country
+    };
+    if (this.state) {
+      query.state = this.state;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HijriCalendarByCityMonthRequest = class {
+  constructor(year, month, city, country, state = null, options = new PrayerTimesOptions()) {
+    this.year = year;
+    this.month = month;
+    this.city = city;
+    this.country = country;
+    this.state = state;
+    this.options = options;
+  }
+  path() {
+    return `/hijriCalendarByCity/${this.year}/${this.month}`;
+  }
+  toQuery() {
+    const query = {
+      city: this.city,
+      country: this.country
+    };
+    if (this.state) {
+      query.state = this.state;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var AsmaAlHusnaAllRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/asmaAlHusna";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var AsmaAlHusnaByNumberRequest = class {
+  constructor(numbers, acceptEncoding = null) {
+    if (numbers.length === 0) {
+      throw new Error("At least one number is required.");
+    }
+    for (const value of numbers) {
+      if (!Number.isInteger(value) || value < 1 || value > 99) {
+        throw new Error("Numbers must be integers between 1 and 99.");
+      }
+    }
+    this.numbers = [...numbers];
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/asmaAlHusna/${this.numbers.join(",")}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var QiblaDirectionRequest = class {
+  constructor(latitude, longitude, acceptEncoding = null) {
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/qibla/${this.latitude}/${this.longitude}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var QiblaCompassRequest = class {
+  constructor(latitude, longitude, acceptEncoding = null) {
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/qibla/${this.latitude}/${this.longitude}/compass`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var GToHCalendarRequest = class {
+  constructor(month, year, options = new CalendarOptions()) {
+    this.month = month;
+    this.year = year;
+    this.options = options;
+  }
+  path() {
+    return `/gToHCalendar/${this.month}/${this.year}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HToGCalendarRequest = class {
+  constructor(month, year, options = new CalendarOptions()) {
+    this.month = month;
+    this.year = year;
+    this.options = options;
+  }
+  path() {
+    return `/hToGCalendar/${this.month}/${this.year}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var GToHRequest = class {
+  constructor(date, options = new CalendarOptions()) {
+    this.date = date;
+    this.options = options;
+  }
+  path() {
+    return `/gToH/${this.date}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HToGRequest = class {
+  constructor(date, options = new CalendarOptions()) {
+    this.date = date;
+    this.options = options;
+  }
+  path() {
+    return `/hToG/${this.date}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var NextHijriHolidayRequest = class {
+  constructor(options = new CalendarOptions()) {
+    this.options = options;
+  }
+  path() {
+    return "/nextHijriHoliday";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var IslamicYearFromGregorianForRamadanRequest = class {
+  constructor(year, acceptEncoding = null) {
+    this.year = year;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/islamicYearFromGregorianForRamadan/${this.year}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var HijriHolidaysRequest = class {
+  constructor(day, month, acceptEncoding = null) {
+    this.day = day;
+    this.month = month;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/hijriHolidays/${this.day}/${this.month}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var IslamicHolidaysByHijriYearRequest = class {
+  constructor(year, options = new CalendarOptions()) {
+    this.year = year;
+    this.options = options;
+  }
+  path() {
+    return `/islamicHolidaysByHijriYear/${this.year}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/aladhan/types.ts
+var types_exports = {};
+
+// src/alquran/enums.ts
+var enums_exports2 = {};
+__export(enums_exports2, {
+  ContentEncoding: () => ContentEncoding2
+});
+var ContentEncoding2 = /* @__PURE__ */ ((ContentEncoding3) => {
+  ContentEncoding3["GZIP"] = "gzip";
+  ContentEncoding3["ZSTD"] = "zstd";
+  return ContentEncoding3;
+})(ContentEncoding2 || {});
+
+// src/alquran/requests.ts
+var requests_exports2 = {};
+__export(requests_exports2, {
+  AyahByNumberEditionRequest: () => AyahByNumberEditionRequest,
+  AyahByNumberEditionsRequest: () => AyahByNumberEditionsRequest,
+  AyahByNumberRequest: () => AyahByNumberRequest,
+  EditionFormatRequest: () => EditionFormatRequest,
+  EditionFormatsRequest: () => EditionFormatsRequest,
+  EditionLanguageRequest: () => EditionLanguageRequest,
+  EditionLanguagesRequest: () => EditionLanguagesRequest,
+  EditionListRequest: () => EditionListRequest,
+  EditionTypeRequest: () => EditionTypeRequest,
+  EditionTypesRequest: () => EditionTypesRequest,
+  HizbQuarterByEditionRequest: () => HizbQuarterByEditionRequest,
+  HizbQuarterRequest: () => HizbQuarterRequest,
+  JuzByEditionRequest: () => JuzByEditionRequest,
+  JuzRequest: () => JuzRequest,
+  ManzilByEditionRequest: () => ManzilByEditionRequest,
+  ManzilRequest: () => ManzilRequest,
+  MetaRequest: () => MetaRequest,
+  PageByEditionRequest: () => PageByEditionRequest,
+  PageRequest: () => PageRequest,
+  QuranByEditionRequest: () => QuranByEditionRequest,
+  QuranRequest: () => QuranRequest,
+  RandomAyahByEditionRequest: () => RandomAyahByEditionRequest,
+  RandomAyahByEditionsRequest: () => RandomAyahByEditionsRequest,
+  RandomAyahRequest: () => RandomAyahRequest,
+  RukuByEditionRequest: () => RukuByEditionRequest,
+  RukuRequest: () => RukuRequest,
+  SajdaByEditionRequest: () => SajdaByEditionRequest,
+  SajdaRequest: () => SajdaRequest,
+  SearchRequest: () => SearchRequest,
+  SearchSurahLanguageRequest: () => SearchSurahLanguageRequest,
+  SearchSurahRequest: () => SearchSurahRequest,
+  SectionOptions: () => SectionOptions,
+  SurahByEditionRequest: () => SurahByEditionRequest,
+  SurahByEditionsRequest: () => SurahByEditionsRequest,
+  SurahListRequest: () => SurahListRequest,
+  SurahRequest: () => SurahRequest
+});
+var SectionOptions = class {
+  constructor(params = {}) {
+    this.offset = params.offset ?? null;
+    this.limit = params.limit ?? null;
+    this.acceptEncoding = params.acceptEncoding ?? null;
+  }
+  toQuery() {
+    const query = {};
+    if (this.offset !== null && this.offset !== void 0) {
+      query.offset = this.offset;
+    }
+    if (this.limit !== null && this.limit !== void 0) {
+      query.limit = this.limit;
+    }
+    return query;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var RandomAyahRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/ayah/random";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var RandomAyahByEditionRequest = class {
+  constructor(edition, acceptEncoding = null) {
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/random/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var RandomAyahByEditionsRequest = class {
+  constructor(editions, acceptEncoding = null) {
+    if (editions.length === 0) {
+      throw new Error("At least one edition is required.");
+    }
+    this.editions = [...editions];
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/random/editions/${this.editions.join(",")}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var AyahByNumberRequest = class {
+  constructor(number, acceptEncoding = null) {
+    this.number = number;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/${this.number}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var AyahByNumberEditionRequest = class {
+  constructor(number, edition, acceptEncoding = null) {
+    this.number = number;
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/${this.number}/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var AyahByNumberEditionsRequest = class {
+  constructor(number, editions, acceptEncoding = null) {
+    this.number = number;
+    if (editions.length === 0) {
+      throw new Error("At least one edition is required.");
+    }
+    this.editions = [...editions];
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/${this.number}/editions/${this.editions.join(",")}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var EditionListRequest = class {
+  constructor(type = null, format = null, language = null, acceptEncoding = null) {
+    this.type = type;
+    this.format = format;
+    this.language = language;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition";
+  }
+  toQuery() {
+    const query = {};
+    if (this.type) {
+      query.type = this.type;
+    }
+    if (this.format) {
+      query.format = this.format;
+    }
+    if (this.language) {
+      query.language = this.language;
+    }
+    return query;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var EditionTypesRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition/type";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var EditionTypeRequest = class {
+  constructor(type, acceptEncoding = null) {
+    this.type = type;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/edition/type/${this.type}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var EditionFormatsRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition/format";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var EditionFormatRequest = class {
+  constructor(format, acceptEncoding = null) {
+    this.format = format;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/edition/format/${this.format}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var EditionLanguagesRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition/language";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var EditionLanguageRequest = class {
+  constructor(language, acceptEncoding = null) {
+    this.language = language;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/edition/language/${this.language}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var JuzRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/juz/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var JuzByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/juz/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var PageRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/page/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var PageByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/page/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HizbQuarterRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/hizbQuarter/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var HizbQuarterByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/hizbQuarter/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var RukuRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/ruku/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var RukuByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/ruku/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var ManzilRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/manzil/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var ManzilByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/manzil/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var MetaRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/meta";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var QuranRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/quran";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var QuranByEditionRequest = class {
+  constructor(edition, acceptEncoding = null) {
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/quran/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var SajdaRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/sajda";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var SajdaByEditionRequest = class {
+  constructor(edition, acceptEncoding = null) {
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/sajda/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var SearchRequest = class {
+  constructor(word, acceptEncoding = null) {
+    this.word = word;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/search/${this.word}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var SearchSurahRequest = class {
+  constructor(word, surah, acceptEncoding = null) {
+    this.word = word;
+    this.surah = surah;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/search/${this.word}/${this.surah}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var SearchSurahLanguageRequest = class {
+  constructor(word, surah, language, acceptEncoding = null) {
+    this.word = word;
+    this.surah = surah;
+    this.language = language;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/search/${this.word}/${this.surah}/${this.language}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var SurahListRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/surah";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+var SurahRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/surah/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var SurahByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/surah/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+var SurahByEditionsRequest = class {
+  constructor(number, editions, options = new SectionOptions()) {
+    this.number = number;
+    if (editions.length === 0) {
+      throw new Error("At least one edition is required.");
+    }
+    this.editions = [...editions];
+    this.options = options;
+  }
+  path() {
+    return `/surah/${this.number}/editions/${this.editions.join(",")}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/types.ts
+var types_exports2 = {};
+export {
+  AlAdhanClient,
+  enums_exports as AlAdhanEnums,
+  requests_exports as AlAdhanRequests,
+  types_exports as AlAdhanTypes,
+  AlQuranClient,
+  enums_exports2 as AlQuranEnums,
+  requests_exports2 as AlQuranRequests,
+  types_exports2 as AlQuranTypes,
+  ApiException
+};
+//# sourceMappingURL=index.js.map

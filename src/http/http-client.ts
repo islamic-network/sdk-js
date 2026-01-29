@@ -95,11 +95,16 @@ export class HttpClient {
       }
 
       try {
-        const response = await this.fetchImpl(url, {
+        const requestInit: RequestInit = {
           method: "GET",
-          headers: mergedHeaders,
-          signal: controller?.signal
-        });
+          headers: mergedHeaders
+        };
+
+        if (controller) {
+          requestInit.signal = controller.signal;
+        }
+
+        const response = await this.fetchImpl(url, requestInit);
 
         if (timeoutId) {
           clearTimeout(timeoutId);
