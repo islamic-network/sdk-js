@@ -6,15 +6,16 @@ interface ApiError {
     status: string;
     data: string | Record<string, unknown> | null;
 }
+interface BinaryResponse {
+    contentType: string;
+    body: Uint8Array;
+}
+
 declare class ApiException extends Error {
     readonly statusCode: number;
     readonly error: ApiError | null;
     constructor(message: string, statusCode: number, error?: ApiError | null);
     static fromResponse(response: Response): Promise<ApiException>;
-}
-interface BinaryResponse {
-    contentType: string;
-    body: Uint8Array;
 }
 
 interface HttpClientConfig {
@@ -263,44 +264,44 @@ interface PrayerMethodsResponse {
     data: Record<string, PrayerMethodDefinition>;
 }
 
-type types$1_AsmaAlHusnaListResponse = AsmaAlHusnaListResponse;
-type types$1_AsmaAlHusnaName = AsmaAlHusnaName;
-type types$1_AsmaAlHusnaTranslation = AsmaAlHusnaTranslation;
-type types$1_DateDesignation = DateDesignation;
-type types$1_GeoLocation = GeoLocation;
-type types$1_GregorianDate = GregorianDate;
-type types$1_HijriCalendarDate = HijriCalendarDate;
-type types$1_HijriCalendarListResponse = HijriCalendarListResponse;
-type types$1_HijriCalendarSingleResponse = HijriCalendarSingleResponse;
-type types$1_HijriDate = HijriDate;
-type types$1_HijriHolidayListResponse = HijriHolidayListResponse;
-type types$1_HijriNumericResponse = HijriNumericResponse;
-type types$1_IslamicCalendarMethod = IslamicCalendarMethod;
-type types$1_IslamicCalendarMethodsResponse = IslamicCalendarMethodsResponse;
-type types$1_IslamicMonth = IslamicMonth;
-type types$1_IslamicMonthsResponse = IslamicMonthsResponse;
-type types$1_Month = Month;
-type types$1_NextPrayerData = NextPrayerData;
-type types$1_NextPrayerResponse = NextPrayerResponse;
-type types$1_PrayerCalendarEntry = PrayerCalendarEntry;
-type types$1_PrayerCalendarMonthResponse = PrayerCalendarMonthResponse;
-type types$1_PrayerCalendarYearResponse = PrayerCalendarYearResponse;
-type types$1_PrayerDate = PrayerDate;
-type types$1_PrayerMeta = PrayerMeta;
-type types$1_PrayerMethod = PrayerMethod;
-type types$1_PrayerMethodDefinition = PrayerMethodDefinition;
-type types$1_PrayerMethodsResponse = PrayerMethodsResponse;
-type types$1_PrayerOffset = PrayerOffset;
-type types$1_PrayerTimesData = PrayerTimesData;
-type types$1_PrayerTimesResponse = PrayerTimesResponse;
-type types$1_PrayerTimings = PrayerTimings;
-type types$1_QiblaDirection = QiblaDirection;
-type types$1_QiblaDirectionResponse = QiblaDirectionResponse;
-type types$1_SpecialDay = SpecialDay;
-type types$1_SpecialDaysResponse = SpecialDaysResponse;
-type types$1_Weekday = Weekday;
-declare namespace types$1 {
-  export type { types$1_AsmaAlHusnaListResponse as AsmaAlHusnaListResponse, types$1_AsmaAlHusnaName as AsmaAlHusnaName, types$1_AsmaAlHusnaTranslation as AsmaAlHusnaTranslation, types$1_DateDesignation as DateDesignation, types$1_GeoLocation as GeoLocation, types$1_GregorianDate as GregorianDate, types$1_HijriCalendarDate as HijriCalendarDate, types$1_HijriCalendarListResponse as HijriCalendarListResponse, types$1_HijriCalendarSingleResponse as HijriCalendarSingleResponse, types$1_HijriDate as HijriDate, types$1_HijriHolidayListResponse as HijriHolidayListResponse, types$1_HijriNumericResponse as HijriNumericResponse, types$1_IslamicCalendarMethod as IslamicCalendarMethod, types$1_IslamicCalendarMethodsResponse as IslamicCalendarMethodsResponse, types$1_IslamicMonth as IslamicMonth, types$1_IslamicMonthsResponse as IslamicMonthsResponse, types$1_Month as Month, types$1_NextPrayerData as NextPrayerData, types$1_NextPrayerResponse as NextPrayerResponse, types$1_PrayerCalendarEntry as PrayerCalendarEntry, types$1_PrayerCalendarMonthResponse as PrayerCalendarMonthResponse, types$1_PrayerCalendarYearResponse as PrayerCalendarYearResponse, types$1_PrayerDate as PrayerDate, types$1_PrayerMeta as PrayerMeta, types$1_PrayerMethod as PrayerMethod, types$1_PrayerMethodDefinition as PrayerMethodDefinition, types$1_PrayerMethodsResponse as PrayerMethodsResponse, types$1_PrayerOffset as PrayerOffset, types$1_PrayerTimesData as PrayerTimesData, types$1_PrayerTimesResponse as PrayerTimesResponse, types$1_PrayerTimings as PrayerTimings, types$1_QiblaDirection as QiblaDirection, types$1_QiblaDirectionResponse as QiblaDirectionResponse, types$1_SpecialDay as SpecialDay, types$1_SpecialDaysResponse as SpecialDaysResponse, types$1_Weekday as Weekday };
+type types$3_AsmaAlHusnaListResponse = AsmaAlHusnaListResponse;
+type types$3_AsmaAlHusnaName = AsmaAlHusnaName;
+type types$3_AsmaAlHusnaTranslation = AsmaAlHusnaTranslation;
+type types$3_DateDesignation = DateDesignation;
+type types$3_GeoLocation = GeoLocation;
+type types$3_GregorianDate = GregorianDate;
+type types$3_HijriCalendarDate = HijriCalendarDate;
+type types$3_HijriCalendarListResponse = HijriCalendarListResponse;
+type types$3_HijriCalendarSingleResponse = HijriCalendarSingleResponse;
+type types$3_HijriDate = HijriDate;
+type types$3_HijriHolidayListResponse = HijriHolidayListResponse;
+type types$3_HijriNumericResponse = HijriNumericResponse;
+type types$3_IslamicCalendarMethod = IslamicCalendarMethod;
+type types$3_IslamicCalendarMethodsResponse = IslamicCalendarMethodsResponse;
+type types$3_IslamicMonth = IslamicMonth;
+type types$3_IslamicMonthsResponse = IslamicMonthsResponse;
+type types$3_Month = Month;
+type types$3_NextPrayerData = NextPrayerData;
+type types$3_NextPrayerResponse = NextPrayerResponse;
+type types$3_PrayerCalendarEntry = PrayerCalendarEntry;
+type types$3_PrayerCalendarMonthResponse = PrayerCalendarMonthResponse;
+type types$3_PrayerCalendarYearResponse = PrayerCalendarYearResponse;
+type types$3_PrayerDate = PrayerDate;
+type types$3_PrayerMeta = PrayerMeta;
+type types$3_PrayerMethod = PrayerMethod;
+type types$3_PrayerMethodDefinition = PrayerMethodDefinition;
+type types$3_PrayerMethodsResponse = PrayerMethodsResponse;
+type types$3_PrayerOffset = PrayerOffset;
+type types$3_PrayerTimesData = PrayerTimesData;
+type types$3_PrayerTimesResponse = PrayerTimesResponse;
+type types$3_PrayerTimings = PrayerTimings;
+type types$3_QiblaDirection = QiblaDirection;
+type types$3_QiblaDirectionResponse = QiblaDirectionResponse;
+type types$3_SpecialDay = SpecialDay;
+type types$3_SpecialDaysResponse = SpecialDaysResponse;
+type types$3_Weekday = Weekday;
+declare namespace types$3 {
+  export type { types$3_AsmaAlHusnaListResponse as AsmaAlHusnaListResponse, types$3_AsmaAlHusnaName as AsmaAlHusnaName, types$3_AsmaAlHusnaTranslation as AsmaAlHusnaTranslation, types$3_DateDesignation as DateDesignation, types$3_GeoLocation as GeoLocation, types$3_GregorianDate as GregorianDate, types$3_HijriCalendarDate as HijriCalendarDate, types$3_HijriCalendarListResponse as HijriCalendarListResponse, types$3_HijriCalendarSingleResponse as HijriCalendarSingleResponse, types$3_HijriDate as HijriDate, types$3_HijriHolidayListResponse as HijriHolidayListResponse, types$3_HijriNumericResponse as HijriNumericResponse, types$3_IslamicCalendarMethod as IslamicCalendarMethod, types$3_IslamicCalendarMethodsResponse as IslamicCalendarMethodsResponse, types$3_IslamicMonth as IslamicMonth, types$3_IslamicMonthsResponse as IslamicMonthsResponse, types$3_Month as Month, types$3_NextPrayerData as NextPrayerData, types$3_NextPrayerResponse as NextPrayerResponse, types$3_PrayerCalendarEntry as PrayerCalendarEntry, types$3_PrayerCalendarMonthResponse as PrayerCalendarMonthResponse, types$3_PrayerCalendarYearResponse as PrayerCalendarYearResponse, types$3_PrayerDate as PrayerDate, types$3_PrayerMeta as PrayerMeta, types$3_PrayerMethod as PrayerMethod, types$3_PrayerMethodDefinition as PrayerMethodDefinition, types$3_PrayerMethodsResponse as PrayerMethodsResponse, types$3_PrayerOffset as PrayerOffset, types$3_PrayerTimesData as PrayerTimesData, types$3_PrayerTimesResponse as PrayerTimesResponse, types$3_PrayerTimings as PrayerTimings, types$3_QiblaDirection as QiblaDirection, types$3_QiblaDirectionResponse as QiblaDirectionResponse, types$3_SpecialDay as SpecialDay, types$3_SpecialDaysResponse as SpecialDaysResponse, types$3_Weekday as Weekday };
 }
 
 declare enum PrayerCalculationMethod {
@@ -375,6 +376,21 @@ declare namespace enums$1 {
   export { enums$1_CalendarMethod as CalendarMethod, ContentEncoding$1 as ContentEncoding, enums$1_LatitudeAdjustmentMethod as LatitudeAdjustmentMethod, enums$1_PrayerCalculationMethod as PrayerCalculationMethod, enums$1_PrayerMidnightMode as PrayerMidnightMode, enums$1_PrayerSchool as PrayerSchool, enums$1_PrayerShafaq as PrayerShafaq };
 }
 
+declare class AsmaAlHusnaAllRequest {
+    readonly acceptEncoding?: ContentEncoding$1 | null;
+    constructor(acceptEncoding?: ContentEncoding$1 | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class AsmaAlHusnaByNumberRequest {
+    readonly numbers: number[];
+    readonly acceptEncoding?: ContentEncoding$1 | null;
+    constructor(numbers: number[], acceptEncoding?: ContentEncoding$1 | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
 declare class PrayerTimesTune {
     readonly imsak: number;
     readonly fajr: number;
@@ -398,6 +414,7 @@ declare class PrayerTimesTune {
     });
     toString(): string;
 }
+
 declare class PrayerTimesOptions {
     readonly method?: PrayerCalculationMethod | null;
     readonly shafaq?: PrayerShafaq | null;
@@ -430,139 +447,7 @@ declare class PrayerTimesOptions {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class CalendarOptions {
-    readonly calendarMethod?: CalendarMethod | null;
-    readonly adjustment?: number | null;
-    readonly acceptEncoding?: ContentEncoding$1 | null;
-    constructor(params?: {
-        calendarMethod?: CalendarMethod | null;
-        adjustment?: number | null;
-        acceptEncoding?: ContentEncoding$1 | null;
-    });
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class DailyPrayerTimesByCoordinatesRequest {
-    readonly date: string;
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly options: PrayerTimesOptions;
-    constructor(date: string, latitude: number, longitude: number, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class DailyPrayerTimesByAddressRequest {
-    readonly date: string;
-    readonly address: string;
-    readonly options: PrayerTimesOptions;
-    constructor(date: string, address: string, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class DailyPrayerTimesByCityRequest {
-    readonly date: string;
-    readonly city: string;
-    readonly country: string;
-    readonly state: string | null;
-    readonly options: PrayerTimesOptions;
-    constructor(date: string, city: string, country: string, state?: string | null, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class NextPrayerByCoordinatesRequest {
-    readonly date: string;
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly options: PrayerTimesOptions;
-    constructor(date: string, latitude: number, longitude: number, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class NextPrayerByAddressRequest {
-    readonly date: string;
-    readonly address: string;
-    readonly options: PrayerTimesOptions;
-    constructor(date: string, address: string, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class GregorianCalendarByCoordinatesYearRequest {
-    readonly year: number;
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class GregorianCalendarByCoordinatesMonthRequest {
-    readonly year: number;
-    readonly month: number;
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, month: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class CalendarByCoordinatesDateRangeRequest {
-    readonly start: string;
-    readonly end: string;
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly options: PrayerTimesOptions;
-    constructor(start: string, end: string, latitude: number, longitude: number, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class HijriCalendarByCoordinatesYearRequest {
-    readonly year: number;
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class HijriCalendarByCoordinatesMonthRequest {
-    readonly year: number;
-    readonly month: number;
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, month: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class GregorianCalendarByAddressYearRequest {
-    readonly year: number;
-    readonly address: string;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, address: string, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class GregorianCalendarByAddressMonthRequest {
-    readonly year: number;
-    readonly month: number;
-    readonly address: string;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, month: number, address: string, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
+
 declare class CalendarByAddressDateRangeRequest {
     readonly start: string;
     readonly end: string;
@@ -573,48 +458,7 @@ declare class CalendarByAddressDateRangeRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class HijriCalendarByAddressYearRequest {
-    readonly year: number;
-    readonly address: string;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, address: string, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class HijriCalendarByAddressMonthRequest {
-    readonly year: number;
-    readonly month: number;
-    readonly address: string;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, month: number, address: string, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class GregorianCalendarByCityYearRequest {
-    readonly year: number;
-    readonly city: string;
-    readonly country: string;
-    readonly state: string | null;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, city: string, country: string, state?: string | null, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class GregorianCalendarByCityMonthRequest {
-    readonly year: number;
-    readonly month: number;
-    readonly city: string;
-    readonly country: string;
-    readonly state: string | null;
-    readonly options: PrayerTimesOptions;
-    constructor(year: number, month: number, city: string, country: string, state?: string | null, options?: PrayerTimesOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
+
 declare class CalendarByCityDateRangeRequest {
     readonly start: string;
     readonly end: string;
@@ -627,7 +471,119 @@ declare class CalendarByCityDateRangeRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class HijriCalendarByCityYearRequest {
+
+declare class CalendarByCoordinatesDateRangeRequest {
+    readonly start: string;
+    readonly end: string;
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly options: PrayerTimesOptions;
+    constructor(start: string, end: string, latitude: number, longitude: number, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class CalendarOptions {
+    readonly calendarMethod?: CalendarMethod | null;
+    readonly adjustment?: number | null;
+    readonly acceptEncoding?: ContentEncoding$1 | null;
+    constructor(params?: {
+        calendarMethod?: CalendarMethod | null;
+        adjustment?: number | null;
+        acceptEncoding?: ContentEncoding$1 | null;
+    });
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class DailyPrayerTimesByAddressRequest {
+    readonly date: string;
+    readonly address: string;
+    readonly options: PrayerTimesOptions;
+    constructor(date: string, address: string, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class DailyPrayerTimesByCityRequest {
+    readonly date: string;
+    readonly city: string;
+    readonly country: string;
+    readonly state: string | null;
+    readonly options: PrayerTimesOptions;
+    constructor(date: string, city: string, country: string, state?: string | null, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class DailyPrayerTimesByCoordinatesRequest {
+    readonly date: string;
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly options: PrayerTimesOptions;
+    constructor(date: string, latitude: number, longitude: number, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class GToHCalendarRequest {
+    readonly month: number;
+    readonly year: number;
+    readonly options: CalendarOptions;
+    constructor(month: number, year: number, options?: CalendarOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class GToHRequest {
+    readonly date: string;
+    readonly options: CalendarOptions;
+    constructor(date: string, options?: CalendarOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class GregorianCalendarByAddressMonthRequest {
+    readonly year: number;
+    readonly month: number;
+    readonly address: string;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, month: number, address: string, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class GregorianCalendarByAddressYearRequest {
+    readonly year: number;
+    readonly address: string;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, address: string, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class GregorianCalendarByCityMonthRequest {
+    readonly year: number;
+    readonly month: number;
+    readonly city: string;
+    readonly country: string;
+    readonly state: string | null;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, month: number, city: string, country: string, state?: string | null, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class GregorianCalendarByCityYearRequest {
     readonly year: number;
     readonly city: string;
     readonly country: string;
@@ -638,6 +594,51 @@ declare class HijriCalendarByCityYearRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
+
+declare class GregorianCalendarByCoordinatesMonthRequest {
+    readonly year: number;
+    readonly month: number;
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, month: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class GregorianCalendarByCoordinatesYearRequest {
+    readonly year: number;
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class HijriCalendarByAddressMonthRequest {
+    readonly year: number;
+    readonly month: number;
+    readonly address: string;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, month: number, address: string, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class HijriCalendarByAddressYearRequest {
+    readonly year: number;
+    readonly address: string;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, address: string, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
 declare class HijriCalendarByCityMonthRequest {
     readonly year: number;
     readonly month: number;
@@ -650,44 +651,51 @@ declare class HijriCalendarByCityMonthRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class AsmaAlHusnaAllRequest {
-    readonly acceptEncoding?: ContentEncoding$1 | null;
-    constructor(acceptEncoding?: ContentEncoding$1 | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class AsmaAlHusnaByNumberRequest {
-    readonly numbers: number[];
-    readonly acceptEncoding?: ContentEncoding$1 | null;
-    constructor(numbers: number[], acceptEncoding?: ContentEncoding$1 | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class QiblaDirectionRequest {
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly acceptEncoding?: ContentEncoding$1 | null;
-    constructor(latitude: number, longitude: number, acceptEncoding?: ContentEncoding$1 | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class QiblaCompassRequest {
-    readonly latitude: number;
-    readonly longitude: number;
-    readonly acceptEncoding?: ContentEncoding$1 | null;
-    constructor(latitude: number, longitude: number, acceptEncoding?: ContentEncoding$1 | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class GToHCalendarRequest {
-    readonly month: number;
+
+declare class HijriCalendarByCityYearRequest {
     readonly year: number;
-    readonly options: CalendarOptions;
-    constructor(month: number, year: number, options?: CalendarOptions);
+    readonly city: string;
+    readonly country: string;
+    readonly state: string | null;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, city: string, country: string, state?: string | null, options?: PrayerTimesOptions);
     path(): string;
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
+
+declare class HijriCalendarByCoordinatesMonthRequest {
+    readonly year: number;
+    readonly month: number;
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, month: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class HijriCalendarByCoordinatesYearRequest {
+    readonly year: number;
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly options: PrayerTimesOptions;
+    constructor(year: number, latitude: number, longitude: number, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class HijriHolidaysRequest {
+    readonly day: number;
+    readonly month: number;
+    readonly acceptEncoding?: ContentEncoding$1 | null;
+    constructor(day: number, month: number, acceptEncoding?: ContentEncoding$1 | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
 declare class HToGCalendarRequest {
     readonly month: number;
     readonly year: number;
@@ -697,14 +705,7 @@ declare class HToGCalendarRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class GToHRequest {
-    readonly date: string;
-    readonly options: CalendarOptions;
-    constructor(date: string, options?: CalendarOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
+
 declare class HToGRequest {
     readonly date: string;
     readonly options: CalendarOptions;
@@ -713,28 +714,7 @@ declare class HToGRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class NextHijriHolidayRequest {
-    readonly options: CalendarOptions;
-    constructor(options?: CalendarOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class IslamicYearFromGregorianForRamadanRequest {
-    readonly year: number;
-    readonly acceptEncoding?: ContentEncoding$1 | null;
-    constructor(year: number, acceptEncoding?: ContentEncoding$1 | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class HijriHolidaysRequest {
-    readonly day: number;
-    readonly month: number;
-    readonly acceptEncoding?: ContentEncoding$1 | null;
-    constructor(day: number, month: number, acceptEncoding?: ContentEncoding$1 | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
+
 declare class IslamicHolidaysByHijriYearRequest {
     readonly year: number;
     readonly options: CalendarOptions;
@@ -744,78 +724,133 @@ declare class IslamicHolidaysByHijriYearRequest {
     toHeaders(): Record<string, string>;
 }
 
-type requests$1_AsmaAlHusnaAllRequest = AsmaAlHusnaAllRequest;
-declare const requests$1_AsmaAlHusnaAllRequest: typeof AsmaAlHusnaAllRequest;
-type requests$1_AsmaAlHusnaByNumberRequest = AsmaAlHusnaByNumberRequest;
-declare const requests$1_AsmaAlHusnaByNumberRequest: typeof AsmaAlHusnaByNumberRequest;
-type requests$1_CalendarByAddressDateRangeRequest = CalendarByAddressDateRangeRequest;
-declare const requests$1_CalendarByAddressDateRangeRequest: typeof CalendarByAddressDateRangeRequest;
-type requests$1_CalendarByCityDateRangeRequest = CalendarByCityDateRangeRequest;
-declare const requests$1_CalendarByCityDateRangeRequest: typeof CalendarByCityDateRangeRequest;
-type requests$1_CalendarByCoordinatesDateRangeRequest = CalendarByCoordinatesDateRangeRequest;
-declare const requests$1_CalendarByCoordinatesDateRangeRequest: typeof CalendarByCoordinatesDateRangeRequest;
-type requests$1_CalendarOptions = CalendarOptions;
-declare const requests$1_CalendarOptions: typeof CalendarOptions;
-type requests$1_DailyPrayerTimesByAddressRequest = DailyPrayerTimesByAddressRequest;
-declare const requests$1_DailyPrayerTimesByAddressRequest: typeof DailyPrayerTimesByAddressRequest;
-type requests$1_DailyPrayerTimesByCityRequest = DailyPrayerTimesByCityRequest;
-declare const requests$1_DailyPrayerTimesByCityRequest: typeof DailyPrayerTimesByCityRequest;
-type requests$1_DailyPrayerTimesByCoordinatesRequest = DailyPrayerTimesByCoordinatesRequest;
-declare const requests$1_DailyPrayerTimesByCoordinatesRequest: typeof DailyPrayerTimesByCoordinatesRequest;
-type requests$1_GToHCalendarRequest = GToHCalendarRequest;
-declare const requests$1_GToHCalendarRequest: typeof GToHCalendarRequest;
-type requests$1_GToHRequest = GToHRequest;
-declare const requests$1_GToHRequest: typeof GToHRequest;
-type requests$1_GregorianCalendarByAddressMonthRequest = GregorianCalendarByAddressMonthRequest;
-declare const requests$1_GregorianCalendarByAddressMonthRequest: typeof GregorianCalendarByAddressMonthRequest;
-type requests$1_GregorianCalendarByAddressYearRequest = GregorianCalendarByAddressYearRequest;
-declare const requests$1_GregorianCalendarByAddressYearRequest: typeof GregorianCalendarByAddressYearRequest;
-type requests$1_GregorianCalendarByCityMonthRequest = GregorianCalendarByCityMonthRequest;
-declare const requests$1_GregorianCalendarByCityMonthRequest: typeof GregorianCalendarByCityMonthRequest;
-type requests$1_GregorianCalendarByCityYearRequest = GregorianCalendarByCityYearRequest;
-declare const requests$1_GregorianCalendarByCityYearRequest: typeof GregorianCalendarByCityYearRequest;
-type requests$1_GregorianCalendarByCoordinatesMonthRequest = GregorianCalendarByCoordinatesMonthRequest;
-declare const requests$1_GregorianCalendarByCoordinatesMonthRequest: typeof GregorianCalendarByCoordinatesMonthRequest;
-type requests$1_GregorianCalendarByCoordinatesYearRequest = GregorianCalendarByCoordinatesYearRequest;
-declare const requests$1_GregorianCalendarByCoordinatesYearRequest: typeof GregorianCalendarByCoordinatesYearRequest;
-type requests$1_HToGCalendarRequest = HToGCalendarRequest;
-declare const requests$1_HToGCalendarRequest: typeof HToGCalendarRequest;
-type requests$1_HToGRequest = HToGRequest;
-declare const requests$1_HToGRequest: typeof HToGRequest;
-type requests$1_HijriCalendarByAddressMonthRequest = HijriCalendarByAddressMonthRequest;
-declare const requests$1_HijriCalendarByAddressMonthRequest: typeof HijriCalendarByAddressMonthRequest;
-type requests$1_HijriCalendarByAddressYearRequest = HijriCalendarByAddressYearRequest;
-declare const requests$1_HijriCalendarByAddressYearRequest: typeof HijriCalendarByAddressYearRequest;
-type requests$1_HijriCalendarByCityMonthRequest = HijriCalendarByCityMonthRequest;
-declare const requests$1_HijriCalendarByCityMonthRequest: typeof HijriCalendarByCityMonthRequest;
-type requests$1_HijriCalendarByCityYearRequest = HijriCalendarByCityYearRequest;
-declare const requests$1_HijriCalendarByCityYearRequest: typeof HijriCalendarByCityYearRequest;
-type requests$1_HijriCalendarByCoordinatesMonthRequest = HijriCalendarByCoordinatesMonthRequest;
-declare const requests$1_HijriCalendarByCoordinatesMonthRequest: typeof HijriCalendarByCoordinatesMonthRequest;
-type requests$1_HijriCalendarByCoordinatesYearRequest = HijriCalendarByCoordinatesYearRequest;
-declare const requests$1_HijriCalendarByCoordinatesYearRequest: typeof HijriCalendarByCoordinatesYearRequest;
-type requests$1_HijriHolidaysRequest = HijriHolidaysRequest;
-declare const requests$1_HijriHolidaysRequest: typeof HijriHolidaysRequest;
-type requests$1_IslamicHolidaysByHijriYearRequest = IslamicHolidaysByHijriYearRequest;
-declare const requests$1_IslamicHolidaysByHijriYearRequest: typeof IslamicHolidaysByHijriYearRequest;
-type requests$1_IslamicYearFromGregorianForRamadanRequest = IslamicYearFromGregorianForRamadanRequest;
-declare const requests$1_IslamicYearFromGregorianForRamadanRequest: typeof IslamicYearFromGregorianForRamadanRequest;
-type requests$1_NextHijriHolidayRequest = NextHijriHolidayRequest;
-declare const requests$1_NextHijriHolidayRequest: typeof NextHijriHolidayRequest;
-type requests$1_NextPrayerByAddressRequest = NextPrayerByAddressRequest;
-declare const requests$1_NextPrayerByAddressRequest: typeof NextPrayerByAddressRequest;
-type requests$1_NextPrayerByCoordinatesRequest = NextPrayerByCoordinatesRequest;
-declare const requests$1_NextPrayerByCoordinatesRequest: typeof NextPrayerByCoordinatesRequest;
-type requests$1_PrayerTimesOptions = PrayerTimesOptions;
-declare const requests$1_PrayerTimesOptions: typeof PrayerTimesOptions;
-type requests$1_PrayerTimesTune = PrayerTimesTune;
-declare const requests$1_PrayerTimesTune: typeof PrayerTimesTune;
-type requests$1_QiblaCompassRequest = QiblaCompassRequest;
-declare const requests$1_QiblaCompassRequest: typeof QiblaCompassRequest;
-type requests$1_QiblaDirectionRequest = QiblaDirectionRequest;
-declare const requests$1_QiblaDirectionRequest: typeof QiblaDirectionRequest;
-declare namespace requests$1 {
-  export { requests$1_AsmaAlHusnaAllRequest as AsmaAlHusnaAllRequest, requests$1_AsmaAlHusnaByNumberRequest as AsmaAlHusnaByNumberRequest, requests$1_CalendarByAddressDateRangeRequest as CalendarByAddressDateRangeRequest, requests$1_CalendarByCityDateRangeRequest as CalendarByCityDateRangeRequest, requests$1_CalendarByCoordinatesDateRangeRequest as CalendarByCoordinatesDateRangeRequest, requests$1_CalendarOptions as CalendarOptions, requests$1_DailyPrayerTimesByAddressRequest as DailyPrayerTimesByAddressRequest, requests$1_DailyPrayerTimesByCityRequest as DailyPrayerTimesByCityRequest, requests$1_DailyPrayerTimesByCoordinatesRequest as DailyPrayerTimesByCoordinatesRequest, requests$1_GToHCalendarRequest as GToHCalendarRequest, requests$1_GToHRequest as GToHRequest, requests$1_GregorianCalendarByAddressMonthRequest as GregorianCalendarByAddressMonthRequest, requests$1_GregorianCalendarByAddressYearRequest as GregorianCalendarByAddressYearRequest, requests$1_GregorianCalendarByCityMonthRequest as GregorianCalendarByCityMonthRequest, requests$1_GregorianCalendarByCityYearRequest as GregorianCalendarByCityYearRequest, requests$1_GregorianCalendarByCoordinatesMonthRequest as GregorianCalendarByCoordinatesMonthRequest, requests$1_GregorianCalendarByCoordinatesYearRequest as GregorianCalendarByCoordinatesYearRequest, requests$1_HToGCalendarRequest as HToGCalendarRequest, requests$1_HToGRequest as HToGRequest, requests$1_HijriCalendarByAddressMonthRequest as HijriCalendarByAddressMonthRequest, requests$1_HijriCalendarByAddressYearRequest as HijriCalendarByAddressYearRequest, requests$1_HijriCalendarByCityMonthRequest as HijriCalendarByCityMonthRequest, requests$1_HijriCalendarByCityYearRequest as HijriCalendarByCityYearRequest, requests$1_HijriCalendarByCoordinatesMonthRequest as HijriCalendarByCoordinatesMonthRequest, requests$1_HijriCalendarByCoordinatesYearRequest as HijriCalendarByCoordinatesYearRequest, requests$1_HijriHolidaysRequest as HijriHolidaysRequest, requests$1_IslamicHolidaysByHijriYearRequest as IslamicHolidaysByHijriYearRequest, requests$1_IslamicYearFromGregorianForRamadanRequest as IslamicYearFromGregorianForRamadanRequest, requests$1_NextHijriHolidayRequest as NextHijriHolidayRequest, requests$1_NextPrayerByAddressRequest as NextPrayerByAddressRequest, requests$1_NextPrayerByCoordinatesRequest as NextPrayerByCoordinatesRequest, requests$1_PrayerTimesOptions as PrayerTimesOptions, requests$1_PrayerTimesTune as PrayerTimesTune, requests$1_QiblaCompassRequest as QiblaCompassRequest, requests$1_QiblaDirectionRequest as QiblaDirectionRequest };
+declare class IslamicYearFromGregorianForRamadanRequest {
+    readonly year: number;
+    readonly acceptEncoding?: ContentEncoding$1 | null;
+    constructor(year: number, acceptEncoding?: ContentEncoding$1 | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class NextHijriHolidayRequest {
+    readonly options: CalendarOptions;
+    constructor(options?: CalendarOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class NextPrayerByAddressRequest {
+    readonly date: string;
+    readonly address: string;
+    readonly options: PrayerTimesOptions;
+    constructor(date: string, address: string, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class NextPrayerByCoordinatesRequest {
+    readonly date: string;
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly options: PrayerTimesOptions;
+    constructor(date: string, latitude: number, longitude: number, options?: PrayerTimesOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class QiblaCompassRequest {
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly acceptEncoding?: ContentEncoding$1 | null;
+    constructor(latitude: number, longitude: number, acceptEncoding?: ContentEncoding$1 | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class QiblaDirectionRequest {
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly acceptEncoding?: ContentEncoding$1 | null;
+    constructor(latitude: number, longitude: number, acceptEncoding?: ContentEncoding$1 | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+type index$3_AsmaAlHusnaAllRequest = AsmaAlHusnaAllRequest;
+declare const index$3_AsmaAlHusnaAllRequest: typeof AsmaAlHusnaAllRequest;
+type index$3_AsmaAlHusnaByNumberRequest = AsmaAlHusnaByNumberRequest;
+declare const index$3_AsmaAlHusnaByNumberRequest: typeof AsmaAlHusnaByNumberRequest;
+type index$3_CalendarByAddressDateRangeRequest = CalendarByAddressDateRangeRequest;
+declare const index$3_CalendarByAddressDateRangeRequest: typeof CalendarByAddressDateRangeRequest;
+type index$3_CalendarByCityDateRangeRequest = CalendarByCityDateRangeRequest;
+declare const index$3_CalendarByCityDateRangeRequest: typeof CalendarByCityDateRangeRequest;
+type index$3_CalendarByCoordinatesDateRangeRequest = CalendarByCoordinatesDateRangeRequest;
+declare const index$3_CalendarByCoordinatesDateRangeRequest: typeof CalendarByCoordinatesDateRangeRequest;
+type index$3_CalendarOptions = CalendarOptions;
+declare const index$3_CalendarOptions: typeof CalendarOptions;
+type index$3_DailyPrayerTimesByAddressRequest = DailyPrayerTimesByAddressRequest;
+declare const index$3_DailyPrayerTimesByAddressRequest: typeof DailyPrayerTimesByAddressRequest;
+type index$3_DailyPrayerTimesByCityRequest = DailyPrayerTimesByCityRequest;
+declare const index$3_DailyPrayerTimesByCityRequest: typeof DailyPrayerTimesByCityRequest;
+type index$3_DailyPrayerTimesByCoordinatesRequest = DailyPrayerTimesByCoordinatesRequest;
+declare const index$3_DailyPrayerTimesByCoordinatesRequest: typeof DailyPrayerTimesByCoordinatesRequest;
+type index$3_GToHCalendarRequest = GToHCalendarRequest;
+declare const index$3_GToHCalendarRequest: typeof GToHCalendarRequest;
+type index$3_GToHRequest = GToHRequest;
+declare const index$3_GToHRequest: typeof GToHRequest;
+type index$3_GregorianCalendarByAddressMonthRequest = GregorianCalendarByAddressMonthRequest;
+declare const index$3_GregorianCalendarByAddressMonthRequest: typeof GregorianCalendarByAddressMonthRequest;
+type index$3_GregorianCalendarByAddressYearRequest = GregorianCalendarByAddressYearRequest;
+declare const index$3_GregorianCalendarByAddressYearRequest: typeof GregorianCalendarByAddressYearRequest;
+type index$3_GregorianCalendarByCityMonthRequest = GregorianCalendarByCityMonthRequest;
+declare const index$3_GregorianCalendarByCityMonthRequest: typeof GregorianCalendarByCityMonthRequest;
+type index$3_GregorianCalendarByCityYearRequest = GregorianCalendarByCityYearRequest;
+declare const index$3_GregorianCalendarByCityYearRequest: typeof GregorianCalendarByCityYearRequest;
+type index$3_GregorianCalendarByCoordinatesMonthRequest = GregorianCalendarByCoordinatesMonthRequest;
+declare const index$3_GregorianCalendarByCoordinatesMonthRequest: typeof GregorianCalendarByCoordinatesMonthRequest;
+type index$3_GregorianCalendarByCoordinatesYearRequest = GregorianCalendarByCoordinatesYearRequest;
+declare const index$3_GregorianCalendarByCoordinatesYearRequest: typeof GregorianCalendarByCoordinatesYearRequest;
+type index$3_HToGCalendarRequest = HToGCalendarRequest;
+declare const index$3_HToGCalendarRequest: typeof HToGCalendarRequest;
+type index$3_HToGRequest = HToGRequest;
+declare const index$3_HToGRequest: typeof HToGRequest;
+type index$3_HijriCalendarByAddressMonthRequest = HijriCalendarByAddressMonthRequest;
+declare const index$3_HijriCalendarByAddressMonthRequest: typeof HijriCalendarByAddressMonthRequest;
+type index$3_HijriCalendarByAddressYearRequest = HijriCalendarByAddressYearRequest;
+declare const index$3_HijriCalendarByAddressYearRequest: typeof HijriCalendarByAddressYearRequest;
+type index$3_HijriCalendarByCityMonthRequest = HijriCalendarByCityMonthRequest;
+declare const index$3_HijriCalendarByCityMonthRequest: typeof HijriCalendarByCityMonthRequest;
+type index$3_HijriCalendarByCityYearRequest = HijriCalendarByCityYearRequest;
+declare const index$3_HijriCalendarByCityYearRequest: typeof HijriCalendarByCityYearRequest;
+type index$3_HijriCalendarByCoordinatesMonthRequest = HijriCalendarByCoordinatesMonthRequest;
+declare const index$3_HijriCalendarByCoordinatesMonthRequest: typeof HijriCalendarByCoordinatesMonthRequest;
+type index$3_HijriCalendarByCoordinatesYearRequest = HijriCalendarByCoordinatesYearRequest;
+declare const index$3_HijriCalendarByCoordinatesYearRequest: typeof HijriCalendarByCoordinatesYearRequest;
+type index$3_HijriHolidaysRequest = HijriHolidaysRequest;
+declare const index$3_HijriHolidaysRequest: typeof HijriHolidaysRequest;
+type index$3_IslamicHolidaysByHijriYearRequest = IslamicHolidaysByHijriYearRequest;
+declare const index$3_IslamicHolidaysByHijriYearRequest: typeof IslamicHolidaysByHijriYearRequest;
+type index$3_IslamicYearFromGregorianForRamadanRequest = IslamicYearFromGregorianForRamadanRequest;
+declare const index$3_IslamicYearFromGregorianForRamadanRequest: typeof IslamicYearFromGregorianForRamadanRequest;
+type index$3_NextHijriHolidayRequest = NextHijriHolidayRequest;
+declare const index$3_NextHijriHolidayRequest: typeof NextHijriHolidayRequest;
+type index$3_NextPrayerByAddressRequest = NextPrayerByAddressRequest;
+declare const index$3_NextPrayerByAddressRequest: typeof NextPrayerByAddressRequest;
+type index$3_NextPrayerByCoordinatesRequest = NextPrayerByCoordinatesRequest;
+declare const index$3_NextPrayerByCoordinatesRequest: typeof NextPrayerByCoordinatesRequest;
+type index$3_PrayerTimesOptions = PrayerTimesOptions;
+declare const index$3_PrayerTimesOptions: typeof PrayerTimesOptions;
+type index$3_PrayerTimesTune = PrayerTimesTune;
+declare const index$3_PrayerTimesTune: typeof PrayerTimesTune;
+type index$3_QiblaCompassRequest = QiblaCompassRequest;
+declare const index$3_QiblaCompassRequest: typeof QiblaCompassRequest;
+type index$3_QiblaDirectionRequest = QiblaDirectionRequest;
+declare const index$3_QiblaDirectionRequest: typeof QiblaDirectionRequest;
+declare namespace index$3 {
+  export { index$3_AsmaAlHusnaAllRequest as AsmaAlHusnaAllRequest, index$3_AsmaAlHusnaByNumberRequest as AsmaAlHusnaByNumberRequest, index$3_CalendarByAddressDateRangeRequest as CalendarByAddressDateRangeRequest, index$3_CalendarByCityDateRangeRequest as CalendarByCityDateRangeRequest, index$3_CalendarByCoordinatesDateRangeRequest as CalendarByCoordinatesDateRangeRequest, index$3_CalendarOptions as CalendarOptions, index$3_DailyPrayerTimesByAddressRequest as DailyPrayerTimesByAddressRequest, index$3_DailyPrayerTimesByCityRequest as DailyPrayerTimesByCityRequest, index$3_DailyPrayerTimesByCoordinatesRequest as DailyPrayerTimesByCoordinatesRequest, index$3_GToHCalendarRequest as GToHCalendarRequest, index$3_GToHRequest as GToHRequest, index$3_GregorianCalendarByAddressMonthRequest as GregorianCalendarByAddressMonthRequest, index$3_GregorianCalendarByAddressYearRequest as GregorianCalendarByAddressYearRequest, index$3_GregorianCalendarByCityMonthRequest as GregorianCalendarByCityMonthRequest, index$3_GregorianCalendarByCityYearRequest as GregorianCalendarByCityYearRequest, index$3_GregorianCalendarByCoordinatesMonthRequest as GregorianCalendarByCoordinatesMonthRequest, index$3_GregorianCalendarByCoordinatesYearRequest as GregorianCalendarByCoordinatesYearRequest, index$3_HToGCalendarRequest as HToGCalendarRequest, index$3_HToGRequest as HToGRequest, index$3_HijriCalendarByAddressMonthRequest as HijriCalendarByAddressMonthRequest, index$3_HijriCalendarByAddressYearRequest as HijriCalendarByAddressYearRequest, index$3_HijriCalendarByCityMonthRequest as HijriCalendarByCityMonthRequest, index$3_HijriCalendarByCityYearRequest as HijriCalendarByCityYearRequest, index$3_HijriCalendarByCoordinatesMonthRequest as HijriCalendarByCoordinatesMonthRequest, index$3_HijriCalendarByCoordinatesYearRequest as HijriCalendarByCoordinatesYearRequest, index$3_HijriHolidaysRequest as HijriHolidaysRequest, index$3_IslamicHolidaysByHijriYearRequest as IslamicHolidaysByHijriYearRequest, index$3_IslamicYearFromGregorianForRamadanRequest as IslamicYearFromGregorianForRamadanRequest, index$3_NextHijriHolidayRequest as NextHijriHolidayRequest, index$3_NextPrayerByAddressRequest as NextPrayerByAddressRequest, index$3_NextPrayerByCoordinatesRequest as NextPrayerByCoordinatesRequest, index$3_PrayerTimesOptions as PrayerTimesOptions, index$3_PrayerTimesTune as PrayerTimesTune, index$3_QiblaCompassRequest as QiblaCompassRequest, index$3_QiblaDirectionRequest as QiblaDirectionRequest };
 }
 
 declare class AsmaAlHusnaClient {
@@ -1104,41 +1139,41 @@ interface SurahEditionsResponse {
     data: Surah[];
 }
 
-type types_Ayah = Ayah;
-type types_AyahListResponse = AyahListResponse;
-type types_AyahResponse = AyahResponse;
-type types_Edition = Edition;
-type types_EditionListResponse = EditionListResponse;
-type types_MetaCount = MetaCount;
-type types_MetaData = MetaData;
-type types_MetaReference = MetaReference;
-type types_MetaResponse = MetaResponse;
-type types_MetaSajdaReference = MetaSajdaReference;
-type types_MetaSajdaSection = MetaSajdaSection;
-type types_MetaSection = MetaSection;
-type types_MetaSurahReference = MetaSurahReference;
-type types_MetaSurahSection = MetaSurahSection;
-type types_Quran = Quran;
-type types_QuranResponse = QuranResponse;
-type types_QuranSegment = QuranSegment;
-type types_QuranSegmentResponse = QuranSegmentResponse;
-type types_QuranSurah = QuranSurah;
-type types_SajdaAyah = SajdaAyah;
-type types_SajdaData = SajdaData;
-type types_SajdaInfo = SajdaInfo;
-type types_SajdaResponse = SajdaResponse;
-type types_SearchEdition = SearchEdition;
-type types_SearchMatch = SearchMatch;
-type types_SearchResponse = SearchResponse;
-type types_SearchResult = SearchResult;
-type types_StringListResponse = StringListResponse;
-type types_Surah = Surah;
-type types_SurahEditionsResponse = SurahEditionsResponse;
-type types_SurahListResponse = SurahListResponse;
-type types_SurahReference = SurahReference;
-type types_SurahResponse = SurahResponse;
-declare namespace types {
-  export type { types_Ayah as Ayah, types_AyahListResponse as AyahListResponse, types_AyahResponse as AyahResponse, types_Edition as Edition, types_EditionListResponse as EditionListResponse, types_MetaCount as MetaCount, types_MetaData as MetaData, types_MetaReference as MetaReference, types_MetaResponse as MetaResponse, types_MetaSajdaReference as MetaSajdaReference, types_MetaSajdaSection as MetaSajdaSection, types_MetaSection as MetaSection, types_MetaSurahReference as MetaSurahReference, types_MetaSurahSection as MetaSurahSection, types_Quran as Quran, types_QuranResponse as QuranResponse, types_QuranSegment as QuranSegment, types_QuranSegmentResponse as QuranSegmentResponse, types_QuranSurah as QuranSurah, types_SajdaAyah as SajdaAyah, types_SajdaData as SajdaData, types_SajdaInfo as SajdaInfo, types_SajdaResponse as SajdaResponse, types_SearchEdition as SearchEdition, types_SearchMatch as SearchMatch, types_SearchResponse as SearchResponse, types_SearchResult as SearchResult, types_StringListResponse as StringListResponse, types_Surah as Surah, types_SurahEditionsResponse as SurahEditionsResponse, types_SurahListResponse as SurahListResponse, types_SurahReference as SurahReference, types_SurahResponse as SurahResponse };
+type types$2_Ayah = Ayah;
+type types$2_AyahListResponse = AyahListResponse;
+type types$2_AyahResponse = AyahResponse;
+type types$2_Edition = Edition;
+type types$2_EditionListResponse = EditionListResponse;
+type types$2_MetaCount = MetaCount;
+type types$2_MetaData = MetaData;
+type types$2_MetaReference = MetaReference;
+type types$2_MetaResponse = MetaResponse;
+type types$2_MetaSajdaReference = MetaSajdaReference;
+type types$2_MetaSajdaSection = MetaSajdaSection;
+type types$2_MetaSection = MetaSection;
+type types$2_MetaSurahReference = MetaSurahReference;
+type types$2_MetaSurahSection = MetaSurahSection;
+type types$2_Quran = Quran;
+type types$2_QuranResponse = QuranResponse;
+type types$2_QuranSegment = QuranSegment;
+type types$2_QuranSegmentResponse = QuranSegmentResponse;
+type types$2_QuranSurah = QuranSurah;
+type types$2_SajdaAyah = SajdaAyah;
+type types$2_SajdaData = SajdaData;
+type types$2_SajdaInfo = SajdaInfo;
+type types$2_SajdaResponse = SajdaResponse;
+type types$2_SearchEdition = SearchEdition;
+type types$2_SearchMatch = SearchMatch;
+type types$2_SearchResponse = SearchResponse;
+type types$2_SearchResult = SearchResult;
+type types$2_StringListResponse = StringListResponse;
+type types$2_Surah = Surah;
+type types$2_SurahEditionsResponse = SurahEditionsResponse;
+type types$2_SurahListResponse = SurahListResponse;
+type types$2_SurahReference = SurahReference;
+type types$2_SurahResponse = SurahResponse;
+declare namespace types$2 {
+  export type { types$2_Ayah as Ayah, types$2_AyahListResponse as AyahListResponse, types$2_AyahResponse as AyahResponse, types$2_Edition as Edition, types$2_EditionListResponse as EditionListResponse, types$2_MetaCount as MetaCount, types$2_MetaData as MetaData, types$2_MetaReference as MetaReference, types$2_MetaResponse as MetaResponse, types$2_MetaSajdaReference as MetaSajdaReference, types$2_MetaSajdaSection as MetaSajdaSection, types$2_MetaSection as MetaSection, types$2_MetaSurahReference as MetaSurahReference, types$2_MetaSurahSection as MetaSurahSection, types$2_Quran as Quran, types$2_QuranResponse as QuranResponse, types$2_QuranSegment as QuranSegment, types$2_QuranSegmentResponse as QuranSegmentResponse, types$2_QuranSurah as QuranSurah, types$2_SajdaAyah as SajdaAyah, types$2_SajdaData as SajdaData, types$2_SajdaInfo as SajdaInfo, types$2_SajdaResponse as SajdaResponse, types$2_SearchEdition as SearchEdition, types$2_SearchMatch as SearchMatch, types$2_SearchResponse as SearchResponse, types$2_SearchResult as SearchResult, types$2_StringListResponse as StringListResponse, types$2_Surah as Surah, types$2_SurahEditionsResponse as SurahEditionsResponse, types$2_SurahListResponse as SurahListResponse, types$2_SurahReference as SurahReference, types$2_SurahResponse as SurahResponse };
 }
 
 declare enum ContentEncoding {
@@ -1150,6 +1185,88 @@ type enums_ContentEncoding = ContentEncoding;
 declare const enums_ContentEncoding: typeof ContentEncoding;
 declare namespace enums {
   export { enums_ContentEncoding as ContentEncoding };
+}
+
+declare class AyahByNumberEditionRequest {
+    readonly number: number;
+    readonly edition: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(number: number, edition: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class AyahByNumberEditionsRequest {
+    readonly number: number;
+    readonly editions: string[];
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(number: number, editions: string[], acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class AyahByNumberRequest {
+    readonly number: number;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(number: number, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class EditionFormatRequest {
+    readonly format: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(format: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class EditionFormatsRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class EditionLanguageRequest {
+    readonly language: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(language: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class EditionLanguagesRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class EditionListRequest {
+    readonly type: string | null;
+    readonly format: string | null;
+    readonly language: string | null;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(type?: string | null, format?: string | null, language?: string | null, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class EditionTypeRequest {
+    readonly type: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(type: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class EditionTypesRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
 }
 
 declare class SectionOptions {
@@ -1164,140 +1281,7 @@ declare class SectionOptions {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class RandomAyahRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class RandomAyahByEditionRequest {
-    readonly edition: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(edition: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class RandomAyahByEditionsRequest {
-    readonly editions: string[];
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(editions: string[], acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class AyahByNumberRequest {
-    readonly number: number;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(number: number, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class AyahByNumberEditionRequest {
-    readonly number: number;
-    readonly edition: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(number: number, edition: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class AyahByNumberEditionsRequest {
-    readonly number: number;
-    readonly editions: string[];
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(number: number, editions: string[], acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class EditionListRequest {
-    readonly type: string | null;
-    readonly format: string | null;
-    readonly language: string | null;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(type?: string | null, format?: string | null, language?: string | null, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class EditionTypesRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class EditionTypeRequest {
-    readonly type: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(type: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class EditionFormatsRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class EditionFormatRequest {
-    readonly format: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(format: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class EditionLanguagesRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class EditionLanguageRequest {
-    readonly language: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(language: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class JuzRequest {
-    readonly number: number;
-    readonly options: SectionOptions;
-    constructor(number: number, options?: SectionOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class JuzByEditionRequest {
-    readonly number: number;
-    readonly edition: string;
-    readonly options: SectionOptions;
-    constructor(number: number, edition: string, options?: SectionOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class PageRequest {
-    readonly number: number;
-    readonly options: SectionOptions;
-    constructor(number: number, options?: SectionOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class PageByEditionRequest {
-    readonly number: number;
-    readonly edition: string;
-    readonly options: SectionOptions;
-    constructor(number: number, edition: string, options?: SectionOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
-declare class HizbQuarterRequest {
-    readonly number: number;
-    readonly options: SectionOptions;
-    constructor(number: number, options?: SectionOptions);
-    path(): string;
-    toQuery(): QueryParams;
-    toHeaders(): Record<string, string>;
-}
+
 declare class HizbQuarterByEditionRequest {
     readonly number: number;
     readonly edition: string;
@@ -1307,7 +1291,8 @@ declare class HizbQuarterByEditionRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class RukuRequest {
+
+declare class HizbQuarterRequest {
     readonly number: number;
     readonly options: SectionOptions;
     constructor(number: number, options?: SectionOptions);
@@ -1315,7 +1300,8 @@ declare class RukuRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class RukuByEditionRequest {
+
+declare class JuzByEditionRequest {
     readonly number: number;
     readonly edition: string;
     readonly options: SectionOptions;
@@ -1324,7 +1310,8 @@ declare class RukuByEditionRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class ManzilRequest {
+
+declare class JuzRequest {
     readonly number: number;
     readonly options: SectionOptions;
     constructor(number: number, options?: SectionOptions);
@@ -1332,6 +1319,7 @@ declare class ManzilRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
+
 declare class ManzilByEditionRequest {
     readonly number: number;
     readonly edition: string;
@@ -1341,69 +1329,8 @@ declare class ManzilByEditionRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
-declare class MetaRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class QuranRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class QuranByEditionRequest {
-    readonly edition: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(edition: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class SajdaRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class SajdaByEditionRequest {
-    readonly edition: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(edition: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class SearchRequest {
-    readonly word: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(word: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class SearchSurahRequest {
-    readonly word: string;
-    readonly surah: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(word: string, surah: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class SearchSurahLanguageRequest {
-    readonly word: string;
-    readonly surah: string;
-    readonly language: string;
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(word: string, surah: string, language: string, acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class SurahListRequest {
-    readonly acceptEncoding?: ContentEncoding | null;
-    constructor(acceptEncoding?: ContentEncoding | null);
-    path(): string;
-    toHeaders(): Record<string, string>;
-}
-declare class SurahRequest {
+
+declare class ManzilRequest {
     readonly number: number;
     readonly options: SectionOptions;
     constructor(number: number, options?: SectionOptions);
@@ -1411,6 +1338,132 @@ declare class SurahRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
+
+declare class MetaRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class PageByEditionRequest {
+    readonly number: number;
+    readonly edition: string;
+    readonly options: SectionOptions;
+    constructor(number: number, edition: string, options?: SectionOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class PageRequest {
+    readonly number: number;
+    readonly options: SectionOptions;
+    constructor(number: number, options?: SectionOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class QuranByEditionRequest {
+    readonly edition: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(edition: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class QuranRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class RandomAyahByEditionRequest {
+    readonly edition: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(edition: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class RandomAyahByEditionsRequest {
+    readonly editions: string[];
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(editions: string[], acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class RandomAyahRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class RukuByEditionRequest {
+    readonly number: number;
+    readonly edition: string;
+    readonly options: SectionOptions;
+    constructor(number: number, edition: string, options?: SectionOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class RukuRequest {
+    readonly number: number;
+    readonly options: SectionOptions;
+    constructor(number: number, options?: SectionOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+declare class SajdaByEditionRequest {
+    readonly edition: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(edition: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class SajdaRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class SearchRequest$1 {
+    readonly query: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(query: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class SearchSurahLanguageRequest {
+    readonly query: string;
+    readonly surahNumber: number;
+    readonly language: string;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(query: string, surahNumber: number, language: string, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class SearchSurahRequest {
+    readonly query: string;
+    readonly surahNumber: number;
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(query: string, surahNumber: number, acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
 declare class SurahByEditionRequest {
     readonly number: number;
     readonly edition: string;
@@ -1420,90 +1473,105 @@ declare class SurahByEditionRequest {
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
+
 declare class SurahByEditionsRequest {
     readonly number: number;
-    readonly editions: string[];
     readonly options: SectionOptions;
-    constructor(number: number, editions: string[], options?: SectionOptions);
+    readonly editions: string[];
+    constructor(number: number, editions: string[] | string, options?: SectionOptions);
     path(): string;
     toQuery(): QueryParams;
     toHeaders(): Record<string, string>;
 }
 
-type requests_AyahByNumberEditionRequest = AyahByNumberEditionRequest;
-declare const requests_AyahByNumberEditionRequest: typeof AyahByNumberEditionRequest;
-type requests_AyahByNumberEditionsRequest = AyahByNumberEditionsRequest;
-declare const requests_AyahByNumberEditionsRequest: typeof AyahByNumberEditionsRequest;
-type requests_AyahByNumberRequest = AyahByNumberRequest;
-declare const requests_AyahByNumberRequest: typeof AyahByNumberRequest;
-type requests_EditionFormatRequest = EditionFormatRequest;
-declare const requests_EditionFormatRequest: typeof EditionFormatRequest;
-type requests_EditionFormatsRequest = EditionFormatsRequest;
-declare const requests_EditionFormatsRequest: typeof EditionFormatsRequest;
-type requests_EditionLanguageRequest = EditionLanguageRequest;
-declare const requests_EditionLanguageRequest: typeof EditionLanguageRequest;
-type requests_EditionLanguagesRequest = EditionLanguagesRequest;
-declare const requests_EditionLanguagesRequest: typeof EditionLanguagesRequest;
-type requests_EditionListRequest = EditionListRequest;
-declare const requests_EditionListRequest: typeof EditionListRequest;
-type requests_EditionTypeRequest = EditionTypeRequest;
-declare const requests_EditionTypeRequest: typeof EditionTypeRequest;
-type requests_EditionTypesRequest = EditionTypesRequest;
-declare const requests_EditionTypesRequest: typeof EditionTypesRequest;
-type requests_HizbQuarterByEditionRequest = HizbQuarterByEditionRequest;
-declare const requests_HizbQuarterByEditionRequest: typeof HizbQuarterByEditionRequest;
-type requests_HizbQuarterRequest = HizbQuarterRequest;
-declare const requests_HizbQuarterRequest: typeof HizbQuarterRequest;
-type requests_JuzByEditionRequest = JuzByEditionRequest;
-declare const requests_JuzByEditionRequest: typeof JuzByEditionRequest;
-type requests_JuzRequest = JuzRequest;
-declare const requests_JuzRequest: typeof JuzRequest;
-type requests_ManzilByEditionRequest = ManzilByEditionRequest;
-declare const requests_ManzilByEditionRequest: typeof ManzilByEditionRequest;
-type requests_ManzilRequest = ManzilRequest;
-declare const requests_ManzilRequest: typeof ManzilRequest;
-type requests_MetaRequest = MetaRequest;
-declare const requests_MetaRequest: typeof MetaRequest;
-type requests_PageByEditionRequest = PageByEditionRequest;
-declare const requests_PageByEditionRequest: typeof PageByEditionRequest;
-type requests_PageRequest = PageRequest;
-declare const requests_PageRequest: typeof PageRequest;
-type requests_QuranByEditionRequest = QuranByEditionRequest;
-declare const requests_QuranByEditionRequest: typeof QuranByEditionRequest;
-type requests_QuranRequest = QuranRequest;
-declare const requests_QuranRequest: typeof QuranRequest;
-type requests_RandomAyahByEditionRequest = RandomAyahByEditionRequest;
-declare const requests_RandomAyahByEditionRequest: typeof RandomAyahByEditionRequest;
-type requests_RandomAyahByEditionsRequest = RandomAyahByEditionsRequest;
-declare const requests_RandomAyahByEditionsRequest: typeof RandomAyahByEditionsRequest;
-type requests_RandomAyahRequest = RandomAyahRequest;
-declare const requests_RandomAyahRequest: typeof RandomAyahRequest;
-type requests_RukuByEditionRequest = RukuByEditionRequest;
-declare const requests_RukuByEditionRequest: typeof RukuByEditionRequest;
-type requests_RukuRequest = RukuRequest;
-declare const requests_RukuRequest: typeof RukuRequest;
-type requests_SajdaByEditionRequest = SajdaByEditionRequest;
-declare const requests_SajdaByEditionRequest: typeof SajdaByEditionRequest;
-type requests_SajdaRequest = SajdaRequest;
-declare const requests_SajdaRequest: typeof SajdaRequest;
-type requests_SearchRequest = SearchRequest;
-declare const requests_SearchRequest: typeof SearchRequest;
-type requests_SearchSurahLanguageRequest = SearchSurahLanguageRequest;
-declare const requests_SearchSurahLanguageRequest: typeof SearchSurahLanguageRequest;
-type requests_SearchSurahRequest = SearchSurahRequest;
-declare const requests_SearchSurahRequest: typeof SearchSurahRequest;
-type requests_SectionOptions = SectionOptions;
-declare const requests_SectionOptions: typeof SectionOptions;
-type requests_SurahByEditionRequest = SurahByEditionRequest;
-declare const requests_SurahByEditionRequest: typeof SurahByEditionRequest;
-type requests_SurahByEditionsRequest = SurahByEditionsRequest;
-declare const requests_SurahByEditionsRequest: typeof SurahByEditionsRequest;
-type requests_SurahListRequest = SurahListRequest;
-declare const requests_SurahListRequest: typeof SurahListRequest;
-type requests_SurahRequest = SurahRequest;
-declare const requests_SurahRequest: typeof SurahRequest;
-declare namespace requests {
-  export { requests_AyahByNumberEditionRequest as AyahByNumberEditionRequest, requests_AyahByNumberEditionsRequest as AyahByNumberEditionsRequest, requests_AyahByNumberRequest as AyahByNumberRequest, requests_EditionFormatRequest as EditionFormatRequest, requests_EditionFormatsRequest as EditionFormatsRequest, requests_EditionLanguageRequest as EditionLanguageRequest, requests_EditionLanguagesRequest as EditionLanguagesRequest, requests_EditionListRequest as EditionListRequest, requests_EditionTypeRequest as EditionTypeRequest, requests_EditionTypesRequest as EditionTypesRequest, requests_HizbQuarterByEditionRequest as HizbQuarterByEditionRequest, requests_HizbQuarterRequest as HizbQuarterRequest, requests_JuzByEditionRequest as JuzByEditionRequest, requests_JuzRequest as JuzRequest, requests_ManzilByEditionRequest as ManzilByEditionRequest, requests_ManzilRequest as ManzilRequest, requests_MetaRequest as MetaRequest, requests_PageByEditionRequest as PageByEditionRequest, requests_PageRequest as PageRequest, requests_QuranByEditionRequest as QuranByEditionRequest, requests_QuranRequest as QuranRequest, requests_RandomAyahByEditionRequest as RandomAyahByEditionRequest, requests_RandomAyahByEditionsRequest as RandomAyahByEditionsRequest, requests_RandomAyahRequest as RandomAyahRequest, requests_RukuByEditionRequest as RukuByEditionRequest, requests_RukuRequest as RukuRequest, requests_SajdaByEditionRequest as SajdaByEditionRequest, requests_SajdaRequest as SajdaRequest, requests_SearchRequest as SearchRequest, requests_SearchSurahLanguageRequest as SearchSurahLanguageRequest, requests_SearchSurahRequest as SearchSurahRequest, requests_SectionOptions as SectionOptions, requests_SurahByEditionRequest as SurahByEditionRequest, requests_SurahByEditionsRequest as SurahByEditionsRequest, requests_SurahListRequest as SurahListRequest, requests_SurahRequest as SurahRequest };
+declare class SurahListRequest {
+    readonly acceptEncoding?: ContentEncoding | null;
+    constructor(acceptEncoding?: ContentEncoding | null);
+    path(): string;
+    toHeaders(): Record<string, string>;
+}
+
+declare class SurahRequest {
+    readonly number: number;
+    readonly options: SectionOptions;
+    constructor(number: number, options?: SectionOptions);
+    path(): string;
+    toQuery(): QueryParams;
+    toHeaders(): Record<string, string>;
+}
+
+type index$2_AyahByNumberEditionRequest = AyahByNumberEditionRequest;
+declare const index$2_AyahByNumberEditionRequest: typeof AyahByNumberEditionRequest;
+type index$2_AyahByNumberEditionsRequest = AyahByNumberEditionsRequest;
+declare const index$2_AyahByNumberEditionsRequest: typeof AyahByNumberEditionsRequest;
+type index$2_AyahByNumberRequest = AyahByNumberRequest;
+declare const index$2_AyahByNumberRequest: typeof AyahByNumberRequest;
+type index$2_EditionFormatRequest = EditionFormatRequest;
+declare const index$2_EditionFormatRequest: typeof EditionFormatRequest;
+type index$2_EditionFormatsRequest = EditionFormatsRequest;
+declare const index$2_EditionFormatsRequest: typeof EditionFormatsRequest;
+type index$2_EditionLanguageRequest = EditionLanguageRequest;
+declare const index$2_EditionLanguageRequest: typeof EditionLanguageRequest;
+type index$2_EditionLanguagesRequest = EditionLanguagesRequest;
+declare const index$2_EditionLanguagesRequest: typeof EditionLanguagesRequest;
+type index$2_EditionListRequest = EditionListRequest;
+declare const index$2_EditionListRequest: typeof EditionListRequest;
+type index$2_EditionTypeRequest = EditionTypeRequest;
+declare const index$2_EditionTypeRequest: typeof EditionTypeRequest;
+type index$2_EditionTypesRequest = EditionTypesRequest;
+declare const index$2_EditionTypesRequest: typeof EditionTypesRequest;
+type index$2_HizbQuarterByEditionRequest = HizbQuarterByEditionRequest;
+declare const index$2_HizbQuarterByEditionRequest: typeof HizbQuarterByEditionRequest;
+type index$2_HizbQuarterRequest = HizbQuarterRequest;
+declare const index$2_HizbQuarterRequest: typeof HizbQuarterRequest;
+type index$2_JuzByEditionRequest = JuzByEditionRequest;
+declare const index$2_JuzByEditionRequest: typeof JuzByEditionRequest;
+type index$2_JuzRequest = JuzRequest;
+declare const index$2_JuzRequest: typeof JuzRequest;
+type index$2_ManzilByEditionRequest = ManzilByEditionRequest;
+declare const index$2_ManzilByEditionRequest: typeof ManzilByEditionRequest;
+type index$2_ManzilRequest = ManzilRequest;
+declare const index$2_ManzilRequest: typeof ManzilRequest;
+type index$2_MetaRequest = MetaRequest;
+declare const index$2_MetaRequest: typeof MetaRequest;
+type index$2_PageByEditionRequest = PageByEditionRequest;
+declare const index$2_PageByEditionRequest: typeof PageByEditionRequest;
+type index$2_PageRequest = PageRequest;
+declare const index$2_PageRequest: typeof PageRequest;
+type index$2_QuranByEditionRequest = QuranByEditionRequest;
+declare const index$2_QuranByEditionRequest: typeof QuranByEditionRequest;
+type index$2_QuranRequest = QuranRequest;
+declare const index$2_QuranRequest: typeof QuranRequest;
+type index$2_RandomAyahByEditionRequest = RandomAyahByEditionRequest;
+declare const index$2_RandomAyahByEditionRequest: typeof RandomAyahByEditionRequest;
+type index$2_RandomAyahByEditionsRequest = RandomAyahByEditionsRequest;
+declare const index$2_RandomAyahByEditionsRequest: typeof RandomAyahByEditionsRequest;
+type index$2_RandomAyahRequest = RandomAyahRequest;
+declare const index$2_RandomAyahRequest: typeof RandomAyahRequest;
+type index$2_RukuByEditionRequest = RukuByEditionRequest;
+declare const index$2_RukuByEditionRequest: typeof RukuByEditionRequest;
+type index$2_RukuRequest = RukuRequest;
+declare const index$2_RukuRequest: typeof RukuRequest;
+type index$2_SajdaByEditionRequest = SajdaByEditionRequest;
+declare const index$2_SajdaByEditionRequest: typeof SajdaByEditionRequest;
+type index$2_SajdaRequest = SajdaRequest;
+declare const index$2_SajdaRequest: typeof SajdaRequest;
+type index$2_SearchSurahLanguageRequest = SearchSurahLanguageRequest;
+declare const index$2_SearchSurahLanguageRequest: typeof SearchSurahLanguageRequest;
+type index$2_SearchSurahRequest = SearchSurahRequest;
+declare const index$2_SearchSurahRequest: typeof SearchSurahRequest;
+type index$2_SectionOptions = SectionOptions;
+declare const index$2_SectionOptions: typeof SectionOptions;
+type index$2_SurahByEditionRequest = SurahByEditionRequest;
+declare const index$2_SurahByEditionRequest: typeof SurahByEditionRequest;
+type index$2_SurahByEditionsRequest = SurahByEditionsRequest;
+declare const index$2_SurahByEditionsRequest: typeof SurahByEditionsRequest;
+type index$2_SurahListRequest = SurahListRequest;
+declare const index$2_SurahListRequest: typeof SurahListRequest;
+type index$2_SurahRequest = SurahRequest;
+declare const index$2_SurahRequest: typeof SurahRequest;
+declare namespace index$2 {
+  export { index$2_AyahByNumberEditionRequest as AyahByNumberEditionRequest, index$2_AyahByNumberEditionsRequest as AyahByNumberEditionsRequest, index$2_AyahByNumberRequest as AyahByNumberRequest, index$2_EditionFormatRequest as EditionFormatRequest, index$2_EditionFormatsRequest as EditionFormatsRequest, index$2_EditionLanguageRequest as EditionLanguageRequest, index$2_EditionLanguagesRequest as EditionLanguagesRequest, index$2_EditionListRequest as EditionListRequest, index$2_EditionTypeRequest as EditionTypeRequest, index$2_EditionTypesRequest as EditionTypesRequest, index$2_HizbQuarterByEditionRequest as HizbQuarterByEditionRequest, index$2_HizbQuarterRequest as HizbQuarterRequest, index$2_JuzByEditionRequest as JuzByEditionRequest, index$2_JuzRequest as JuzRequest, index$2_ManzilByEditionRequest as ManzilByEditionRequest, index$2_ManzilRequest as ManzilRequest, index$2_MetaRequest as MetaRequest, index$2_PageByEditionRequest as PageByEditionRequest, index$2_PageRequest as PageRequest, index$2_QuranByEditionRequest as QuranByEditionRequest, index$2_QuranRequest as QuranRequest, index$2_RandomAyahByEditionRequest as RandomAyahByEditionRequest, index$2_RandomAyahByEditionsRequest as RandomAyahByEditionsRequest, index$2_RandomAyahRequest as RandomAyahRequest, index$2_RukuByEditionRequest as RukuByEditionRequest, index$2_RukuRequest as RukuRequest, index$2_SajdaByEditionRequest as SajdaByEditionRequest, index$2_SajdaRequest as SajdaRequest, SearchRequest$1 as SearchRequest, index$2_SearchSurahLanguageRequest as SearchSurahLanguageRequest, index$2_SearchSurahRequest as SearchSurahRequest, index$2_SectionOptions as SectionOptions, index$2_SurahByEditionRequest as SurahByEditionRequest, index$2_SurahByEditionsRequest as SurahByEditionsRequest, index$2_SurahListRequest as SurahListRequest, index$2_SurahRequest as SurahRequest };
 }
 
 declare class AlQuranClient {
@@ -1539,7 +1607,7 @@ declare class AlQuranClient {
     quranByEdition(request: QuranByEditionRequest): Promise<QuranResponse>;
     sajda(request: SajdaRequest): Promise<SajdaResponse>;
     sajdaByEdition(request: SajdaByEditionRequest): Promise<SajdaResponse>;
-    search(request: SearchRequest): Promise<SearchResponse>;
+    search(request: SearchRequest$1): Promise<SearchResponse>;
     searchBySurah(request: SearchSurahRequest): Promise<SearchResponse>;
     searchBySurahLanguage(request: SearchSurahLanguageRequest): Promise<SearchResponse>;
     surahList(request: SurahListRequest): Promise<SurahListResponse>;
@@ -1548,4 +1616,228 @@ declare class AlQuranClient {
     surahByEditions(request: SurahByEditionsRequest): Promise<SurahEditionsResponse>;
 }
 
-export { AlAdhanClient, enums$1 as AlAdhanEnums, requests$1 as AlAdhanRequests, types$1 as AlAdhanTypes, AlQuranClient, enums as AlQuranEnums, requests as AlQuranRequests, types as AlQuranTypes, type ApiError, ApiException, type BinaryResponse, type ClientOptions };
+interface Logo {
+    type?: string | null;
+    url?: string | null;
+}
+interface Category {
+    id: string;
+    name: string;
+    slug: string;
+}
+interface CompanyAlternative {
+    id: string;
+    name: string;
+    description?: string | null;
+    website?: string | null;
+    logo?: Logo | null;
+}
+interface Company {
+    id: string;
+    name: string;
+    description?: string | null;
+    type?: string | null;
+    website?: string | null;
+    logo?: Logo | null;
+    categories: Category[];
+    alternatives: CompanyAlternative[];
+}
+interface CategoriesResponse {
+    code: number;
+    status: string;
+    data: Category[];
+}
+interface CompaniesResponse {
+    code: number;
+    status: string;
+    data: Company[];
+}
+
+type types$1_CategoriesResponse = CategoriesResponse;
+type types$1_Category = Category;
+type types$1_CompaniesResponse = CompaniesResponse;
+type types$1_Company = Company;
+type types$1_CompanyAlternative = CompanyAlternative;
+type types$1_Logo = Logo;
+declare namespace types$1 {
+  export type { types$1_CategoriesResponse as CategoriesResponse, types$1_Category as Category, types$1_CompaniesResponse as CompaniesResponse, types$1_Company as Company, types$1_CompanyAlternative as CompanyAlternative, types$1_Logo as Logo };
+}
+
+declare class PaginationOptions {
+    readonly limit?: number | null;
+    readonly offset?: number | null;
+    constructor(params?: {
+        limit?: number | null;
+        offset?: number | null;
+    });
+    toQuery(): QueryParams;
+}
+
+declare class CategoriesRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class CategoryCompaniesRequest {
+    readonly slug: string;
+    readonly options: PaginationOptions;
+    constructor(slug: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class CompaniesRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class CompanyRequest {
+    readonly id: string;
+    constructor(id: string);
+    path(): string;
+}
+
+declare class SearchRequest {
+    readonly query: string;
+    readonly options: PaginationOptions;
+    constructor(query: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+type index$1_CategoriesRequest = CategoriesRequest;
+declare const index$1_CategoriesRequest: typeof CategoriesRequest;
+type index$1_CategoryCompaniesRequest = CategoryCompaniesRequest;
+declare const index$1_CategoryCompaniesRequest: typeof CategoryCompaniesRequest;
+type index$1_CompaniesRequest = CompaniesRequest;
+declare const index$1_CompaniesRequest: typeof CompaniesRequest;
+type index$1_CompanyRequest = CompanyRequest;
+declare const index$1_CompanyRequest: typeof CompanyRequest;
+type index$1_PaginationOptions = PaginationOptions;
+declare const index$1_PaginationOptions: typeof PaginationOptions;
+type index$1_SearchRequest = SearchRequest;
+declare const index$1_SearchRequest: typeof SearchRequest;
+declare namespace index$1 {
+  export { index$1_CategoriesRequest as CategoriesRequest, index$1_CategoryCompaniesRequest as CategoryCompaniesRequest, index$1_CompaniesRequest as CompaniesRequest, index$1_CompanyRequest as CompanyRequest, index$1_PaginationOptions as PaginationOptions, index$1_SearchRequest as SearchRequest };
+}
+
+declare class BoycottIsraeliClient {
+    private readonly http;
+    static readonly DEFAULT_BASE_URL = "https://api.boycottisraeli.biz/v1";
+    constructor(http: HttpClient);
+    static create(options?: ClientOptions): BoycottIsraeliClient;
+    categories(request: CategoriesRequest): Promise<CategoriesResponse>;
+    categoryCompanies(request: CategoryCompaniesRequest): Promise<CompaniesResponse>;
+    companies(request: CompaniesRequest): Promise<CompaniesResponse>;
+    company(request: CompanyRequest): Promise<CompaniesResponse>;
+    search(request: SearchRequest): Promise<CompaniesResponse>;
+}
+
+interface SermonDatePart {
+    name: string;
+    shortname: string;
+    number: string;
+}
+interface SermonDate {
+    iso8601: string;
+    month: SermonDatePart;
+    day: SermonDatePart;
+    year: string;
+}
+interface SermonEdition {
+    language: string;
+    format: string;
+    url: string;
+}
+interface Sermon {
+    title: string;
+    date: SermonDate;
+    type: string;
+    source: string;
+    editions: SermonEdition[];
+}
+interface MonthSermons {
+    sermons: Sermon[];
+    month: SermonDatePart;
+}
+interface SermonSource {
+    name: string;
+    handle: string;
+    years: number[];
+}
+interface SermonLanguage {
+    code: string;
+    name: string;
+}
+
+type types_MonthSermons = MonthSermons;
+type types_Sermon = Sermon;
+type types_SermonDate = SermonDate;
+type types_SermonDatePart = SermonDatePart;
+type types_SermonEdition = SermonEdition;
+type types_SermonLanguage = SermonLanguage;
+type types_SermonSource = SermonSource;
+declare namespace types {
+  export type { types_MonthSermons as MonthSermons, types_Sermon as Sermon, types_SermonDate as SermonDate, types_SermonDatePart as SermonDatePart, types_SermonEdition as SermonEdition, types_SermonLanguage as SermonLanguage, types_SermonSource as SermonSource };
+}
+
+declare class LanguagesRequest {
+    path(): string;
+}
+
+declare enum SermonType {
+    Friday = "friday",
+    Other = "other"
+}
+
+declare class MonthSermonsRequest {
+    readonly source: string;
+    readonly year: number;
+    readonly month: number;
+    readonly type: SermonType | null;
+    constructor(source: string, year: number, month: number, type?: SermonType | null);
+    path(): string;
+}
+
+declare class SourcesRequest {
+    path(): string;
+}
+
+declare class YearSermonsRequest {
+    readonly source: string;
+    readonly year: number;
+    readonly type: SermonType | null;
+    constructor(source: string, year: number, type?: SermonType | null);
+    path(): string;
+}
+
+type index_LanguagesRequest = LanguagesRequest;
+declare const index_LanguagesRequest: typeof LanguagesRequest;
+type index_MonthSermonsRequest = MonthSermonsRequest;
+declare const index_MonthSermonsRequest: typeof MonthSermonsRequest;
+type index_SermonType = SermonType;
+declare const index_SermonType: typeof SermonType;
+type index_SourcesRequest = SourcesRequest;
+declare const index_SourcesRequest: typeof SourcesRequest;
+type index_YearSermonsRequest = YearSermonsRequest;
+declare const index_YearSermonsRequest: typeof YearSermonsRequest;
+declare namespace index {
+  export { index_LanguagesRequest as LanguagesRequest, index_MonthSermonsRequest as MonthSermonsRequest, index_SermonType as SermonType, index_SourcesRequest as SourcesRequest, index_YearSermonsRequest as YearSermonsRequest };
+}
+
+declare class SermonsClient {
+    private readonly http;
+    static readonly DEFAULT_BASE_URL = "https://sermons.islamic.network/api";
+    constructor(http: HttpClient);
+    static create(options?: ClientOptions): SermonsClient;
+    sources(request: SourcesRequest): Promise<SermonSource[]>;
+    languages(request: LanguagesRequest): Promise<SermonLanguage[]>;
+    yearSermons(request: YearSermonsRequest): Promise<MonthSermons[]>;
+    monthSermons(request: MonthSermonsRequest): Promise<MonthSermons>;
+}
+
+export { AlAdhanClient, enums$1 as AlAdhanEnums, index$3 as AlAdhanRequests, types$3 as AlAdhanTypes, AlQuranClient, enums as AlQuranEnums, index$2 as AlQuranRequests, types$2 as AlQuranTypes, type ApiError, ApiException, type BinaryResponse, BoycottIsraeliClient, index$1 as BoycottIsraeliRequests, types$1 as BoycottIsraeliTypes, type ClientOptions, SermonsClient, index as SermonsRequests, types as SermonsTypes };

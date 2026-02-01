@@ -50,7 +50,7 @@ import type {
   SurahByEditionsRequest,
   SurahListRequest,
   SurahRequest
-} from "./requests";
+} from "./requests/";
 
 export class AlQuranClient {
   static readonly DEFAULT_BASE_URL = "https://api.alquran.cloud/v1";

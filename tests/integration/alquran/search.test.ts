@@ -22,7 +22,7 @@ describe("AlQuran search", () => {
     "search surah",
     async () => {
       const client = AlQuranClient.create();
-      const response = await client.searchBySurah(new SearchSurahRequest("Path", "1"));
+      const response = await client.searchBySurah(new SearchSurahRequest("Path", 1));
 
       expect(response.code).toBe(200);
       expect(response.status).toBe("OK");
@@ -36,7 +36,7 @@ describe("AlQuran search", () => {
     async () => {
       const client = AlQuranClient.create();
       const response = await client.searchBySurahLanguage(
-        new SearchSurahLanguageRequest("Path", "1", "en.sahih")
+        new SearchSurahLanguageRequest("Path", 1, "en.sahih")
       );
 
       expect(response.code).toBe(200);
