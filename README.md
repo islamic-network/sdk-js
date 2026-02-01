@@ -5,6 +5,8 @@ Typed SDK for the Islamic Network APIs (AlAdhan + AlQuran) designed to work in R
 Supported APIs:
 - AlAdhan (prayer times, Islamic calendar, qibla, Asma Al Husna)
 - AlQuran (surahs, ayahs, sections, editions, search, sajda, meta)
+- Boycott Israeli (companies, categories, search)
+- Sermons (sources, languages, year/month sermon feeds)
 
 ## Installation
 
@@ -88,6 +90,54 @@ console.log(ayah.data.text);
 
 const editions = await client.editions(new AlQuranRequests.EditionListRequest(null, "text", "en"));
 console.log(editions.data[0]?.identifier);
+```
+
+### Boycott Israeli
+
+```ts
+import { BoycottIsraeliClient, BoycottIsraeliRequests } from "@islamic-network/sdk";
+
+const client = BoycottIsraeliClient.create();
+
+const categories = await client.categories(
+  new BoycottIsraeliRequests.CategoriesRequest(
+    new BoycottIsraeliRequests.PaginationOptions({ limit: 5 })
+  )
+);
+
+const companies = await client.search(
+  new BoycottIsraeliRequests.SearchRequest(
+    "food",
+    new BoycottIsraeliRequests.PaginationOptions({ limit: 2 })
+  )
+);
+
+console.log(categories.data[0]?.name);
+console.log(companies.data[0]?.name);
+```
+
+### Sermons
+
+```ts
+import { SermonsClient, SermonsRequests } from "@islamic-network/sdk";
+
+const client = SermonsClient.create();
+
+const sources = await client.sources(new SermonsRequests.SourcesRequest());
+const languages = await client.languages(new SermonsRequests.LanguagesRequest());
+
+const months = await client.yearSermons(
+  new SermonsRequests.YearSermonsRequest("uae-awqaf", 2021, SermonsRequests.SermonType.Friday)
+);
+
+const month = await client.monthSermons(
+  new SermonsRequests.MonthSermonsRequest("uae-awqaf", 2021, 7, SermonsRequests.SermonType.Friday)
+);
+
+console.log(sources[0]?.handle);
+console.log(languages[0]?.code);
+console.log(months[0]?.sermons[0]?.title);
+console.log(month.month.number);
 ```
 
 ## Configuration

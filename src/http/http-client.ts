@@ -1,6 +1,6 @@
 import { buildUrl } from "../utils/http";
 import type { ApiError, BinaryResponse, FetchLike, QueryParams } from "./types";
-import { ApiException } from "./types";
+import { ApiException } from "./api-exception";
 
 export interface HttpClientConfig {
   baseUrl: string;
@@ -137,4 +137,4 @@ export class HttpClient {
 }
 
 export type { ApiError, BinaryResponse } from "./types";
-export { ApiException } from "./types";
+export { ApiException } from "./api-exception";

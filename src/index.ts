@@ -1,5 +1,7 @@
 export { AlAdhanClient } from "./aladhan/aladhan-client";
 export { AlQuranClient } from "./alquran/alquran-client";
+export { BoycottIsraeliClient } from "./boycott-israeli/boycott-israeli-client";
+export { SermonsClient } from "./sermons/sermons-client";
 
 export { ApiException } from "./http/http-client";
 export type { ApiError, BinaryResponse } from "./http/http-client";
@@ -12,3 +14,9 @@ export * as AlAdhanTypes from "./aladhan/types";
 export * as AlQuranEnums from "./alquran/enums";
 export * as AlQuranRequests from "./alquran/requests";
 export * as AlQuranTypes from "./alquran/types";
+
+export * as BoycottIsraeliRequests from "./boycott-israeli/requests";
+export * as BoycottIsraeliTypes from "./boycott-israeli/types";
+
+export * as SermonsRequests from "./sermons/requests";
+export * as SermonsTypes from "./sermons/types";
