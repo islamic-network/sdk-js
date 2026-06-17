@@ -33,6 +33,16 @@ export class AlAdhanClient {
     return new AlAdhanClient(http);
   }
 
+  /**
+   * Async equivalent of {@link AlAdhanClient.create}. Today this just
+   * resolves to the synchronous result; the async signature reserves
+   * the slot for future capability-probe work so callers in async
+   * scope don't have to mix sync + async factories.
+   */
+  static async createAsync(options: ClientOptions = {}): Promise<AlAdhanClient> {
+    return AlAdhanClient.create(options);
+  }
+
   prayerTimes(): PrayerTimesClient {
     return this.prayerTimesClient;
   }

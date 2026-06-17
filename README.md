@@ -80,16 +80,108 @@ const url = URL.createObjectURL(blob);
 
 ### AlQuran
 
+Every method on `AlQuranClient` accepts either bare arguments or the
+matching `*Request` class — pick whichever reads better:
+
 ```ts
-import { AlQuranClient, AlQuranRequests } from "@islamic-network/sdk";
+import { AlQuranClient, AlQuranRequests } from "@islamicnetwork/sdk";
 
 const client = AlQuranClient.create();
 
-const ayah = await client.ayahByNumber(new AlQuranRequests.AyahByNumberRequest(5));
-console.log(ayah.data.text);
+// Bare arguments — concise, recommended for app code.
+const fatiha = await client.surahByEditions(1, ["quran-uthmani", "en.sahih"]);
+const kursi  = await client.ayahByNumberEdition("2:255", "en.sahih");
+const page2  = await client.page(2);
+const results = await client.search("mercy");
 
-const editions = await client.editions(new AlQuranRequests.EditionListRequest(null, "text", "en"));
-console.log(editions.data[0]?.identifier);
+// Request-class form — still supported. Useful when you need to
+// customise SectionOptions or pre-build a request elsewhere.
+const ayah = await client.ayahByNumber(new AlQuranRequests.AyahByNumberRequest(5));
+const editions = await client.editions(
+  new AlQuranRequests.EditionListRequest(null, "text", "en"),
+);
+```
+
+Ayah references accept either a global number (`1`–`6236`) or a
+sūrah-ayah string (`"2:255"`):
+
+```ts
+await client.ayahByNumberEdition(262, "en.sahih");   // by global number
+await client.ayahByNumberEdition("2:255", "en.sahih"); // by surah:ayah
+```
+
+#### `surahListWithMeta()`
+
+`surahList` joined with `/meta` so each sūrah carries `firstPage` (in the
+604-page muṣḥaf) and `firstAyahGlobalNumber` (1–6236). `/meta` is
+memoised on the client instance — repeated calls are one HTTP round-trip
+in total.
+
+```ts
+const list = await client.surahListWithMeta();
+for (const s of list.data) {
+  console.log(s.number, s.englishName, "page", s.firstPage);
+}
+```
+
+#### `searchEnriched()`
+
+Search and enrich each match with the Arabic counterpart (from
+`quran-uthmani`) plus pre-computed character-offset highlights of the
+query inside the match text. Heavy consumers can opt out via
+`SearchOptions`.
+
+```ts
+const res = await client.searchEnriched("mercy");
+for (const m of res.data.matches) {
+  console.log(`${m.surah.englishName} ${m.numberInSurah}: ${m.text}`);
+  console.log("   arabic:", m.arabic);
+  console.log("   matches at:", m.highlights);   // e.g. [[4, 9], [42, 47]]
+}
+
+// Skip the Arabic counterpart fetches and/or highlight computation:
+await client.searchEnriched("mercy", { includeArabic: false });
+await client.searchEnriched("mercy", { computeHighlights: false });
+await client.searchEnriched("mercy", { arabicFetchLimit: 10 });  // cap fetches
+```
+
+Also available: `searchBySurahEnriched(query, surahNumber, options?)`
+and `searchBySurahLanguageEnriched(query, surahNumber, language, options?)`.
+
+### Async factories
+
+Every client offers `createAsync(options?)` alongside `create(options?)`
+so async-scope callers don't have to mix sync + async factories:
+
+```ts
+const client = await AlQuranClient.createAsync();
+```
+
+Today `createAsync` resolves to the synchronous `create` result; the
+async signature reserves the slot for future capability-probe work
+(e.g. preloading `/meta`).
+
+### Error handling
+
+Every method throws `ApiException` on non-2xx responses. Catch via
+`instanceof` to access the `statusCode` and the upstream payload:
+
+```ts
+import { AlQuranClient, ApiException } from "@islamicnetwork/sdk";
+
+const client = AlQuranClient.create();
+
+try {
+  await client.surah(999); // out-of-range
+} catch (e) {
+  if (e instanceof ApiException) {
+    if (e.statusCode === 404)  // surah doesn't exist
+    if (e.statusCode === 429)  // rate-limited
+    console.error(e.error?.status, e.error?.data);
+  } else {
+    throw e;
+  }
+}
 ```
 
 ### Boycott Israeli

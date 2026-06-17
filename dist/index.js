@@ -310,6 +310,15 @@ var _AlAdhanClient = class _AlAdhanClient {
     });
     return new _AlAdhanClient(http);
   }
+  /**
+   * Async equivalent of {@link AlAdhanClient.create}. Today this just
+   * resolves to the synchronous result; the async signature reserves
+   * the slot for future capability-probe work so callers in async
+   * scope don't have to mix sync + async factories.
+   */
+  static async createAsync(options = {}) {
+    return _AlAdhanClient.create(options);
+  }
   prayerTimes() {
     return this.prayerTimesClient;
   }
@@ -326,11 +335,716 @@ var _AlAdhanClient = class _AlAdhanClient {
 _AlAdhanClient.DEFAULT_BASE_URL = "https://api.aladhan.com/v1";
 var AlAdhanClient = _AlAdhanClient;
 
+// src/alquran/requests/index.ts
+var requests_exports = {};
+__export(requests_exports, {
+  AyahByNumberEditionRequest: () => AyahByNumberEditionRequest,
+  AyahByNumberEditionsRequest: () => AyahByNumberEditionsRequest,
+  AyahByNumberRequest: () => AyahByNumberRequest,
+  EditionFormatRequest: () => EditionFormatRequest,
+  EditionFormatsRequest: () => EditionFormatsRequest,
+  EditionLanguageRequest: () => EditionLanguageRequest,
+  EditionLanguagesRequest: () => EditionLanguagesRequest,
+  EditionListRequest: () => EditionListRequest,
+  EditionTypeRequest: () => EditionTypeRequest,
+  EditionTypesRequest: () => EditionTypesRequest,
+  HizbQuarterByEditionRequest: () => HizbQuarterByEditionRequest,
+  HizbQuarterRequest: () => HizbQuarterRequest,
+  JuzByEditionRequest: () => JuzByEditionRequest,
+  JuzRequest: () => JuzRequest,
+  ManzilByEditionRequest: () => ManzilByEditionRequest,
+  ManzilRequest: () => ManzilRequest,
+  MetaRequest: () => MetaRequest,
+  PageByEditionRequest: () => PageByEditionRequest,
+  PageRequest: () => PageRequest,
+  QuranByEditionRequest: () => QuranByEditionRequest,
+  QuranRequest: () => QuranRequest,
+  RandomAyahByEditionRequest: () => RandomAyahByEditionRequest,
+  RandomAyahByEditionsRequest: () => RandomAyahByEditionsRequest,
+  RandomAyahRequest: () => RandomAyahRequest,
+  RukuByEditionRequest: () => RukuByEditionRequest,
+  RukuRequest: () => RukuRequest,
+  SajdaByEditionRequest: () => SajdaByEditionRequest,
+  SajdaRequest: () => SajdaRequest,
+  SearchRequest: () => SearchRequest,
+  SearchSurahLanguageRequest: () => SearchSurahLanguageRequest,
+  SearchSurahRequest: () => SearchSurahRequest,
+  SectionOptions: () => SectionOptions,
+  SurahByEditionRequest: () => SurahByEditionRequest,
+  SurahByEditionsRequest: () => SurahByEditionsRequest,
+  SurahListRequest: () => SurahListRequest,
+  SurahRequest: () => SurahRequest
+});
+
+// src/alquran/requests/AyahByNumberEditionRequest.ts
+var AyahByNumberEditionRequest = class {
+  /**
+   * @param number  Global ayah number (1–6236) OR a sūrah-ayah reference
+   *                such as `"2:255"`. Both forms are accepted by the
+   *                upstream endpoint.
+   * @param edition Edition identifier, e.g. `"quran-uthmani"` or `"en.sahih"`.
+   */
+  constructor(number, edition, acceptEncoding = null) {
+    this.number = number;
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/${this.number}/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/AyahByNumberEditionsRequest.ts
+var AyahByNumberEditionsRequest = class {
+  /**
+   * @param number   Global ayah number (1–6236) OR a sūrah-ayah reference
+   *                 such as `"2:255"`. Both forms are accepted upstream.
+   * @param editions Edition identifiers; at least one is required.
+   */
+  constructor(number, editions, acceptEncoding = null) {
+    this.number = number;
+    if (editions.length === 0) {
+      throw new Error("At least one edition is required.");
+    }
+    this.editions = [...editions];
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/${this.number}/editions/${this.editions.join(",")}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/AyahByNumberRequest.ts
+var AyahByNumberRequest = class {
+  /**
+   * @param number Either a global ayah number (1–6236) or a sūrah-ayah
+   *               reference such as `"2:255"`. Both forms are accepted by
+   *               the upstream endpoint.
+   */
+  constructor(number, acceptEncoding = null) {
+    this.number = number;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/${this.number}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/EditionFormatRequest.ts
+var EditionFormatRequest = class {
+  constructor(format, acceptEncoding = null) {
+    this.format = format;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/edition/format/${this.format}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/EditionFormatsRequest.ts
+var EditionFormatsRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition/format";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/EditionLanguageRequest.ts
+var EditionLanguageRequest = class {
+  constructor(language, acceptEncoding = null) {
+    this.language = language;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/edition/language/${this.language}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/EditionLanguagesRequest.ts
+var EditionLanguagesRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition/language";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/EditionListRequest.ts
+var EditionListRequest = class {
+  constructor(type = null, format = null, language = null, acceptEncoding = null) {
+    this.type = type;
+    this.format = format;
+    this.language = language;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition";
+  }
+  toQuery() {
+    const query = {};
+    if (this.type) {
+      query.type = this.type;
+    }
+    if (this.format) {
+      query.format = this.format;
+    }
+    if (this.language) {
+      query.language = this.language;
+    }
+    return query;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/EditionTypeRequest.ts
+var EditionTypeRequest = class {
+  constructor(type, acceptEncoding = null) {
+    this.type = type;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/edition/type/${this.type}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/EditionTypesRequest.ts
+var EditionTypesRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/edition/type";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/SectionOptions.ts
+var SectionOptions = class {
+  constructor(params = {}) {
+    this.offset = params.offset ?? null;
+    this.limit = params.limit ?? null;
+    this.acceptEncoding = params.acceptEncoding ?? null;
+  }
+  toQuery() {
+    const query = {};
+    if (this.offset !== null && this.offset !== void 0) {
+      query.offset = this.offset;
+    }
+    if (this.limit !== null && this.limit !== void 0) {
+      query.limit = this.limit;
+    }
+    return query;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/HizbQuarterByEditionRequest.ts
+var HizbQuarterByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/hizbQuarter/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/HizbQuarterRequest.ts
+var HizbQuarterRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/hizbQuarter/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/JuzByEditionRequest.ts
+var JuzByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/juz/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/JuzRequest.ts
+var JuzRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/juz/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/ManzilByEditionRequest.ts
+var ManzilByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/manzil/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/ManzilRequest.ts
+var ManzilRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/manzil/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/MetaRequest.ts
+var MetaRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/meta";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/PageByEditionRequest.ts
+var PageByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/page/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/PageRequest.ts
+var PageRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/page/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/QuranByEditionRequest.ts
+var QuranByEditionRequest = class {
+  constructor(edition, acceptEncoding = null) {
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/quran/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/QuranRequest.ts
+var QuranRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/quran";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/RandomAyahByEditionRequest.ts
+var RandomAyahByEditionRequest = class {
+  constructor(edition, acceptEncoding = null) {
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/random/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/RandomAyahByEditionsRequest.ts
+var RandomAyahByEditionsRequest = class {
+  constructor(editions, acceptEncoding = null) {
+    if (editions.length === 0) {
+      throw new Error("At least one edition is required.");
+    }
+    this.editions = [...editions];
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/ayah/random/editions/${this.editions.join(",")}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/RandomAyahRequest.ts
+var RandomAyahRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/ayah/random";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/RukuByEditionRequest.ts
+var RukuByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/ruku/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/RukuRequest.ts
+var RukuRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/ruku/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/SajdaByEditionRequest.ts
+var SajdaByEditionRequest = class {
+  constructor(edition, acceptEncoding = null) {
+    this.edition = edition;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/sajda/${this.edition}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/SajdaRequest.ts
+var SajdaRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/sajda";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/SearchRequest.ts
+var SearchRequest = class {
+  constructor(query, acceptEncoding = null) {
+    this.query = query;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/search/${this.query}/all`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/SearchSurahLanguageRequest.ts
+var SearchSurahLanguageRequest = class {
+  constructor(query, surahNumber, language, acceptEncoding = null) {
+    this.query = query;
+    this.surahNumber = surahNumber;
+    this.language = language;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/search/${this.query}/${this.surahNumber}/${this.language}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/SearchSurahRequest.ts
+var SearchSurahRequest = class {
+  constructor(query, surahNumber, acceptEncoding = null) {
+    this.query = query;
+    this.surahNumber = surahNumber;
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return `/search/${this.query}/${this.surahNumber}`;
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/SurahByEditionRequest.ts
+var SurahByEditionRequest = class {
+  constructor(number, edition, options = new SectionOptions()) {
+    this.number = number;
+    this.edition = edition;
+    this.options = options;
+  }
+  path() {
+    return `/surah/${this.number}/${this.edition}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/SurahByEditionsRequest.ts
+var SurahByEditionsRequest = class {
+  constructor(number, editions, options = new SectionOptions()) {
+    this.number = number;
+    this.editions = Array.isArray(editions) ? editions : [editions];
+    this.options = options;
+  }
+  path() {
+    return `/surah/${this.number}/editions/${this.editions.join(",")}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
+// src/alquran/requests/SurahListRequest.ts
+var SurahListRequest = class {
+  constructor(acceptEncoding = null) {
+    this.acceptEncoding = acceptEncoding;
+  }
+  path() {
+    return "/surah";
+  }
+  toHeaders() {
+    if (!this.acceptEncoding) {
+      return {};
+    }
+    return { "Accept-Encoding": this.acceptEncoding };
+  }
+};
+
+// src/alquran/requests/SurahRequest.ts
+var SurahRequest = class {
+  constructor(number, options = new SectionOptions()) {
+    this.number = number;
+    this.options = options;
+  }
+  path() {
+    return `/surah/${this.number}`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+  toHeaders() {
+    return this.options.toHeaders();
+  }
+};
+
 // src/alquran/alquran-client.ts
 var _AlQuranClient = class _AlQuranClient {
   constructor(http) {
     this.http = http;
+    /** In-process cache of the `/meta` payload — it never changes. */
+    this.metaCache = null;
   }
+  /** Construct a client with sane defaults. Synchronous — no I/O. */
   static create(options = {}) {
     const http = new HttpClient({
       baseUrl: options.baseUrl ?? _AlQuranClient.DEFAULT_BASE_URL,
@@ -342,114 +1056,280 @@ var _AlQuranClient = class _AlQuranClient {
     });
     return new _AlQuranClient(http);
   }
-  randomAyah(request) {
+  /**
+   * Async equivalent of {@link AlQuranClient.create}. Today this is just
+   * `Promise.resolve(create(opts))`; the async signature reserves the
+   * slot for future capability-probe work (e.g. preloading `/meta`) so
+   * callers in async scope don't have to mix sync + async factories.
+   */
+  static async createAsync(options = {}) {
+    return _AlQuranClient.create(options);
+  }
+  ayahByNumber(numberOrRequest, acceptEncoding = null) {
+    const request = numberOrRequest instanceof AyahByNumberRequest ? numberOrRequest : new AyahByNumberRequest(numberOrRequest, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  randomAyahByEdition(request) {
+  ayahByNumberEdition(numberOrRequest, edition, acceptEncoding = null) {
+    const request = numberOrRequest instanceof AyahByNumberEditionRequest ? numberOrRequest : new AyahByNumberEditionRequest(numberOrRequest, edition, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  randomAyahByEditions(request) {
+  ayahByNumberEditions(numberOrRequest, editions, acceptEncoding = null) {
+    const request = numberOrRequest instanceof AyahByNumberEditionsRequest ? numberOrRequest : new AyahByNumberEditionsRequest(numberOrRequest, editions, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  ayahByNumber(request) {
+  randomAyah(arg = null) {
+    const request = arg instanceof RandomAyahRequest ? arg : new RandomAyahRequest(arg);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  ayahByNumberEdition(request) {
+  randomAyahByEdition(editionOrRequest, acceptEncoding = null) {
+    const request = editionOrRequest instanceof RandomAyahByEditionRequest ? editionOrRequest : new RandomAyahByEditionRequest(editionOrRequest, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  ayahByNumberEditions(request) {
+  randomAyahByEditions(editionsOrRequest, acceptEncoding = null) {
+    const request = editionsOrRequest instanceof RandomAyahByEditionsRequest ? editionsOrRequest : new RandomAyahByEditionsRequest(editionsOrRequest, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  surah(numberOrRequest, options) {
+    const request = numberOrRequest instanceof SurahRequest ? numberOrRequest : new SurahRequest(numberOrRequest, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  surahByEdition(numberOrRequest, edition, options) {
+    const request = numberOrRequest instanceof SurahByEditionRequest ? numberOrRequest : new SurahByEditionRequest(numberOrRequest, edition, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  surahByEditions(numberOrRequest, editions, options) {
+    const request = numberOrRequest instanceof SurahByEditionsRequest ? numberOrRequest : new SurahByEditionsRequest(numberOrRequest, editions, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  surahList(arg = null) {
+    const request = arg instanceof SurahListRequest ? arg : new SurahListRequest(arg);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  /**
+   * List all 114 sūrahs enriched with `firstPage` and
+   * `firstAyahGlobalNumber` from the `/meta` endpoint — pairs `/surah`
+   * with `/meta` in one helper so the consumer can render a fihrist
+   * with page numbers without a second roundtrip. `/meta` is memoised
+   * on the client instance.
+   */
+  async surahListWithMeta() {
+    const [list, meta] = await Promise.all([
+      this.surahList(),
+      this.cachedMeta()
+    ]);
+    const surahRefs = meta.data.surahs.references;
+    const enriched = list.data.map((s) => {
+      const ref = surahRefs.find((r) => r.number === s.number);
+      return {
+        ...s,
+        firstPage: pageForSurah(s.number, meta),
+        firstAyahGlobalNumber: globalAyahForSurahStart(s.number, meta),
+        // Backfill richer fields from meta if the bare list omitted them.
+        englishNameTranslation: s.englishNameTranslation ?? ref?.englishNameTranslation ?? null,
+        revelationType: s.revelationType ?? ref?.revelationType ?? null,
+        numberOfAyahs: s.numberOfAyahs ?? ref?.numberOfAyahs ?? null
+      };
+    });
+    return { code: list.code, status: list.status, data: enriched };
+  }
+  juz(numberOrRequest, options) {
+    const request = numberOrRequest instanceof JuzRequest ? numberOrRequest : new JuzRequest(numberOrRequest, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  juzByEdition(numberOrRequest, edition, options) {
+    const request = numberOrRequest instanceof JuzByEditionRequest ? numberOrRequest : new JuzByEditionRequest(numberOrRequest, edition, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hizbQuarter(numberOrRequest, options) {
+    const request = numberOrRequest instanceof HizbQuarterRequest ? numberOrRequest : new HizbQuarterRequest(numberOrRequest, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  hizbQuarterByEdition(numberOrRequest, edition, options) {
+    const request = numberOrRequest instanceof HizbQuarterByEditionRequest ? numberOrRequest : new HizbQuarterByEditionRequest(numberOrRequest, edition, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  manzil(numberOrRequest, options) {
+    const request = numberOrRequest instanceof ManzilRequest ? numberOrRequest : new ManzilRequest(numberOrRequest, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  manzilByEdition(numberOrRequest, edition, options) {
+    const request = numberOrRequest instanceof ManzilByEditionRequest ? numberOrRequest : new ManzilByEditionRequest(numberOrRequest, edition, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  page(numberOrRequest, options) {
+    const request = numberOrRequest instanceof PageRequest ? numberOrRequest : new PageRequest(numberOrRequest, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  pageByEdition(numberOrRequest, edition, options) {
+    const request = numberOrRequest instanceof PageByEditionRequest ? numberOrRequest : new PageByEditionRequest(numberOrRequest, edition, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  ruku(numberOrRequest, options) {
+    const request = numberOrRequest instanceof RukuRequest ? numberOrRequest : new RukuRequest(numberOrRequest, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  rukuByEdition(numberOrRequest, edition, options) {
+    const request = numberOrRequest instanceof RukuByEditionRequest ? numberOrRequest : new RukuByEditionRequest(numberOrRequest, edition, options ?? new SectionOptions());
+    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+  }
+  meta(arg = null) {
+    const request = arg instanceof MetaRequest ? arg : new MetaRequest(arg);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  /** Fetch + memoise `/meta` on this client instance. */
+  async cachedMeta() {
+    if (this.metaCache) return this.metaCache;
+    const m = await this.meta();
+    this.metaCache = m;
+    return m;
+  }
+  quran(arg = null) {
+    const request = arg instanceof QuranRequest ? arg : new QuranRequest(arg);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  quranByEdition(editionOrRequest, acceptEncoding = null) {
+    const request = editionOrRequest instanceof QuranByEditionRequest ? editionOrRequest : new QuranByEditionRequest(editionOrRequest, acceptEncoding);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  sajda(arg = null) {
+    const request = arg instanceof SajdaRequest ? arg : new SajdaRequest(arg);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  sajdaByEdition(editionOrRequest, acceptEncoding = null) {
+    const request = editionOrRequest instanceof SajdaByEditionRequest ? editionOrRequest : new SajdaByEditionRequest(editionOrRequest, acceptEncoding);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  search(queryOrRequest, acceptEncoding = null) {
+    const request = queryOrRequest instanceof SearchRequest ? queryOrRequest : new SearchRequest(queryOrRequest, acceptEncoding);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  searchBySurah(queryOrRequest, surahNumber, acceptEncoding = null) {
+    const request = queryOrRequest instanceof SearchSurahRequest ? queryOrRequest : new SearchSurahRequest(queryOrRequest, surahNumber, acceptEncoding);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  searchBySurahLanguage(queryOrRequest, surahNumber, language, acceptEncoding = null) {
+    const request = queryOrRequest instanceof SearchSurahLanguageRequest ? queryOrRequest : new SearchSurahLanguageRequest(queryOrRequest, surahNumber, language, acceptEncoding);
+    return this.http.getJson(request.path(), {}, request.toHeaders());
+  }
+  /**
+   * Search and enrich each result with the Arabic counterpart (from
+   * `quran-uthmani`) and pre-computed character-offset highlights of
+   * the query inside the match text.
+   *
+   * @param query   Search term.
+   * @param options Tunables — see {@link SearchOptions}. The Arabic
+   *                fetch is capped at the first 50 matches by default
+   *                to bound API quota usage; set
+   *                `arabicFetchLimit` to override.
+   */
+  async searchEnriched(query, options = {}) {
+    const base = await this.search(query);
+    return this.enrichSearchResponse(base, query, options);
+  }
+  async searchBySurahEnriched(query, surahNumber, options = {}) {
+    const base = await this.searchBySurah(query, surahNumber);
+    return this.enrichSearchResponse(base, query, options);
+  }
+  async searchBySurahLanguageEnriched(query, surahNumber, language, options = {}) {
+    const base = await this.searchBySurahLanguage(query, surahNumber, language);
+    return this.enrichSearchResponse(base, query, options);
+  }
+  async enrichSearchResponse(base, query, options) {
+    const {
+      includeArabic = true,
+      computeHighlights = true,
+      arabicFetchLimit = 50
+    } = options;
+    const matches = base.data.matches;
+    const enrichedMatches = matches.map((m) => ({
+      ...m,
+      highlights: computeHighlights ? highlightRanges(m.text, query) : []
+    }));
+    if (includeArabic && matches.length > 0) {
+      const slice = enrichedMatches.slice(0, arabicFetchLimit);
+      const arabicFetches = slice.map(async (m) => {
+        try {
+          const res = await this.ayahByNumberEdition(m.number, "quran-uthmani");
+          m.arabic = res.data.text;
+        } catch {
+        }
+      });
+      await Promise.all(arabicFetches);
+    }
+    const data = {
+      count: base.data.count,
+      matches: enrichedMatches
+    };
+    return { code: base.code, status: base.status, data };
   }
   editions(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
+    const req = request ?? new EditionListRequest();
+    return this.http.getJson(req.path(), req.toQuery(), req.toHeaders());
   }
-  editionTypes(request) {
+  editionTypes(arg = null) {
+    const request = arg instanceof EditionTypesRequest ? arg : new EditionTypesRequest(arg);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  editionsByType(request) {
+  editionsByType(typeOrRequest, acceptEncoding = null) {
+    const request = typeOrRequest instanceof EditionTypeRequest ? typeOrRequest : new EditionTypeRequest(typeOrRequest, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  editionFormats(request) {
+  editionFormats(arg = null) {
+    const request = arg instanceof EditionFormatsRequest ? arg : new EditionFormatsRequest(arg);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  editionsByFormat(request) {
+  editionsByFormat(formatOrRequest, acceptEncoding = null) {
+    const request = formatOrRequest instanceof EditionFormatRequest ? formatOrRequest : new EditionFormatRequest(formatOrRequest, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  editionLanguages(request) {
+  editionLanguages(arg = null) {
+    const request = arg instanceof EditionLanguagesRequest ? arg : new EditionLanguagesRequest(arg);
     return this.http.getJson(request.path(), {}, request.toHeaders());
   }
-  editionsByLanguage(request) {
+  editionsByLanguage(languageOrRequest, acceptEncoding = null) {
+    const request = languageOrRequest instanceof EditionLanguageRequest ? languageOrRequest : new EditionLanguageRequest(languageOrRequest, acceptEncoding);
     return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  hizbQuarter(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  hizbQuarterByEdition(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  juz(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  juzByEdition(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  manzil(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  manzilByEdition(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  page(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  pageByEdition(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  ruku(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  rukuByEdition(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  meta(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  quran(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  quranByEdition(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  sajda(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  sajdaByEdition(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  search(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  searchBySurah(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  searchBySurahLanguage(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  surahList(request) {
-    return this.http.getJson(request.path(), {}, request.toHeaders());
-  }
-  surah(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  surahByEdition(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
-  }
-  surahByEditions(request) {
-    return this.http.getJson(request.path(), request.toQuery(), request.toHeaders());
   }
 };
 _AlQuranClient.DEFAULT_BASE_URL = "https://api.alquran.cloud/v1";
 var AlQuranClient = _AlQuranClient;
+function pageForSurah(surahNumber, meta) {
+  const pageRefs = meta.data.pages.references;
+  for (let i = 0; i < pageRefs.length; i++) {
+    const ref = pageRefs[i];
+    if (ref && ref.surah === surahNumber && ref.ayah === 1) return i + 1;
+  }
+  let candidate = 1;
+  for (let i = 0; i < pageRefs.length; i++) {
+    const ref = pageRefs[i];
+    if (!ref) continue;
+    if (ref.surah <= surahNumber) candidate = i + 1;
+    else break;
+  }
+  return candidate;
+}
+function globalAyahForSurahStart(surahNumber, meta) {
+  let n = 1;
+  for (const ref of meta.data.surahs.references) {
+    if (ref.number === surahNumber) return n;
+    n += ref.numberOfAyahs;
+  }
+  return n;
+}
+function highlightRanges(text, query) {
+  if (!query) return [];
+  const ranges = [];
+  const haystack = text.toLowerCase();
+  const needle = query.toLowerCase();
+  let from = 0;
+  while (from <= haystack.length - needle.length) {
+    const idx = haystack.indexOf(needle, from);
+    if (idx === -1) break;
+    ranges.push([idx, idx + needle.length]);
+    from = idx + needle.length;
+  }
+  return ranges;
+}
 
 // src/boycott-israeli/boycott-israeli-client.ts
 var _BoycottIsraeliClient = class _BoycottIsraeliClient {
@@ -466,6 +1346,10 @@ var _BoycottIsraeliClient = class _BoycottIsraeliClient {
       ...options.fetch ? { fetch: options.fetch } : {}
     });
     return new _BoycottIsraeliClient(http);
+  }
+  /** Async factory mirroring {@link BoycottIsraeliClient.create}. */
+  static async createAsync(options = {}) {
+    return _BoycottIsraeliClient.create(options);
   }
   categories(request) {
     return this.http.getJson(request.path(), request.toQuery());
@@ -501,6 +1385,10 @@ var _SermonsClient = class _SermonsClient {
       ...options.fetch ? { fetch: options.fetch } : {}
     });
     return new _SermonsClient(http);
+  }
+  /** Async factory mirroring {@link SermonsClient.create}. */
+  static async createAsync(options = {}) {
+    return _SermonsClient.create(options);
   }
   sources(request) {
     return this.http.getJson(request.path());
@@ -593,8 +1481,8 @@ var ContentEncoding = /* @__PURE__ */ ((ContentEncoding3) => {
 })(ContentEncoding || {});
 
 // src/aladhan/requests/index.ts
-var requests_exports = {};
-__export(requests_exports, {
+var requests_exports2 = {};
+__export(requests_exports2, {
   AsmaAlHusnaAllRequest: () => AsmaAlHusnaAllRequest,
   AsmaAlHusnaByNumberRequest: () => AsmaAlHusnaByNumberRequest,
   CalendarByAddressDateRangeRequest: () => CalendarByAddressDateRangeRequest,
@@ -1458,692 +2346,6 @@ var ContentEncoding2 = /* @__PURE__ */ ((ContentEncoding3) => {
   return ContentEncoding3;
 })(ContentEncoding2 || {});
 
-// src/alquran/requests/index.ts
-var requests_exports2 = {};
-__export(requests_exports2, {
-  AyahByNumberEditionRequest: () => AyahByNumberEditionRequest,
-  AyahByNumberEditionsRequest: () => AyahByNumberEditionsRequest,
-  AyahByNumberRequest: () => AyahByNumberRequest,
-  EditionFormatRequest: () => EditionFormatRequest,
-  EditionFormatsRequest: () => EditionFormatsRequest,
-  EditionLanguageRequest: () => EditionLanguageRequest,
-  EditionLanguagesRequest: () => EditionLanguagesRequest,
-  EditionListRequest: () => EditionListRequest,
-  EditionTypeRequest: () => EditionTypeRequest,
-  EditionTypesRequest: () => EditionTypesRequest,
-  HizbQuarterByEditionRequest: () => HizbQuarterByEditionRequest,
-  HizbQuarterRequest: () => HizbQuarterRequest,
-  JuzByEditionRequest: () => JuzByEditionRequest,
-  JuzRequest: () => JuzRequest,
-  ManzilByEditionRequest: () => ManzilByEditionRequest,
-  ManzilRequest: () => ManzilRequest,
-  MetaRequest: () => MetaRequest,
-  PageByEditionRequest: () => PageByEditionRequest,
-  PageRequest: () => PageRequest,
-  QuranByEditionRequest: () => QuranByEditionRequest,
-  QuranRequest: () => QuranRequest,
-  RandomAyahByEditionRequest: () => RandomAyahByEditionRequest,
-  RandomAyahByEditionsRequest: () => RandomAyahByEditionsRequest,
-  RandomAyahRequest: () => RandomAyahRequest,
-  RukuByEditionRequest: () => RukuByEditionRequest,
-  RukuRequest: () => RukuRequest,
-  SajdaByEditionRequest: () => SajdaByEditionRequest,
-  SajdaRequest: () => SajdaRequest,
-  SearchRequest: () => SearchRequest,
-  SearchSurahLanguageRequest: () => SearchSurahLanguageRequest,
-  SearchSurahRequest: () => SearchSurahRequest,
-  SectionOptions: () => SectionOptions,
-  SurahByEditionRequest: () => SurahByEditionRequest,
-  SurahByEditionsRequest: () => SurahByEditionsRequest,
-  SurahListRequest: () => SurahListRequest,
-  SurahRequest: () => SurahRequest
-});
-
-// src/alquran/requests/AyahByNumberEditionRequest.ts
-var AyahByNumberEditionRequest = class {
-  constructor(number, edition, acceptEncoding = null) {
-    this.number = number;
-    this.edition = edition;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/ayah/${this.number}/${this.edition}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/AyahByNumberEditionsRequest.ts
-var AyahByNumberEditionsRequest = class {
-  constructor(number, editions, acceptEncoding = null) {
-    this.number = number;
-    if (editions.length === 0) {
-      throw new Error("At least one edition is required.");
-    }
-    this.editions = [...editions];
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/ayah/${this.number}/editions/${this.editions.join(",")}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/AyahByNumberRequest.ts
-var AyahByNumberRequest = class {
-  constructor(number, acceptEncoding = null) {
-    this.number = number;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/ayah/${this.number}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/EditionFormatRequest.ts
-var EditionFormatRequest = class {
-  constructor(format, acceptEncoding = null) {
-    this.format = format;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/edition/format/${this.format}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/EditionFormatsRequest.ts
-var EditionFormatsRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/edition/format";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/EditionLanguageRequest.ts
-var EditionLanguageRequest = class {
-  constructor(language, acceptEncoding = null) {
-    this.language = language;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/edition/language/${this.language}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/EditionLanguagesRequest.ts
-var EditionLanguagesRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/edition/language";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/EditionListRequest.ts
-var EditionListRequest = class {
-  constructor(type = null, format = null, language = null, acceptEncoding = null) {
-    this.type = type;
-    this.format = format;
-    this.language = language;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/edition";
-  }
-  toQuery() {
-    const query = {};
-    if (this.type) {
-      query.type = this.type;
-    }
-    if (this.format) {
-      query.format = this.format;
-    }
-    if (this.language) {
-      query.language = this.language;
-    }
-    return query;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/EditionTypeRequest.ts
-var EditionTypeRequest = class {
-  constructor(type, acceptEncoding = null) {
-    this.type = type;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/edition/type/${this.type}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/EditionTypesRequest.ts
-var EditionTypesRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/edition/type";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/SectionOptions.ts
-var SectionOptions = class {
-  constructor(params = {}) {
-    this.offset = params.offset ?? null;
-    this.limit = params.limit ?? null;
-    this.acceptEncoding = params.acceptEncoding ?? null;
-  }
-  toQuery() {
-    const query = {};
-    if (this.offset !== null && this.offset !== void 0) {
-      query.offset = this.offset;
-    }
-    if (this.limit !== null && this.limit !== void 0) {
-      query.limit = this.limit;
-    }
-    return query;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/HizbQuarterByEditionRequest.ts
-var HizbQuarterByEditionRequest = class {
-  constructor(number, edition, options = new SectionOptions()) {
-    this.number = number;
-    this.edition = edition;
-    this.options = options;
-  }
-  path() {
-    return `/hizbQuarter/${this.number}/${this.edition}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/HizbQuarterRequest.ts
-var HizbQuarterRequest = class {
-  constructor(number, options = new SectionOptions()) {
-    this.number = number;
-    this.options = options;
-  }
-  path() {
-    return `/hizbQuarter/${this.number}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/JuzByEditionRequest.ts
-var JuzByEditionRequest = class {
-  constructor(number, edition, options = new SectionOptions()) {
-    this.number = number;
-    this.edition = edition;
-    this.options = options;
-  }
-  path() {
-    return `/juz/${this.number}/${this.edition}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/JuzRequest.ts
-var JuzRequest = class {
-  constructor(number, options = new SectionOptions()) {
-    this.number = number;
-    this.options = options;
-  }
-  path() {
-    return `/juz/${this.number}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/ManzilByEditionRequest.ts
-var ManzilByEditionRequest = class {
-  constructor(number, edition, options = new SectionOptions()) {
-    this.number = number;
-    this.edition = edition;
-    this.options = options;
-  }
-  path() {
-    return `/manzil/${this.number}/${this.edition}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/ManzilRequest.ts
-var ManzilRequest = class {
-  constructor(number, options = new SectionOptions()) {
-    this.number = number;
-    this.options = options;
-  }
-  path() {
-    return `/manzil/${this.number}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/MetaRequest.ts
-var MetaRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/meta";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/PageByEditionRequest.ts
-var PageByEditionRequest = class {
-  constructor(number, edition, options = new SectionOptions()) {
-    this.number = number;
-    this.edition = edition;
-    this.options = options;
-  }
-  path() {
-    return `/page/${this.number}/${this.edition}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/PageRequest.ts
-var PageRequest = class {
-  constructor(number, options = new SectionOptions()) {
-    this.number = number;
-    this.options = options;
-  }
-  path() {
-    return `/page/${this.number}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/QuranByEditionRequest.ts
-var QuranByEditionRequest = class {
-  constructor(edition, acceptEncoding = null) {
-    this.edition = edition;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/quran/${this.edition}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/QuranRequest.ts
-var QuranRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/quran";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/RandomAyahByEditionRequest.ts
-var RandomAyahByEditionRequest = class {
-  constructor(edition, acceptEncoding = null) {
-    this.edition = edition;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/ayah/random/${this.edition}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/RandomAyahByEditionsRequest.ts
-var RandomAyahByEditionsRequest = class {
-  constructor(editions, acceptEncoding = null) {
-    if (editions.length === 0) {
-      throw new Error("At least one edition is required.");
-    }
-    this.editions = [...editions];
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/ayah/random/editions/${this.editions.join(",")}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/RandomAyahRequest.ts
-var RandomAyahRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/ayah/random";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/RukuByEditionRequest.ts
-var RukuByEditionRequest = class {
-  constructor(number, edition, options = new SectionOptions()) {
-    this.number = number;
-    this.edition = edition;
-    this.options = options;
-  }
-  path() {
-    return `/ruku/${this.number}/${this.edition}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/RukuRequest.ts
-var RukuRequest = class {
-  constructor(number, options = new SectionOptions()) {
-    this.number = number;
-    this.options = options;
-  }
-  path() {
-    return `/ruku/${this.number}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/SajdaByEditionRequest.ts
-var SajdaByEditionRequest = class {
-  constructor(edition, acceptEncoding = null) {
-    this.edition = edition;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/sajda/${this.edition}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/SajdaRequest.ts
-var SajdaRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/sajda";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/SearchRequest.ts
-var SearchRequest = class {
-  constructor(query, acceptEncoding = null) {
-    this.query = query;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/search/${this.query}/all`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/SearchSurahLanguageRequest.ts
-var SearchSurahLanguageRequest = class {
-  constructor(query, surahNumber, language, acceptEncoding = null) {
-    this.query = query;
-    this.surahNumber = surahNumber;
-    this.language = language;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/search/${this.query}/${this.surahNumber}/${this.language}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/SearchSurahRequest.ts
-var SearchSurahRequest = class {
-  constructor(query, surahNumber, acceptEncoding = null) {
-    this.query = query;
-    this.surahNumber = surahNumber;
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return `/search/${this.query}/${this.surahNumber}`;
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/SurahByEditionRequest.ts
-var SurahByEditionRequest = class {
-  constructor(number, edition, options = new SectionOptions()) {
-    this.number = number;
-    this.edition = edition;
-    this.options = options;
-  }
-  path() {
-    return `/surah/${this.number}/${this.edition}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/SurahByEditionsRequest.ts
-var SurahByEditionsRequest = class {
-  constructor(number, editions, options = new SectionOptions()) {
-    this.number = number;
-    this.editions = Array.isArray(editions) ? editions : [editions];
-    this.options = options;
-  }
-  path() {
-    return `/surah/${this.number}/editions/${this.editions.join(",")}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
-// src/alquran/requests/SurahListRequest.ts
-var SurahListRequest = class {
-  constructor(acceptEncoding = null) {
-    this.acceptEncoding = acceptEncoding;
-  }
-  path() {
-    return "/surah";
-  }
-  toHeaders() {
-    if (!this.acceptEncoding) {
-      return {};
-    }
-    return { "Accept-Encoding": this.acceptEncoding };
-  }
-};
-
-// src/alquran/requests/SurahRequest.ts
-var SurahRequest = class {
-  constructor(number, options = new SectionOptions()) {
-    this.number = number;
-    this.options = options;
-  }
-  path() {
-    return `/surah/${this.number}`;
-  }
-  toQuery() {
-    return this.options.toQuery();
-  }
-  toHeaders() {
-    return this.options.toHeaders();
-  }
-};
-
 // src/alquran/types.ts
 var types_exports2 = {};
 
@@ -2313,11 +2515,11 @@ var types_exports4 = {};
 export {
   AlAdhanClient,
   enums_exports as AlAdhanEnums,
-  requests_exports as AlAdhanRequests,
+  requests_exports2 as AlAdhanRequests,
   types_exports as AlAdhanTypes,
   AlQuranClient,
   enums_exports2 as AlQuranEnums,
-  requests_exports2 as AlQuranRequests,
+  requests_exports as AlQuranRequests,
   types_exports2 as AlQuranTypes,
   ApiException,
   BoycottIsraeliClient,

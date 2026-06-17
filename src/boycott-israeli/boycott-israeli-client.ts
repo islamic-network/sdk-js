@@ -27,6 +27,11 @@ export class BoycottIsraeliClient {
     return new BoycottIsraeliClient(http);
   }
 
+  /** Async factory mirroring {@link BoycottIsraeliClient.create}. */
+  static async createAsync(options: ClientOptions = {}): Promise<BoycottIsraeliClient> {
+    return BoycottIsraeliClient.create(options);
+  }
+
   categories(request: CategoriesRequest): Promise<CategoriesResponse> {
     return this.http.getJson(request.path(), request.toQuery());
   }

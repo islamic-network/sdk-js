@@ -11,6 +11,37 @@ interface BinaryResponse {
     body: Uint8Array;
 }
 
+/**
+ * Thrown by every SDK call when the upstream API returns a non-2xx response.
+ *
+ * Catch via `instanceof ApiException` and read the public fields:
+ *   • `statusCode`  — the HTTP status (e.g. 404, 429, 500)
+ *   • `error.code`  — the upstream API's error code (often mirrors statusCode)
+ *   • `error.status` — short human-readable status (e.g. "Not Found")
+ *   • `error.data`  — the upstream's payload; usually a string explaining
+ *                     what failed, occasionally an object with field-level
+ *                     details
+ *
+ * @example
+ *   import { AlQuranClient, ApiException } from "@islamicnetwork/sdk";
+ *
+ *   const client = AlQuranClient.create();
+ *
+ *   try {
+ *     await client.surah(999); // out-of-range
+ *   } catch (e) {
+ *     if (e instanceof ApiException) {
+ *       if (e.statusCode === 404) {
+ *         // surah doesn't exist
+ *       } else if (e.statusCode === 429) {
+ *         // rate-limited — back off and retry
+ *       }
+ *       console.error(e.error?.status, e.error?.data);
+ *     } else {
+ *       throw e;
+ *     }
+ *   }
+ */
 declare class ApiException extends Error {
     readonly statusCode: number;
     readonly error: ApiError | null;
@@ -921,6 +952,13 @@ declare class AlAdhanClient {
     private readonly asmaAlHusnaClient;
     constructor(http: HttpClient);
     static create(options?: ClientOptions): AlAdhanClient;
+    /**
+     * Async equivalent of {@link AlAdhanClient.create}. Today this just
+     * resolves to the synchronous result; the async signature reserves
+     * the slot for future capability-probe work so callers in async
+     * scope don't have to mix sync + async factories.
+     */
+    static createAsync(options?: ClientOptions): Promise<AlAdhanClient>;
     prayerTimes(): PrayerTimesClient;
     islamicCalendar(): IslamicCalendarClient;
     qibla(): QiblaClient;
@@ -1138,12 +1176,81 @@ interface SurahEditionsResponse {
     status: string;
     data: Surah[];
 }
+type AyahWithEdition = Omit<Ayah, "edition"> & {
+    edition: Edition;
+};
+interface AyahWithEditionResponse {
+    code: number;
+    status: string;
+    data: AyahWithEdition;
+}
+interface AyahWithEditionListResponse {
+    code: number;
+    status: string;
+    data: AyahWithEdition[];
+}
+type SurahWithEdition = Surah;
+type QuranSegmentWithEdition = Omit<QuranSegment, "edition" | "ayahs"> & {
+    edition: Edition;
+    ayahs: AyahWithEdition[];
+};
+interface QuranSegmentWithEditionResponse {
+    code: number;
+    status: string;
+    data: QuranSegmentWithEdition;
+}
+type HighlightRange = readonly [start: number, end: number];
+interface EnrichedSearchMatch extends SearchMatch {
+    /** The matching ayah in `quran-uthmani`. Populated when
+     *  `SearchOptions.includeArabic` is true (default). */
+    arabic?: string;
+    /** Character offsets [start, end) of the query inside `text`. */
+    highlights: HighlightRange[];
+}
+interface EnrichedSearchResult {
+    count: number;
+    matches: EnrichedSearchMatch[];
+}
+interface EnrichedSearchResponse {
+    code: number;
+    status: string;
+    data: EnrichedSearchResult;
+}
+interface SearchOptions {
+    /** Fetch the Arabic counterpart for each match (default: true).
+     *  Capped at the first 50 matches to bound API quota usage. */
+    includeArabic?: boolean;
+    /** Compute character-offset highlights for the search query inside
+     *  each match's `text` (default: true). */
+    computeHighlights?: boolean;
+    /** When `includeArabic` is on, cap the number of Arabic fetches.
+     *  Defaults to 50; lower it to be more conservative on quota. */
+    arabicFetchLimit?: number;
+}
+interface SurahReferenceWithMeta extends SurahReference {
+    /** 1-based page number in the 604-page muṣḥaf where this sūrah begins. */
+    firstPage: number;
+    /** Global ayah number (1–6236) of the first ayah of this sūrah. */
+    firstAyahGlobalNumber: number;
+}
+interface SurahListWithMetaResponse {
+    code: number;
+    status: string;
+    data: SurahReferenceWithMeta[];
+}
 
 type types$2_Ayah = Ayah;
 type types$2_AyahListResponse = AyahListResponse;
 type types$2_AyahResponse = AyahResponse;
+type types$2_AyahWithEdition = AyahWithEdition;
+type types$2_AyahWithEditionListResponse = AyahWithEditionListResponse;
+type types$2_AyahWithEditionResponse = AyahWithEditionResponse;
 type types$2_Edition = Edition;
 type types$2_EditionListResponse = EditionListResponse;
+type types$2_EnrichedSearchMatch = EnrichedSearchMatch;
+type types$2_EnrichedSearchResponse = EnrichedSearchResponse;
+type types$2_EnrichedSearchResult = EnrichedSearchResult;
+type types$2_HighlightRange = HighlightRange;
 type types$2_MetaCount = MetaCount;
 type types$2_MetaData = MetaData;
 type types$2_MetaReference = MetaReference;
@@ -1157,6 +1264,8 @@ type types$2_Quran = Quran;
 type types$2_QuranResponse = QuranResponse;
 type types$2_QuranSegment = QuranSegment;
 type types$2_QuranSegmentResponse = QuranSegmentResponse;
+type types$2_QuranSegmentWithEdition = QuranSegmentWithEdition;
+type types$2_QuranSegmentWithEditionResponse = QuranSegmentWithEditionResponse;
 type types$2_QuranSurah = QuranSurah;
 type types$2_SajdaAyah = SajdaAyah;
 type types$2_SajdaData = SajdaData;
@@ -1164,16 +1273,20 @@ type types$2_SajdaInfo = SajdaInfo;
 type types$2_SajdaResponse = SajdaResponse;
 type types$2_SearchEdition = SearchEdition;
 type types$2_SearchMatch = SearchMatch;
+type types$2_SearchOptions = SearchOptions;
 type types$2_SearchResponse = SearchResponse;
 type types$2_SearchResult = SearchResult;
 type types$2_StringListResponse = StringListResponse;
 type types$2_Surah = Surah;
 type types$2_SurahEditionsResponse = SurahEditionsResponse;
 type types$2_SurahListResponse = SurahListResponse;
+type types$2_SurahListWithMetaResponse = SurahListWithMetaResponse;
 type types$2_SurahReference = SurahReference;
+type types$2_SurahReferenceWithMeta = SurahReferenceWithMeta;
 type types$2_SurahResponse = SurahResponse;
+type types$2_SurahWithEdition = SurahWithEdition;
 declare namespace types$2 {
-  export type { types$2_Ayah as Ayah, types$2_AyahListResponse as AyahListResponse, types$2_AyahResponse as AyahResponse, types$2_Edition as Edition, types$2_EditionListResponse as EditionListResponse, types$2_MetaCount as MetaCount, types$2_MetaData as MetaData, types$2_MetaReference as MetaReference, types$2_MetaResponse as MetaResponse, types$2_MetaSajdaReference as MetaSajdaReference, types$2_MetaSajdaSection as MetaSajdaSection, types$2_MetaSection as MetaSection, types$2_MetaSurahReference as MetaSurahReference, types$2_MetaSurahSection as MetaSurahSection, types$2_Quran as Quran, types$2_QuranResponse as QuranResponse, types$2_QuranSegment as QuranSegment, types$2_QuranSegmentResponse as QuranSegmentResponse, types$2_QuranSurah as QuranSurah, types$2_SajdaAyah as SajdaAyah, types$2_SajdaData as SajdaData, types$2_SajdaInfo as SajdaInfo, types$2_SajdaResponse as SajdaResponse, types$2_SearchEdition as SearchEdition, types$2_SearchMatch as SearchMatch, types$2_SearchResponse as SearchResponse, types$2_SearchResult as SearchResult, types$2_StringListResponse as StringListResponse, types$2_Surah as Surah, types$2_SurahEditionsResponse as SurahEditionsResponse, types$2_SurahListResponse as SurahListResponse, types$2_SurahReference as SurahReference, types$2_SurahResponse as SurahResponse };
+  export type { types$2_Ayah as Ayah, types$2_AyahListResponse as AyahListResponse, types$2_AyahResponse as AyahResponse, types$2_AyahWithEdition as AyahWithEdition, types$2_AyahWithEditionListResponse as AyahWithEditionListResponse, types$2_AyahWithEditionResponse as AyahWithEditionResponse, types$2_Edition as Edition, types$2_EditionListResponse as EditionListResponse, types$2_EnrichedSearchMatch as EnrichedSearchMatch, types$2_EnrichedSearchResponse as EnrichedSearchResponse, types$2_EnrichedSearchResult as EnrichedSearchResult, types$2_HighlightRange as HighlightRange, types$2_MetaCount as MetaCount, types$2_MetaData as MetaData, types$2_MetaReference as MetaReference, types$2_MetaResponse as MetaResponse, types$2_MetaSajdaReference as MetaSajdaReference, types$2_MetaSajdaSection as MetaSajdaSection, types$2_MetaSection as MetaSection, types$2_MetaSurahReference as MetaSurahReference, types$2_MetaSurahSection as MetaSurahSection, types$2_Quran as Quran, types$2_QuranResponse as QuranResponse, types$2_QuranSegment as QuranSegment, types$2_QuranSegmentResponse as QuranSegmentResponse, types$2_QuranSegmentWithEdition as QuranSegmentWithEdition, types$2_QuranSegmentWithEditionResponse as QuranSegmentWithEditionResponse, types$2_QuranSurah as QuranSurah, types$2_SajdaAyah as SajdaAyah, types$2_SajdaData as SajdaData, types$2_SajdaInfo as SajdaInfo, types$2_SajdaResponse as SajdaResponse, types$2_SearchEdition as SearchEdition, types$2_SearchMatch as SearchMatch, types$2_SearchOptions as SearchOptions, types$2_SearchResponse as SearchResponse, types$2_SearchResult as SearchResult, types$2_StringListResponse as StringListResponse, types$2_Surah as Surah, types$2_SurahEditionsResponse as SurahEditionsResponse, types$2_SurahListResponse as SurahListResponse, types$2_SurahListWithMetaResponse as SurahListWithMetaResponse, types$2_SurahReference as SurahReference, types$2_SurahReferenceWithMeta as SurahReferenceWithMeta, types$2_SurahResponse as SurahResponse, types$2_SurahWithEdition as SurahWithEdition };
 }
 
 declare enum ContentEncoding {
@@ -1188,27 +1301,43 @@ declare namespace enums {
 }
 
 declare class AyahByNumberEditionRequest {
-    readonly number: number;
+    readonly number: number | string;
     readonly edition: string;
     readonly acceptEncoding?: ContentEncoding | null;
-    constructor(number: number, edition: string, acceptEncoding?: ContentEncoding | null);
+    /**
+     * @param number  Global ayah number (1–6236) OR a sūrah-ayah reference
+     *                such as `"2:255"`. Both forms are accepted by the
+     *                upstream endpoint.
+     * @param edition Edition identifier, e.g. `"quran-uthmani"` or `"en.sahih"`.
+     */
+    constructor(number: number | string, edition: string, acceptEncoding?: ContentEncoding | null);
     path(): string;
     toHeaders(): Record<string, string>;
 }
 
 declare class AyahByNumberEditionsRequest {
-    readonly number: number;
+    readonly number: number | string;
     readonly editions: string[];
     readonly acceptEncoding?: ContentEncoding | null;
-    constructor(number: number, editions: string[], acceptEncoding?: ContentEncoding | null);
+    /**
+     * @param number   Global ayah number (1–6236) OR a sūrah-ayah reference
+     *                 such as `"2:255"`. Both forms are accepted upstream.
+     * @param editions Edition identifiers; at least one is required.
+     */
+    constructor(number: number | string, editions: string[], acceptEncoding?: ContentEncoding | null);
     path(): string;
     toHeaders(): Record<string, string>;
 }
 
 declare class AyahByNumberRequest {
-    readonly number: number;
+    readonly number: number | string;
     readonly acceptEncoding?: ContentEncoding | null;
-    constructor(number: number, acceptEncoding?: ContentEncoding | null);
+    /**
+     * @param number Either a global ayah number (1–6236) or a sūrah-ayah
+     *               reference such as `"2:255"`. Both forms are accepted by
+     *               the upstream endpoint.
+     */
+    constructor(number: number | string, acceptEncoding?: ContentEncoding | null);
     path(): string;
     toHeaders(): Record<string, string>;
 }
@@ -1574,46 +1703,171 @@ declare namespace index$2 {
   export { index$2_AyahByNumberEditionRequest as AyahByNumberEditionRequest, index$2_AyahByNumberEditionsRequest as AyahByNumberEditionsRequest, index$2_AyahByNumberRequest as AyahByNumberRequest, index$2_EditionFormatRequest as EditionFormatRequest, index$2_EditionFormatsRequest as EditionFormatsRequest, index$2_EditionLanguageRequest as EditionLanguageRequest, index$2_EditionLanguagesRequest as EditionLanguagesRequest, index$2_EditionListRequest as EditionListRequest, index$2_EditionTypeRequest as EditionTypeRequest, index$2_EditionTypesRequest as EditionTypesRequest, index$2_HizbQuarterByEditionRequest as HizbQuarterByEditionRequest, index$2_HizbQuarterRequest as HizbQuarterRequest, index$2_JuzByEditionRequest as JuzByEditionRequest, index$2_JuzRequest as JuzRequest, index$2_ManzilByEditionRequest as ManzilByEditionRequest, index$2_ManzilRequest as ManzilRequest, index$2_MetaRequest as MetaRequest, index$2_PageByEditionRequest as PageByEditionRequest, index$2_PageRequest as PageRequest, index$2_QuranByEditionRequest as QuranByEditionRequest, index$2_QuranRequest as QuranRequest, index$2_RandomAyahByEditionRequest as RandomAyahByEditionRequest, index$2_RandomAyahByEditionsRequest as RandomAyahByEditionsRequest, index$2_RandomAyahRequest as RandomAyahRequest, index$2_RukuByEditionRequest as RukuByEditionRequest, index$2_RukuRequest as RukuRequest, index$2_SajdaByEditionRequest as SajdaByEditionRequest, index$2_SajdaRequest as SajdaRequest, SearchRequest$1 as SearchRequest, index$2_SearchSurahLanguageRequest as SearchSurahLanguageRequest, index$2_SearchSurahRequest as SearchSurahRequest, index$2_SectionOptions as SectionOptions, index$2_SurahByEditionRequest as SurahByEditionRequest, index$2_SurahByEditionsRequest as SurahByEditionsRequest, index$2_SurahListRequest as SurahListRequest, index$2_SurahRequest as SurahRequest };
 }
 
+type Encoding = ContentEncoding | null;
+/**
+ * Client for the public Al Quran Cloud REST API (https://api.alquran.cloud/v1).
+ *
+ * Two equivalent call styles are supported on every method:
+ *
+ *   // Bare arguments — concise, recommended for app code.
+ *   await client.surahByEditions(2, ["quran-uthmani", "en.sahih"]);
+ *
+ *   // Request class — explicit, useful when you need to customise
+ *   // SectionOptions or pre-build a request elsewhere.
+ *   await client.surahByEditions(
+ *     new AlQuranRequests.SurahByEditionsRequest(2, ["quran-uthmani", "en.sahih"]),
+ *   );
+ *
+ * Errors come back as `ApiException` — see its class JSDoc for the catch
+ * pattern.
+ */
 declare class AlQuranClient {
     private readonly http;
     static readonly DEFAULT_BASE_URL = "https://api.alquran.cloud/v1";
+    /** In-process cache of the `/meta` payload — it never changes. */
+    private metaCache;
     constructor(http: HttpClient);
+    /** Construct a client with sane defaults. Synchronous — no I/O. */
     static create(options?: ClientOptions): AlQuranClient;
-    randomAyah(request: RandomAyahRequest): Promise<AyahResponse>;
-    randomAyahByEdition(request: RandomAyahByEditionRequest): Promise<AyahResponse>;
-    randomAyahByEditions(request: RandomAyahByEditionsRequest): Promise<AyahListResponse>;
+    /**
+     * Async equivalent of {@link AlQuranClient.create}. Today this is just
+     * `Promise.resolve(create(opts))`; the async signature reserves the
+     * slot for future capability-probe work (e.g. preloading `/meta`) so
+     * callers in async scope don't have to mix sync + async factories.
+     */
+    static createAsync(options?: ClientOptions): Promise<AlQuranClient>;
+    /**
+     * Fetch a single ayah by reference, in the default (uthmani) edition.
+     *
+     * @param number Global ayah number (1–6236) OR a sūrah-ayah reference
+     *               such as `"2:255"`.
+     */
+    ayahByNumber(number: number | string, acceptEncoding?: Encoding): Promise<AyahResponse>;
     ayahByNumber(request: AyahByNumberRequest): Promise<AyahResponse>;
+    /**
+     * Fetch a single ayah by reference in one specific edition.
+     *
+     * @param number  Ayah number or `"S:A"` reference.
+     * @param edition Edition identifier, e.g. `"quran-uthmani"` or `"en.sahih"`.
+     */
+    ayahByNumberEdition(number: number | string, edition: string, acceptEncoding?: Encoding): Promise<AyahResponse>;
     ayahByNumberEdition(request: AyahByNumberEditionRequest): Promise<AyahResponse>;
+    /**
+     * Fetch a single ayah across multiple editions in one call.
+     *
+     * @param number   Ayah number or `"S:A"` reference.
+     * @param editions Edition identifiers, e.g. `["quran-uthmani", "en.sahih"]`.
+     */
+    ayahByNumberEditions(number: number | string, editions: string[], acceptEncoding?: Encoding): Promise<AyahListResponse>;
     ayahByNumberEditions(request: AyahByNumberEditionsRequest): Promise<AyahListResponse>;
-    editions(request: EditionListRequest): Promise<EditionListResponse>;
-    editionTypes(request: EditionTypesRequest): Promise<StringListResponse>;
-    editionsByType(request: EditionTypeRequest): Promise<EditionListResponse>;
-    editionFormats(request: EditionFormatsRequest): Promise<StringListResponse>;
-    editionsByFormat(request: EditionFormatRequest): Promise<EditionListResponse>;
-    editionLanguages(request: EditionLanguagesRequest): Promise<StringListResponse>;
-    editionsByLanguage(request: EditionLanguageRequest): Promise<EditionListResponse>;
-    hizbQuarter(request: HizbQuarterRequest): Promise<QuranSegmentResponse>;
-    hizbQuarterByEdition(request: HizbQuarterByEditionRequest): Promise<QuranSegmentResponse>;
-    juz(request: JuzRequest): Promise<QuranSegmentResponse>;
-    juzByEdition(request: JuzByEditionRequest): Promise<QuranSegmentResponse>;
-    manzil(request: ManzilRequest): Promise<QuranSegmentResponse>;
-    manzilByEdition(request: ManzilByEditionRequest): Promise<QuranSegmentResponse>;
-    page(request: PageRequest): Promise<QuranSegmentResponse>;
-    pageByEdition(request: PageByEditionRequest): Promise<QuranSegmentResponse>;
-    ruku(request: RukuRequest): Promise<QuranSegmentResponse>;
-    rukuByEdition(request: RukuByEditionRequest): Promise<QuranSegmentResponse>;
-    meta(request: MetaRequest): Promise<MetaResponse>;
-    quran(request: QuranRequest): Promise<QuranResponse>;
-    quranByEdition(request: QuranByEditionRequest): Promise<QuranResponse>;
-    sajda(request: SajdaRequest): Promise<SajdaResponse>;
-    sajdaByEdition(request: SajdaByEditionRequest): Promise<SajdaResponse>;
-    search(request: SearchRequest$1): Promise<SearchResponse>;
-    searchBySurah(request: SearchSurahRequest): Promise<SearchResponse>;
-    searchBySurahLanguage(request: SearchSurahLanguageRequest): Promise<SearchResponse>;
-    surahList(request: SurahListRequest): Promise<SurahListResponse>;
+    /** A random ayah in the default uthmani edition. */
+    randomAyah(acceptEncoding?: Encoding): Promise<AyahResponse>;
+    randomAyah(request: RandomAyahRequest): Promise<AyahResponse>;
+    /** A random ayah in a specific edition. */
+    randomAyahByEdition(edition: string, acceptEncoding?: Encoding): Promise<AyahResponse>;
+    randomAyahByEdition(request: RandomAyahByEditionRequest): Promise<AyahResponse>;
+    /** A random ayah across multiple editions. */
+    randomAyahByEditions(editions: string[], acceptEncoding?: Encoding): Promise<AyahListResponse>;
+    randomAyahByEditions(request: RandomAyahByEditionsRequest): Promise<AyahListResponse>;
+    /** Fetch one sūrah in the default uthmani edition. */
+    surah(number: number, options?: SectionOptions): Promise<SurahResponse>;
     surah(request: SurahRequest): Promise<SurahResponse>;
+    /** Fetch one sūrah in a specific edition. */
+    surahByEdition(number: number, edition: string, options?: SectionOptions): Promise<SurahResponse>;
     surahByEdition(request: SurahByEditionRequest): Promise<SurahResponse>;
+    /**
+     * Fetch one sūrah across multiple editions in a single call.
+     *
+     * @param surah    Sūrah number, 1–114.
+     * @param editions Either an array of edition identifiers OR a single
+     *                 comma-joined string. Both forms accepted upstream:
+     *                   ["quran-uthmani", "en.sahih"]
+     *                   "quran-uthmani,en.sahih"
+     */
+    surahByEditions(number: number, editions: string[] | string, options?: SectionOptions): Promise<SurahEditionsResponse>;
     surahByEditions(request: SurahByEditionsRequest): Promise<SurahEditionsResponse>;
+    /** List all 114 sūrahs with their reference metadata. */
+    surahList(acceptEncoding?: Encoding): Promise<SurahListResponse>;
+    surahList(request: SurahListRequest): Promise<SurahListResponse>;
+    /**
+     * List all 114 sūrahs enriched with `firstPage` and
+     * `firstAyahGlobalNumber` from the `/meta` endpoint — pairs `/surah`
+     * with `/meta` in one helper so the consumer can render a fihrist
+     * with page numbers without a second roundtrip. `/meta` is memoised
+     * on the client instance.
+     */
+    surahListWithMeta(): Promise<SurahListWithMetaResponse>;
+    juz(number: number, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    juz(request: JuzRequest): Promise<QuranSegmentResponse>;
+    juzByEdition(number: number, edition: string, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    juzByEdition(request: JuzByEditionRequest): Promise<QuranSegmentResponse>;
+    hizbQuarter(number: number, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    hizbQuarter(request: HizbQuarterRequest): Promise<QuranSegmentResponse>;
+    hizbQuarterByEdition(number: number, edition: string, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    hizbQuarterByEdition(request: HizbQuarterByEditionRequest): Promise<QuranSegmentResponse>;
+    manzil(number: number, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    manzil(request: ManzilRequest): Promise<QuranSegmentResponse>;
+    manzilByEdition(number: number, edition: string, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    manzilByEdition(request: ManzilByEditionRequest): Promise<QuranSegmentResponse>;
+    /** Fetch one muṣḥaf page (1–604). */
+    page(number: number, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    page(request: PageRequest): Promise<QuranSegmentResponse>;
+    pageByEdition(number: number, edition: string, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    pageByEdition(request: PageByEditionRequest): Promise<QuranSegmentResponse>;
+    ruku(number: number, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    ruku(request: RukuRequest): Promise<QuranSegmentResponse>;
+    rukuByEdition(number: number, edition: string, options?: SectionOptions): Promise<QuranSegmentResponse>;
+    rukuByEdition(request: RukuByEditionRequest): Promise<QuranSegmentResponse>;
+    meta(acceptEncoding?: Encoding): Promise<MetaResponse>;
+    meta(request: MetaRequest): Promise<MetaResponse>;
+    /** Fetch + memoise `/meta` on this client instance. */
+    private cachedMeta;
+    quran(acceptEncoding?: Encoding): Promise<QuranResponse>;
+    quran(request: QuranRequest): Promise<QuranResponse>;
+    quranByEdition(edition: string, acceptEncoding?: Encoding): Promise<QuranResponse>;
+    quranByEdition(request: QuranByEditionRequest): Promise<QuranResponse>;
+    sajda(acceptEncoding?: Encoding): Promise<SajdaResponse>;
+    sajda(request: SajdaRequest): Promise<SajdaResponse>;
+    sajdaByEdition(edition: string, acceptEncoding?: Encoding): Promise<SajdaResponse>;
+    sajdaByEdition(request: SajdaByEditionRequest): Promise<SajdaResponse>;
+    /** Search the whole muṣḥaf for a keyword in all editions. */
+    search(query: string, acceptEncoding?: Encoding): Promise<SearchResponse>;
+    search(request: SearchRequest$1): Promise<SearchResponse>;
+    /** Search within one specific sūrah. */
+    searchBySurah(query: string, surahNumber: number, acceptEncoding?: Encoding): Promise<SearchResponse>;
+    searchBySurah(request: SearchSurahRequest): Promise<SearchResponse>;
+    /** Search within one sūrah, restricted to one language's editions. */
+    searchBySurahLanguage(query: string, surahNumber: number, language: string, acceptEncoding?: Encoding): Promise<SearchResponse>;
+    searchBySurahLanguage(request: SearchSurahLanguageRequest): Promise<SearchResponse>;
+    /**
+     * Search and enrich each result with the Arabic counterpart (from
+     * `quran-uthmani`) and pre-computed character-offset highlights of
+     * the query inside the match text.
+     *
+     * @param query   Search term.
+     * @param options Tunables — see {@link SearchOptions}. The Arabic
+     *                fetch is capped at the first 50 matches by default
+     *                to bound API quota usage; set
+     *                `arabicFetchLimit` to override.
+     */
+    searchEnriched(query: string, options?: SearchOptions): Promise<EnrichedSearchResponse>;
+    searchBySurahEnriched(query: string, surahNumber: number, options?: SearchOptions): Promise<EnrichedSearchResponse>;
+    searchBySurahLanguageEnriched(query: string, surahNumber: number, language: string, options?: SearchOptions): Promise<EnrichedSearchResponse>;
+    private enrichSearchResponse;
+    editions(): Promise<EditionListResponse>;
+    editions(request: EditionListRequest): Promise<EditionListResponse>;
+    editionTypes(acceptEncoding?: Encoding): Promise<StringListResponse>;
+    editionTypes(request: EditionTypesRequest): Promise<StringListResponse>;
+    editionsByType(type: string, acceptEncoding?: Encoding): Promise<EditionListResponse>;
+    editionsByType(request: EditionTypeRequest): Promise<EditionListResponse>;
+    editionFormats(acceptEncoding?: Encoding): Promise<StringListResponse>;
+    editionFormats(request: EditionFormatsRequest): Promise<StringListResponse>;
+    editionsByFormat(format: string, acceptEncoding?: Encoding): Promise<EditionListResponse>;
+    editionsByFormat(request: EditionFormatRequest): Promise<EditionListResponse>;
+    editionLanguages(acceptEncoding?: Encoding): Promise<StringListResponse>;
+    editionLanguages(request: EditionLanguagesRequest): Promise<StringListResponse>;
+    editionsByLanguage(language: string, acceptEncoding?: Encoding): Promise<EditionListResponse>;
+    editionsByLanguage(request: EditionLanguageRequest): Promise<EditionListResponse>;
 }
 
 interface Logo {
@@ -1730,6 +1984,8 @@ declare class BoycottIsraeliClient {
     static readonly DEFAULT_BASE_URL = "https://api.boycottisraeli.biz/v1";
     constructor(http: HttpClient);
     static create(options?: ClientOptions): BoycottIsraeliClient;
+    /** Async factory mirroring {@link BoycottIsraeliClient.create}. */
+    static createAsync(options?: ClientOptions): Promise<BoycottIsraeliClient>;
     categories(request: CategoriesRequest): Promise<CategoriesResponse>;
     categoryCompanies(request: CategoryCompaniesRequest): Promise<CompaniesResponse>;
     companies(request: CompaniesRequest): Promise<CompaniesResponse>;
@@ -1834,6 +2090,8 @@ declare class SermonsClient {
     static readonly DEFAULT_BASE_URL = "https://sermons.islamic.network/api";
     constructor(http: HttpClient);
     static create(options?: ClientOptions): SermonsClient;
+    /** Async factory mirroring {@link SermonsClient.create}. */
+    static createAsync(options?: ClientOptions): Promise<SermonsClient>;
     sources(request: SourcesRequest): Promise<SermonSource[]>;
     languages(request: LanguagesRequest): Promise<SermonLanguage[]>;
     yearSermons(request: YearSermonsRequest): Promise<MonthSermons[]>;

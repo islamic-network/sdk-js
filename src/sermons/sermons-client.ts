@@ -21,6 +21,11 @@ export class SermonsClient {
     return new SermonsClient(http);
   }
 
+  /** Async factory mirroring {@link SermonsClient.create}. */
+  static async createAsync(options: ClientOptions = {}): Promise<SermonsClient> {
+    return SermonsClient.create(options);
+  }
+
   sources(request: SourcesRequest): Promise<SermonSource[]> {
     return this.http.getJson(request.path());
   }

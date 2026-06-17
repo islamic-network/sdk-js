@@ -241,3 +241,104 @@ export interface SurahEditionsResponse {
   status: string;
   data: Surah[];
 }
+
+// ---------------------------------------------------------------------------
+// Stricter response shapes for edition-explicit endpoints.
+//
+// The base `Ayah` type leaves `edition` optional because some endpoints
+// (e.g. the bare /quran response) don't echo it back. When the caller
+// explicitly requests one or more editions (`surahByEdition`,
+// `ayahByNumberEdition`, `juzByEdition`, …) the response always carries
+// the edition; the stricter alias below removes the `?` so consumers
+// don't need defensive `edition?` guards.
+// ---------------------------------------------------------------------------
+
+export type AyahWithEdition = Omit<Ayah, "edition"> & { edition: Edition };
+
+export interface AyahWithEditionResponse {
+  code: number;
+  status: string;
+  data: AyahWithEdition;
+}
+
+export interface AyahWithEditionListResponse {
+  code: number;
+  status: string;
+  data: AyahWithEdition[];
+}
+
+export type SurahWithEdition = Surah; // `edition` is already non-nullable on Surah
+
+export type QuranSegmentWithEdition = Omit<QuranSegment, "edition" | "ayahs"> & {
+  edition: Edition;
+  ayahs: AyahWithEdition[];
+};
+
+export interface QuranSegmentWithEditionResponse {
+  code: number;
+  status: string;
+  data: QuranSegmentWithEdition;
+}
+
+// ---------------------------------------------------------------------------
+// Enriched search results.
+//
+// The bare `/search` endpoint returns each match's text in the searched
+// edition only — typically the translation. When the consumer asks for
+// `includeArabic`, the client fetches each match's Arabic counterpart
+// from the `quran-uthmani` edition. `highlights` carries character
+// offsets (start/end) of the literal query inside `text`, computed
+// case-insensitively.
+// ---------------------------------------------------------------------------
+
+export type HighlightRange = readonly [start: number, end: number];
+
+export interface EnrichedSearchMatch extends SearchMatch {
+  /** The matching ayah in `quran-uthmani`. Populated when
+   *  `SearchOptions.includeArabic` is true (default). */
+  arabic?: string;
+  /** Character offsets [start, end) of the query inside `text`. */
+  highlights: HighlightRange[];
+}
+
+export interface EnrichedSearchResult {
+  count: number;
+  matches: EnrichedSearchMatch[];
+}
+
+export interface EnrichedSearchResponse {
+  code: number;
+  status: string;
+  data: EnrichedSearchResult;
+}
+
+export interface SearchOptions {
+  /** Fetch the Arabic counterpart for each match (default: true).
+   *  Capped at the first 50 matches to bound API quota usage. */
+  includeArabic?: boolean;
+  /** Compute character-offset highlights for the search query inside
+   *  each match's `text` (default: true). */
+  computeHighlights?: boolean;
+  /** When `includeArabic` is on, cap the number of Arabic fetches.
+   *  Defaults to 50; lower it to be more conservative on quota. */
+  arabicFetchLimit?: number;
+}
+
+// ---------------------------------------------------------------------------
+// Surah list enriched with meta — first-page + first-ayah-global-number
+// for each surah. Pairs `/surah` with `/meta` so the fihrist can render
+// page numbers without a second roundtrip in the consumer.
+// ---------------------------------------------------------------------------
+
+export interface SurahReferenceWithMeta extends SurahReference {
+  /** 1-based page number in the 604-page muṣḥaf where this sūrah begins. */
+  firstPage: number;
+  /** Global ayah number (1–6236) of the first ayah of this sūrah. */
+  firstAyahGlobalNumber: number;
+}
+
+export interface SurahListWithMetaResponse {
+  code: number;
+  status: string;
+  data: SurahReferenceWithMeta[];
+}
