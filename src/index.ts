@@ -1,7 +1,12 @@
 export { AlAdhanClient } from "./aladhan/aladhan-client";
 export { AlQuranClient } from "./alquran/alquran-client";
 export { BoycottIsraeliClient } from "./boycott-israeli/boycott-israeli-client";
+export { EventsClient } from "./events/events-client";
+export { PeopleClient } from "./people/people-client";
+export { PrayClient } from "./pray/pray-client";
+export { QuotesClient } from "./quotes/quotes-client";
 export { SermonsClient } from "./sermons/sermons-client";
+export { StoriesClient } from "./stories/stories-client";
 
 export { ApiException } from "./http/http-client";
 export type { ApiError, BinaryResponse } from "./http/http-client";
@@ -20,3 +25,20 @@ export * as BoycottIsraeliTypes from "./boycott-israeli/types";
 
 export * as SermonsRequests from "./sermons/requests";
 export * as SermonsTypes from "./sermons/types";
+
+export * as IlmTypes from "./ilm/types";
+
+export * as EventsRequests from "./events/requests";
+export * as EventsTypes from "./events/types";
+
+export * as PeopleRequests from "./people/requests";
+export * as PeopleTypes from "./people/types";
+
+export * as PrayRequests from "./pray/requests";
+export * as PrayTypes from "./pray/types";
+
+export * as QuotesRequests from "./quotes/requests";
+export * as QuotesTypes from "./quotes/types";
+
+export * as StoriesRequests from "./stories/requests";
+export * as StoriesTypes from "./stories/types";

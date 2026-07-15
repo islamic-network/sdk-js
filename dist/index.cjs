@@ -32,9 +32,25 @@ __export(index_exports, {
   BoycottIsraeliClient: () => BoycottIsraeliClient,
   BoycottIsraeliRequests: () => requests_exports3,
   BoycottIsraeliTypes: () => types_exports3,
+  EventsClient: () => EventsClient,
+  EventsRequests: () => requests_exports5,
+  EventsTypes: () => types_exports6,
+  IlmTypes: () => types_exports5,
+  PeopleClient: () => PeopleClient,
+  PeopleRequests: () => requests_exports6,
+  PeopleTypes: () => types_exports7,
+  PrayClient: () => PrayClient,
+  PrayRequests: () => requests_exports7,
+  PrayTypes: () => types_exports8,
+  QuotesClient: () => QuotesClient,
+  QuotesRequests: () => requests_exports8,
+  QuotesTypes: () => types_exports9,
   SermonsClient: () => SermonsClient,
   SermonsRequests: () => requests_exports4,
-  SermonsTypes: () => types_exports4
+  SermonsTypes: () => types_exports4,
+  StoriesClient: () => StoriesClient,
+  StoriesRequests: () => requests_exports9,
+  StoriesTypes: () => types_exports10
 });
 module.exports = __toCommonJS(index_exports);
 
@@ -1404,6 +1420,230 @@ var _BoycottIsraeliClient = class _BoycottIsraeliClient {
 _BoycottIsraeliClient.DEFAULT_BASE_URL = "https://api.boycottisraeli.biz/v1";
 var BoycottIsraeliClient = _BoycottIsraeliClient;
 
+// src/events/events-client.ts
+var _EventsClient = class _EventsClient {
+  constructor(http) {
+    this.http = http;
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _EventsClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _EventsClient(http);
+  }
+  /** Async factory mirroring {@link EventsClient.create}. */
+  static async createAsync(options = {}) {
+    return _EventsClient.create(options);
+  }
+  /** `GET /events` — all events (summaries), calendar order, paginated. */
+  events(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /events/{slug}` — the full event. */
+  event(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /calendar/today` — Gregorian → Hijri resolver; accepts `?date=DD-MM-YYYY`. */
+  calendarToday(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /calendar/{month}` — events observed in a Hijri month. */
+  calendarMonth(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /calendar/{month}/{day}` — events observed on a Hijri day. */
+  calendarDay(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /people` — people referenced by events, with shared slugs. */
+  people(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /people/{slug}/events` — events involving a person. */
+  personEvents(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /search?q=` — diacritic-folded search across titles, descriptions and sources. */
+  search(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+};
+_EventsClient.DEFAULT_BASE_URL = "https://events.api.islamic.network/v1";
+var EventsClient = _EventsClient;
+
+// src/people/people-client.ts
+var _PeopleClient = class _PeopleClient {
+  constructor(http) {
+    this.http = http;
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _PeopleClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _PeopleClient(http);
+  }
+  /** Async factory mirroring {@link PeopleClient.create}. */
+  static async createAsync(options = {}) {
+    return _PeopleClient.create(options);
+  }
+  /** `GET /people` — the canonical registry (summaries), slug order; filter with `?kind=`. */
+  people(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /people/{slug}` — the full person: biography plus aggregated events and quotes. */
+  person(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /people/{slug}/events` — the person's full event list. */
+  personEvents(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /people/{slug}/quotes` — the person's full quote list. */
+  personQuotes(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /search?q=` — diacritic-folded search across names, honorifics and biographies. */
+  search(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+};
+_PeopleClient.DEFAULT_BASE_URL = "https://people.api.islamic.network/v1";
+var PeopleClient = _PeopleClient;
+
+// src/pray/pray-client.ts
+var _PrayClient = class _PrayClient {
+  constructor(http) {
+    this.http = http;
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _PrayClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _PrayClient(http);
+  }
+  /** Async factory mirroring {@link PrayClient.create}. */
+  static async createAsync(options = {}) {
+    return _PrayClient.create(options);
+  }
+  /** `GET /months` — all 12 Hijri months. */
+  months(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /calendar/today` — Gregorian → Hijri resolver; accepts `?date=DD-MM-YYYY`. */
+  calendarToday(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /calendar/{month}` — month detail with its day records and prayers. */
+  calendarMonth(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /calendar/{month}/{day}` — the full day record. */
+  calendarDay(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /days` — all day records (summaries) in calendar order. */
+  days(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /salaats` — prayer summaries. */
+  salaats(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /salaats/{slug}` — the full prayer record. */
+  salaat(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /salawaats` — ṣalawāt summaries. */
+  salawaats(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /salawaats/{slug}` — the full ṣalawāt record. */
+  salawaat(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /adhkaars` — dhikr summaries. */
+  adhkaars(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /adhkaars/{slug}` — the full dhikr record. */
+  adhkaar(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /duas` — duʿā summaries. */
+  duas(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /duas/{slug}` — the full duʿā record. */
+  dua(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /search?q=` — diacritic-folded search across names, formulas, translations and prose. */
+  search(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+};
+_PrayClient.DEFAULT_BASE_URL = "https://pray.api.islamic.network/v1";
+var PrayClient = _PrayClient;
+
+// src/quotes/quotes-client.ts
+var _QuotesClient = class _QuotesClient {
+  constructor(http) {
+    this.http = http;
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _QuotesClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _QuotesClient(http);
+  }
+  /** Async factory mirroring {@link QuotesClient.create}. */
+  static async createAsync(options = {}) {
+    return _QuotesClient.create(options);
+  }
+  /** `GET /quotes` — paginated list, full entries; filters via {@link QuotesRequest}. */
+  quotes(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /quotes/{id}` — a single quote by its public numeric id. */
+  quote(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /quotes/random` — one random quote; accepts the same filters as the list. */
+  random(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /people/{slug}/quotes` — a person's quotes. */
+  personQuotes(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /search?q=` — diacritic-folded search across original text, translations, source and tags. */
+  search(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+};
+_QuotesClient.DEFAULT_BASE_URL = "https://quotes.api.islamic.network/v1";
+var QuotesClient = _QuotesClient;
+
 // src/sermons/sermons-client.ts
 var _SermonsClient = class _SermonsClient {
   constructor(http) {
@@ -1439,6 +1679,50 @@ var _SermonsClient = class _SermonsClient {
 };
 _SermonsClient.DEFAULT_BASE_URL = "https://sermons.islamic.network/api";
 var SermonsClient = _SermonsClient;
+
+// src/stories/stories-client.ts
+var _StoriesClient = class _StoriesClient {
+  constructor(http) {
+    this.http = http;
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _StoriesClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _StoriesClient(http);
+  }
+  /** Async factory mirroring {@link StoriesClient.create}. */
+  static async createAsync(options = {}) {
+    return _StoriesClient.create(options);
+  }
+  /** `GET /stories` — paginated summaries (no body), newest first; filter with `?tag=` / `?person=`. */
+  stories(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /stories/{slug}` — the full story with body. */
+  story(request) {
+    return this.http.getJson(request.path());
+  }
+  /** `GET /tags` — the topic tags used by stories, with counts. */
+  tags(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /assets/{id}` — the story artwork as binary image data. */
+  asset(request) {
+    return this.http.getBinary(request.path());
+  }
+  /** `GET /search?q=` — diacritic-folded search across titles, descriptions, bodies, sources and tags. */
+  search(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+};
+_StoriesClient.DEFAULT_BASE_URL = "https://stories.api.islamic.network/v1";
+var StoriesClient = _StoriesClient;
 
 // src/aladhan/enums.ts
 var enums_exports = {};
@@ -2546,6 +2830,639 @@ var YearSermonsRequest = class {
 
 // src/sermons/types.ts
 var types_exports4 = {};
+
+// src/ilm/types.ts
+var types_exports5 = {};
+
+// src/events/requests/index.ts
+var requests_exports5 = {};
+__export(requests_exports5, {
+  CalendarDayRequest: () => CalendarDayRequest,
+  CalendarMonthRequest: () => CalendarMonthRequest,
+  CalendarTodayRequest: () => CalendarTodayRequest,
+  EventRequest: () => EventRequest,
+  EventsRequest: () => EventsRequest,
+  PaginationOptions: () => PaginationOptions2,
+  PeopleRequest: () => PeopleRequest,
+  PersonEventsRequest: () => PersonEventsRequest,
+  SearchRequest: () => SearchRequest3
+});
+
+// src/ilm/requests/pagination-options.ts
+var PaginationOptions2 = class {
+  constructor(params = {}) {
+    this.page = params.page ?? null;
+    this.limit = params.limit ?? null;
+  }
+  toQuery() {
+    const query = {};
+    if (this.page !== null && this.page !== void 0) {
+      query.page = this.page;
+    }
+    if (this.limit !== null && this.limit !== void 0) {
+      query.limit = this.limit;
+    }
+    return query;
+  }
+};
+
+// src/events/requests/CalendarDayRequest.ts
+var CalendarDayRequest = class {
+  /**
+   * @param month Hijri month number, 1–12.
+   * @param day Hijri day of month, 1–30.
+   */
+  constructor(month, day) {
+    this.month = month;
+    this.day = day;
+  }
+  path() {
+    return `/calendar/${this.month}/${this.day}`;
+  }
+};
+
+// src/events/requests/CalendarMonthRequest.ts
+var CalendarMonthRequest = class {
+  /** @param month Hijri month number, 1–12. */
+  constructor(month) {
+    this.month = month;
+  }
+  path() {
+    return `/calendar/${this.month}`;
+  }
+};
+
+// src/events/requests/CalendarTodayRequest.ts
+var CalendarTodayRequest = class {
+  /** @param date Optional Gregorian date as `DD-MM-YYYY`; defaults to the server's UTC date. */
+  constructor(date = null) {
+    this.date = date;
+  }
+  path() {
+    return "/calendar/today";
+  }
+  toQuery() {
+    const query = {};
+    if (this.date) {
+      query.date = this.date;
+    }
+    return query;
+  }
+};
+
+// src/events/requests/EventRequest.ts
+var EventRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/events/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/events/requests/EventsRequest.ts
+var EventsRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/events";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/events/requests/PeopleRequest.ts
+var PeopleRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/people";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/events/requests/PersonEventsRequest.ts
+var PersonEventsRequest = class {
+  constructor(slug, options = new PaginationOptions2()) {
+    this.slug = slug;
+    this.options = options;
+  }
+  path() {
+    return `/people/${encodeURIComponent(this.slug)}/events`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/events/requests/SearchRequest.ts
+var SearchRequest3 = class {
+  /** @param query The search term; matching is diacritic-folded. */
+  constructor(query, options = new PaginationOptions2()) {
+    this.query = query;
+    this.options = options;
+  }
+  path() {
+    return "/search";
+  }
+  toQuery() {
+    return { q: this.query, ...this.options.toQuery() };
+  }
+};
+
+// src/events/types.ts
+var types_exports6 = {};
+
+// src/people/requests/index.ts
+var requests_exports6 = {};
+__export(requests_exports6, {
+  PaginationOptions: () => PaginationOptions2,
+  PeopleRequest: () => PeopleRequest2,
+  PersonEventsRequest: () => PersonEventsRequest2,
+  PersonQuotesRequest: () => PersonQuotesRequest,
+  PersonRequest: () => PersonRequest,
+  SearchRequest: () => SearchRequest4
+});
+
+// src/people/requests/PeopleRequest.ts
+var PeopleRequest2 = class {
+  /** @param kind Optional `?kind=` filter, e.g. `"companion"`. */
+  constructor(kind = null, options = new PaginationOptions2()) {
+    this.kind = kind;
+    this.options = options;
+  }
+  path() {
+    return "/people";
+  }
+  toQuery() {
+    const query = {};
+    if (this.kind) {
+      query.kind = this.kind;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+};
+
+// src/people/requests/PersonEventsRequest.ts
+var PersonEventsRequest2 = class {
+  constructor(slug, options = new PaginationOptions2()) {
+    this.slug = slug;
+    this.options = options;
+  }
+  path() {
+    return `/people/${encodeURIComponent(this.slug)}/events`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/people/requests/PersonQuotesRequest.ts
+var PersonQuotesRequest = class {
+  constructor(slug, options = new PaginationOptions2()) {
+    this.slug = slug;
+    this.options = options;
+  }
+  path() {
+    return `/people/${encodeURIComponent(this.slug)}/quotes`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/people/requests/PersonRequest.ts
+var PersonRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/people/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/people/requests/SearchRequest.ts
+var SearchRequest4 = class {
+  /** @param query The search term; matching is diacritic-folded. */
+  constructor(query, options = new PaginationOptions2()) {
+    this.query = query;
+    this.options = options;
+  }
+  path() {
+    return "/search";
+  }
+  toQuery() {
+    return { q: this.query, ...this.options.toQuery() };
+  }
+};
+
+// src/people/types.ts
+var types_exports7 = {};
+
+// src/pray/requests/index.ts
+var requests_exports7 = {};
+__export(requests_exports7, {
+  AdhkaarRequest: () => AdhkaarRequest,
+  AdhkaarsRequest: () => AdhkaarsRequest,
+  CalendarDayRequest: () => CalendarDayRequest2,
+  CalendarMonthRequest: () => CalendarMonthRequest2,
+  CalendarTodayRequest: () => CalendarTodayRequest2,
+  DaysRequest: () => DaysRequest,
+  DuaRequest: () => DuaRequest,
+  DuasRequest: () => DuasRequest,
+  MonthsRequest: () => MonthsRequest,
+  PaginationOptions: () => PaginationOptions2,
+  SalaatRequest: () => SalaatRequest,
+  SalaatsRequest: () => SalaatsRequest,
+  SalawaatRequest: () => SalawaatRequest,
+  SalawaatsRequest: () => SalawaatsRequest,
+  SearchRequest: () => SearchRequest5
+});
+
+// src/pray/requests/AdhkaarRequest.ts
+var AdhkaarRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/adhkaars/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/pray/requests/AdhkaarsRequest.ts
+var AdhkaarsRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/adhkaars";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/pray/requests/CalendarDayRequest.ts
+var CalendarDayRequest2 = class {
+  /**
+   * @param month Hijri month number, 1–12.
+   * @param day Hijri day of month, 1–30.
+   */
+  constructor(month, day) {
+    this.month = month;
+    this.day = day;
+  }
+  path() {
+    return `/calendar/${this.month}/${this.day}`;
+  }
+};
+
+// src/pray/requests/CalendarMonthRequest.ts
+var CalendarMonthRequest2 = class {
+  /** @param month Hijri month number, 1–12. */
+  constructor(month) {
+    this.month = month;
+  }
+  path() {
+    return `/calendar/${this.month}`;
+  }
+};
+
+// src/pray/requests/CalendarTodayRequest.ts
+var CalendarTodayRequest2 = class {
+  /** @param date Optional Gregorian date as `DD-MM-YYYY`; defaults to the server date. */
+  constructor(date = null) {
+    this.date = date;
+  }
+  path() {
+    return "/calendar/today";
+  }
+  toQuery() {
+    const query = {};
+    if (this.date) {
+      query.date = this.date;
+    }
+    return query;
+  }
+};
+
+// src/pray/requests/DaysRequest.ts
+var DaysRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/days";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/pray/requests/DuaRequest.ts
+var DuaRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/duas/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/pray/requests/DuasRequest.ts
+var DuasRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/duas";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/pray/requests/MonthsRequest.ts
+var MonthsRequest = class {
+  path() {
+    return "/months";
+  }
+};
+
+// src/pray/requests/SalaatRequest.ts
+var SalaatRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/salaats/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/pray/requests/SalaatsRequest.ts
+var SalaatsRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/salaats";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/pray/requests/SalawaatRequest.ts
+var SalawaatRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/salawaats/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/pray/requests/SalawaatsRequest.ts
+var SalawaatsRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/salawaats";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/pray/requests/SearchRequest.ts
+var SearchRequest5 = class {
+  /**
+   * @param query The search term; matching is diacritic-folded.
+   * @param options Pagination.
+   * @param type Optional comma-separated collection filter, e.g. `"salaats,adhkaars"`.
+   */
+  constructor(query, options = new PaginationOptions2(), type = null) {
+    this.query = query;
+    this.type = type;
+    this.options = options;
+  }
+  path() {
+    return "/search";
+  }
+  toQuery() {
+    const query = { q: this.query };
+    if (this.type) {
+      query.type = this.type;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+};
+
+// src/pray/types.ts
+var types_exports8 = {};
+
+// src/quotes/requests/index.ts
+var requests_exports8 = {};
+__export(requests_exports8, {
+  PaginationOptions: () => PaginationOptions2,
+  PersonQuotesRequest: () => PersonQuotesRequest2,
+  QuoteFilterOptions: () => QuoteFilterOptions,
+  QuoteRequest: () => QuoteRequest,
+  QuotesRequest: () => QuotesRequest,
+  RandomQuoteRequest: () => RandomQuoteRequest,
+  SearchRequest: () => SearchRequest6
+});
+
+// src/quotes/requests/PersonQuotesRequest.ts
+var PersonQuotesRequest2 = class {
+  constructor(slug, options = new PaginationOptions2()) {
+    this.slug = slug;
+    this.options = options;
+  }
+  path() {
+    return `/people/${encodeURIComponent(this.slug)}/quotes`;
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/quotes/requests/QuoteFilterOptions.ts
+var QuoteFilterOptions = class {
+  constructor(params = {}) {
+    this.author = params.author ?? null;
+    this.tag = params.tag ?? null;
+    this.lang = params.lang ?? null;
+    this.original = params.original ?? null;
+  }
+  toQuery() {
+    const query = {};
+    if (this.author) {
+      query.author = this.author;
+    }
+    if (this.tag) {
+      query.tag = this.tag;
+    }
+    if (this.lang) {
+      query.lang = this.lang;
+    }
+    if (this.original) {
+      query.original = this.original;
+    }
+    return query;
+  }
+};
+
+// src/quotes/requests/QuoteRequest.ts
+var QuoteRequest = class {
+  /** @param id The public numeric quote id. */
+  constructor(id) {
+    this.id = id;
+  }
+  path() {
+    return `/quotes/${this.id}`;
+  }
+};
+
+// src/quotes/requests/QuotesRequest.ts
+var QuotesRequest = class {
+  constructor(filters = new QuoteFilterOptions(), options = new PaginationOptions2()) {
+    this.filters = filters;
+    this.options = options;
+  }
+  path() {
+    return "/quotes";
+  }
+  toQuery() {
+    return { ...this.filters.toQuery(), ...this.options.toQuery() };
+  }
+};
+
+// src/quotes/requests/RandomQuoteRequest.ts
+var RandomQuoteRequest = class {
+  constructor(filters = new QuoteFilterOptions()) {
+    this.filters = filters;
+  }
+  path() {
+    return "/quotes/random";
+  }
+  toQuery() {
+    return this.filters.toQuery();
+  }
+};
+
+// src/quotes/requests/SearchRequest.ts
+var SearchRequest6 = class {
+  /** @param query The search term; matching is diacritic-folded. */
+  constructor(query, options = new PaginationOptions2()) {
+    this.query = query;
+    this.options = options;
+  }
+  path() {
+    return "/search";
+  }
+  toQuery() {
+    return { q: this.query, ...this.options.toQuery() };
+  }
+};
+
+// src/quotes/types.ts
+var types_exports9 = {};
+
+// src/stories/requests/index.ts
+var requests_exports9 = {};
+__export(requests_exports9, {
+  AssetRequest: () => AssetRequest,
+  PaginationOptions: () => PaginationOptions2,
+  SearchRequest: () => SearchRequest7,
+  StoriesRequest: () => StoriesRequest,
+  StoryRequest: () => StoryRequest,
+  TagsRequest: () => TagsRequest
+});
+
+// src/stories/requests/AssetRequest.ts
+var AssetRequest = class {
+  /** @param id The immutable Directus asset id (uuid). */
+  constructor(id) {
+    this.id = id;
+  }
+  path() {
+    return `/assets/${encodeURIComponent(this.id)}`;
+  }
+};
+
+// src/stories/requests/SearchRequest.ts
+var SearchRequest7 = class {
+  /** @param query The search term; matching is diacritic-folded. */
+  constructor(query, options = new PaginationOptions2()) {
+    this.query = query;
+    this.options = options;
+  }
+  path() {
+    return "/search";
+  }
+  toQuery() {
+    return { q: this.query, ...this.options.toQuery() };
+  }
+};
+
+// src/stories/requests/StoriesRequest.ts
+var StoriesRequest = class {
+  /**
+   * @param filters Optional `?tag=<slug>` and `?person=<slug>` filters.
+   * @param options Pagination.
+   */
+  constructor(filters = {}, options = new PaginationOptions2()) {
+    this.tag = filters.tag ?? null;
+    this.person = filters.person ?? null;
+    this.options = options;
+  }
+  path() {
+    return "/stories";
+  }
+  toQuery() {
+    const query = {};
+    if (this.tag) {
+      query.tag = this.tag;
+    }
+    if (this.person) {
+      query.person = this.person;
+    }
+    return { ...query, ...this.options.toQuery() };
+  }
+};
+
+// src/stories/requests/StoryRequest.ts
+var StoryRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/stories/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/stories/requests/TagsRequest.ts
+var TagsRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/tags";
+  }
+  toQuery() {
+    return this.options.toQuery();
+  }
+};
+
+// src/stories/types.ts
+var types_exports10 = {};
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   AlAdhanClient,
@@ -2560,8 +3477,24 @@ var types_exports4 = {};
   BoycottIsraeliClient,
   BoycottIsraeliRequests,
   BoycottIsraeliTypes,
+  EventsClient,
+  EventsRequests,
+  EventsTypes,
+  IlmTypes,
+  PeopleClient,
+  PeopleRequests,
+  PeopleTypes,
+  PrayClient,
+  PrayRequests,
+  PrayTypes,
+  QuotesClient,
+  QuotesRequests,
+  QuotesTypes,
   SermonsClient,
   SermonsRequests,
-  SermonsTypes
+  SermonsTypes,
+  StoriesClient,
+  StoriesRequests,
+  StoriesTypes
 });
 //# sourceMappingURL=index.cjs.map

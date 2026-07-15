@@ -1,12 +1,17 @@
 # Islamic Network SDK (JavaScript/TypeScript)
 
-Typed SDK for the Islamic Network APIs (AlAdhan + AlQuran) designed to work in React, Next.js, and React Native.
+Typed SDK for the Islamic Network APIs designed to work in React, Next.js, and React Native.
 
 Supported APIs:
 - AlAdhan (prayer times, Islamic calendar, qibla, Asma Al Husna)
 - AlQuran (surahs, ayahs, sections, editions, search, sajda, meta)
 - Boycott Israeli (companies, categories, search)
 - Sermons (sources, languages, year/month sermon feeds)
+- Pray (Hijri months and holy days, prayers, ṣalawāt, adhkār, duʿās, search)
+- Events (Islamic calendar events, per-day/per-month calendars, people, search)
+- People (the canonical person registry: biographies, aggregated events and quotes, search)
+- Quotes (quotes with translations, random quote, per-person quotes, search)
+- Stories (marifa.org stories, tags, artwork assets, search)
 
 ## Installation
 
@@ -230,6 +235,121 @@ console.log(sources[0]?.handle);
 console.log(languages[0]?.code);
 console.log(months[0]?.sermons[0]?.title);
 console.log(month.month.number);
+```
+
+### Pray
+
+Holy days and recommended worship on the Islamic calendar
+(`pray.api.islamic.network`). Every response is a `{ code, status, data }`
+envelope; list endpoints add `meta` pagination (`?page=`, `?limit=` — default
+50, max 200) via `PrayRequests.PaginationOptions`.
+
+```ts
+import { PrayClient, PrayRequests } from "@islamicnetwork/sdk";
+
+const client = PrayClient.create();
+
+const months = await client.months(new PrayRequests.MonthsRequest());
+const today = await client.calendarToday(new PrayRequests.CalendarTodayRequest("08-07-2026"));
+const ashura = await client.calendarDay(new PrayRequests.CalendarDayRequest(1, 10));
+const salaat = await client.salaat(new PrayRequests.SalaatRequest("salat-al-tasbih"));
+const hits = await client.search(new PrayRequests.SearchRequest("tasbih"));
+
+console.log(months.data[0]?.name["ar-Latn"]);
+console.log(today.data.date.hijri.year);
+console.log(ashura.data.salawaats[0]?.formula);
+console.log(salaat.data.description?.en?.raw);
+console.log(hits.data.results[0]?.matched_in);
+```
+
+### Events
+
+What happened / what is observed on the days of the Islamic calendar
+(`events.api.islamic.network`).
+
+```ts
+import { EventsClient, EventsRequests } from "@islamicnetwork/sdk";
+
+const client = EventsClient.create();
+
+const events = await client.events(new EventsRequests.EventsRequest());
+const event = await client.event(new EventsRequests.EventRequest("martyrdom-of-husayn"));
+const ashura = await client.calendarDay(new EventsRequests.CalendarDayRequest(1, 10));
+const personEvents = await client.personEvents(new EventsRequests.PersonEventsRequest("husayn-ibn-ali"));
+
+console.log(events.data[0]?.title.en);
+console.log(event.data.year?.hijri);
+console.log(ashura.data.events[0]?.slug);
+console.log(personEvents.data.person.slug);
+```
+
+### People
+
+The canonical person registry — biographies plus what the ecosystem knows
+about each person (`people.api.islamic.network`).
+
+```ts
+import { PeopleClient, PeopleRequests } from "@islamicnetwork/sdk";
+
+const client = PeopleClient.create();
+
+const companions = await client.people(new PeopleRequests.PeopleRequest("companion"));
+const person = await client.person(new PeopleRequests.PersonRequest("husayn-ibn-ali"));
+const quotes = await client.personQuotes(new PeopleRequests.PersonQuotesRequest("husayn-ibn-ali"));
+
+console.log(companions.data[0]?.name.en);
+console.log(person.data.biography?.en?.html);
+console.log(quotes.data.quotes[0]?.original.text);
+```
+
+### Quotes
+
+The quotes.islamic.network corpus (`quotes.api.islamic.network`).
+
+```ts
+import { QuotesClient, QuotesRequests } from "@islamicnetwork/sdk";
+
+const client = QuotesClient.create();
+
+const quotes = await client.quotes(
+  new QuotesRequests.QuotesRequest(
+    new QuotesRequests.QuoteFilterOptions({ author: "bayazid-bistami" }),
+    new QuotesRequests.PaginationOptions({ limit: 2 })
+  )
+);
+const quote = await client.quote(new QuotesRequests.QuoteRequest(88));
+const random = await client.random(new QuotesRequests.RandomQuoteRequest());
+
+console.log(quotes.data[0]?.original.text);
+console.log(quote.data.translations?.en?.text);
+console.log(random.data.source);
+```
+
+### Stories
+
+The marifa.org stories corpus (`stories.api.islamic.network`). Story artwork
+is served as binary data through `asset()`.
+
+```ts
+import { StoriesClient, StoriesRequests } from "@islamicnetwork/sdk";
+
+const client = StoriesClient.create();
+
+const stories = await client.stories(new StoriesRequests.StoriesRequest({ tag: "remembrance" }));
+const story = await client.story(
+  new StoriesRequests.StoryRequest("one-thing-which-must-never-be-forgotten")
+);
+const tags = await client.tags(new StoriesRequests.TagsRequest());
+
+console.log(stories.data[0]?.title.en);
+console.log(story.data.body.en?.html);
+console.log(tags.data[0]?.stories);
+
+// Artwork (binary, like the qibla compass)
+if (story.data.image) {
+  const image = await client.asset(new StoriesRequests.AssetRequest(story.data.image.id));
+  const blob = new Blob([image.body], { type: image.contentType });
+}
 ```
 
 ## Configuration

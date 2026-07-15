@@ -101,7 +101,7 @@ interface GeoLocation {
     latitude: number;
     longitude: number;
 }
-interface HijriDate {
+interface HijriDate$2 {
     date: string;
     format: string;
     day: string;
@@ -129,7 +129,7 @@ interface IslamicMonth {
     ar: string;
 }
 interface HijriCalendarDate {
-    hijri: HijriDate;
+    hijri: HijriDate$2;
     gregorian: GregorianDate;
 }
 interface HijriCalendarListResponse {
@@ -218,7 +218,7 @@ interface PrayerTimings {
 interface PrayerDate {
     readable: string;
     timestamp: string;
-    hijri: HijriDate;
+    hijri: HijriDate$2;
     gregorian: GregorianDate;
 }
 interface PrayerOffset {
@@ -295,44 +295,43 @@ interface PrayerMethodsResponse {
     data: Record<string, PrayerMethodDefinition>;
 }
 
-type types$3_AsmaAlHusnaListResponse = AsmaAlHusnaListResponse;
-type types$3_AsmaAlHusnaName = AsmaAlHusnaName;
-type types$3_AsmaAlHusnaTranslation = AsmaAlHusnaTranslation;
-type types$3_DateDesignation = DateDesignation;
-type types$3_GeoLocation = GeoLocation;
-type types$3_GregorianDate = GregorianDate;
-type types$3_HijriCalendarDate = HijriCalendarDate;
-type types$3_HijriCalendarListResponse = HijriCalendarListResponse;
-type types$3_HijriCalendarSingleResponse = HijriCalendarSingleResponse;
-type types$3_HijriDate = HijriDate;
-type types$3_HijriHolidayListResponse = HijriHolidayListResponse;
-type types$3_HijriNumericResponse = HijriNumericResponse;
-type types$3_IslamicCalendarMethod = IslamicCalendarMethod;
-type types$3_IslamicCalendarMethodsResponse = IslamicCalendarMethodsResponse;
-type types$3_IslamicMonth = IslamicMonth;
-type types$3_IslamicMonthsResponse = IslamicMonthsResponse;
-type types$3_Month = Month;
-type types$3_NextPrayerData = NextPrayerData;
-type types$3_NextPrayerResponse = NextPrayerResponse;
-type types$3_PrayerCalendarEntry = PrayerCalendarEntry;
-type types$3_PrayerCalendarMonthResponse = PrayerCalendarMonthResponse;
-type types$3_PrayerCalendarYearResponse = PrayerCalendarYearResponse;
-type types$3_PrayerDate = PrayerDate;
-type types$3_PrayerMeta = PrayerMeta;
-type types$3_PrayerMethod = PrayerMethod;
-type types$3_PrayerMethodDefinition = PrayerMethodDefinition;
-type types$3_PrayerMethodsResponse = PrayerMethodsResponse;
-type types$3_PrayerOffset = PrayerOffset;
-type types$3_PrayerTimesData = PrayerTimesData;
-type types$3_PrayerTimesResponse = PrayerTimesResponse;
-type types$3_PrayerTimings = PrayerTimings;
-type types$3_QiblaDirection = QiblaDirection;
-type types$3_QiblaDirectionResponse = QiblaDirectionResponse;
-type types$3_SpecialDay = SpecialDay;
-type types$3_SpecialDaysResponse = SpecialDaysResponse;
-type types$3_Weekday = Weekday;
-declare namespace types$3 {
-  export type { types$3_AsmaAlHusnaListResponse as AsmaAlHusnaListResponse, types$3_AsmaAlHusnaName as AsmaAlHusnaName, types$3_AsmaAlHusnaTranslation as AsmaAlHusnaTranslation, types$3_DateDesignation as DateDesignation, types$3_GeoLocation as GeoLocation, types$3_GregorianDate as GregorianDate, types$3_HijriCalendarDate as HijriCalendarDate, types$3_HijriCalendarListResponse as HijriCalendarListResponse, types$3_HijriCalendarSingleResponse as HijriCalendarSingleResponse, types$3_HijriDate as HijriDate, types$3_HijriHolidayListResponse as HijriHolidayListResponse, types$3_HijriNumericResponse as HijriNumericResponse, types$3_IslamicCalendarMethod as IslamicCalendarMethod, types$3_IslamicCalendarMethodsResponse as IslamicCalendarMethodsResponse, types$3_IslamicMonth as IslamicMonth, types$3_IslamicMonthsResponse as IslamicMonthsResponse, types$3_Month as Month, types$3_NextPrayerData as NextPrayerData, types$3_NextPrayerResponse as NextPrayerResponse, types$3_PrayerCalendarEntry as PrayerCalendarEntry, types$3_PrayerCalendarMonthResponse as PrayerCalendarMonthResponse, types$3_PrayerCalendarYearResponse as PrayerCalendarYearResponse, types$3_PrayerDate as PrayerDate, types$3_PrayerMeta as PrayerMeta, types$3_PrayerMethod as PrayerMethod, types$3_PrayerMethodDefinition as PrayerMethodDefinition, types$3_PrayerMethodsResponse as PrayerMethodsResponse, types$3_PrayerOffset as PrayerOffset, types$3_PrayerTimesData as PrayerTimesData, types$3_PrayerTimesResponse as PrayerTimesResponse, types$3_PrayerTimings as PrayerTimings, types$3_QiblaDirection as QiblaDirection, types$3_QiblaDirectionResponse as QiblaDirectionResponse, types$3_SpecialDay as SpecialDay, types$3_SpecialDaysResponse as SpecialDaysResponse, types$3_Weekday as Weekday };
+type types$9_AsmaAlHusnaListResponse = AsmaAlHusnaListResponse;
+type types$9_AsmaAlHusnaName = AsmaAlHusnaName;
+type types$9_AsmaAlHusnaTranslation = AsmaAlHusnaTranslation;
+type types$9_DateDesignation = DateDesignation;
+type types$9_GeoLocation = GeoLocation;
+type types$9_GregorianDate = GregorianDate;
+type types$9_HijriCalendarDate = HijriCalendarDate;
+type types$9_HijriCalendarListResponse = HijriCalendarListResponse;
+type types$9_HijriCalendarSingleResponse = HijriCalendarSingleResponse;
+type types$9_HijriHolidayListResponse = HijriHolidayListResponse;
+type types$9_HijriNumericResponse = HijriNumericResponse;
+type types$9_IslamicCalendarMethod = IslamicCalendarMethod;
+type types$9_IslamicCalendarMethodsResponse = IslamicCalendarMethodsResponse;
+type types$9_IslamicMonth = IslamicMonth;
+type types$9_IslamicMonthsResponse = IslamicMonthsResponse;
+type types$9_Month = Month;
+type types$9_NextPrayerData = NextPrayerData;
+type types$9_NextPrayerResponse = NextPrayerResponse;
+type types$9_PrayerCalendarEntry = PrayerCalendarEntry;
+type types$9_PrayerCalendarMonthResponse = PrayerCalendarMonthResponse;
+type types$9_PrayerCalendarYearResponse = PrayerCalendarYearResponse;
+type types$9_PrayerDate = PrayerDate;
+type types$9_PrayerMeta = PrayerMeta;
+type types$9_PrayerMethod = PrayerMethod;
+type types$9_PrayerMethodDefinition = PrayerMethodDefinition;
+type types$9_PrayerMethodsResponse = PrayerMethodsResponse;
+type types$9_PrayerOffset = PrayerOffset;
+type types$9_PrayerTimesData = PrayerTimesData;
+type types$9_PrayerTimesResponse = PrayerTimesResponse;
+type types$9_PrayerTimings = PrayerTimings;
+type types$9_QiblaDirection = QiblaDirection;
+type types$9_QiblaDirectionResponse = QiblaDirectionResponse;
+type types$9_SpecialDay = SpecialDay;
+type types$9_SpecialDaysResponse = SpecialDaysResponse;
+type types$9_Weekday = Weekday;
+declare namespace types$9 {
+  export type { types$9_AsmaAlHusnaListResponse as AsmaAlHusnaListResponse, types$9_AsmaAlHusnaName as AsmaAlHusnaName, types$9_AsmaAlHusnaTranslation as AsmaAlHusnaTranslation, types$9_DateDesignation as DateDesignation, types$9_GeoLocation as GeoLocation, types$9_GregorianDate as GregorianDate, types$9_HijriCalendarDate as HijriCalendarDate, types$9_HijriCalendarListResponse as HijriCalendarListResponse, types$9_HijriCalendarSingleResponse as HijriCalendarSingleResponse, HijriDate$2 as HijriDate, types$9_HijriHolidayListResponse as HijriHolidayListResponse, types$9_HijriNumericResponse as HijriNumericResponse, types$9_IslamicCalendarMethod as IslamicCalendarMethod, types$9_IslamicCalendarMethodsResponse as IslamicCalendarMethodsResponse, types$9_IslamicMonth as IslamicMonth, types$9_IslamicMonthsResponse as IslamicMonthsResponse, types$9_Month as Month, types$9_NextPrayerData as NextPrayerData, types$9_NextPrayerResponse as NextPrayerResponse, types$9_PrayerCalendarEntry as PrayerCalendarEntry, types$9_PrayerCalendarMonthResponse as PrayerCalendarMonthResponse, types$9_PrayerCalendarYearResponse as PrayerCalendarYearResponse, types$9_PrayerDate as PrayerDate, types$9_PrayerMeta as PrayerMeta, types$9_PrayerMethod as PrayerMethod, types$9_PrayerMethodDefinition as PrayerMethodDefinition, types$9_PrayerMethodsResponse as PrayerMethodsResponse, types$9_PrayerOffset as PrayerOffset, types$9_PrayerTimesData as PrayerTimesData, types$9_PrayerTimesResponse as PrayerTimesResponse, types$9_PrayerTimings as PrayerTimings, types$9_QiblaDirection as QiblaDirection, types$9_QiblaDirectionResponse as QiblaDirectionResponse, types$9_SpecialDay as SpecialDay, types$9_SpecialDaysResponse as SpecialDaysResponse, types$9_Weekday as Weekday };
 }
 
 declare enum PrayerCalculationMethod {
@@ -810,78 +809,78 @@ declare class QiblaDirectionRequest {
     toHeaders(): Record<string, string>;
 }
 
-type index$3_AsmaAlHusnaAllRequest = AsmaAlHusnaAllRequest;
-declare const index$3_AsmaAlHusnaAllRequest: typeof AsmaAlHusnaAllRequest;
-type index$3_AsmaAlHusnaByNumberRequest = AsmaAlHusnaByNumberRequest;
-declare const index$3_AsmaAlHusnaByNumberRequest: typeof AsmaAlHusnaByNumberRequest;
-type index$3_CalendarByAddressDateRangeRequest = CalendarByAddressDateRangeRequest;
-declare const index$3_CalendarByAddressDateRangeRequest: typeof CalendarByAddressDateRangeRequest;
-type index$3_CalendarByCityDateRangeRequest = CalendarByCityDateRangeRequest;
-declare const index$3_CalendarByCityDateRangeRequest: typeof CalendarByCityDateRangeRequest;
-type index$3_CalendarByCoordinatesDateRangeRequest = CalendarByCoordinatesDateRangeRequest;
-declare const index$3_CalendarByCoordinatesDateRangeRequest: typeof CalendarByCoordinatesDateRangeRequest;
-type index$3_CalendarOptions = CalendarOptions;
-declare const index$3_CalendarOptions: typeof CalendarOptions;
-type index$3_DailyPrayerTimesByAddressRequest = DailyPrayerTimesByAddressRequest;
-declare const index$3_DailyPrayerTimesByAddressRequest: typeof DailyPrayerTimesByAddressRequest;
-type index$3_DailyPrayerTimesByCityRequest = DailyPrayerTimesByCityRequest;
-declare const index$3_DailyPrayerTimesByCityRequest: typeof DailyPrayerTimesByCityRequest;
-type index$3_DailyPrayerTimesByCoordinatesRequest = DailyPrayerTimesByCoordinatesRequest;
-declare const index$3_DailyPrayerTimesByCoordinatesRequest: typeof DailyPrayerTimesByCoordinatesRequest;
-type index$3_GToHCalendarRequest = GToHCalendarRequest;
-declare const index$3_GToHCalendarRequest: typeof GToHCalendarRequest;
-type index$3_GToHRequest = GToHRequest;
-declare const index$3_GToHRequest: typeof GToHRequest;
-type index$3_GregorianCalendarByAddressMonthRequest = GregorianCalendarByAddressMonthRequest;
-declare const index$3_GregorianCalendarByAddressMonthRequest: typeof GregorianCalendarByAddressMonthRequest;
-type index$3_GregorianCalendarByAddressYearRequest = GregorianCalendarByAddressYearRequest;
-declare const index$3_GregorianCalendarByAddressYearRequest: typeof GregorianCalendarByAddressYearRequest;
-type index$3_GregorianCalendarByCityMonthRequest = GregorianCalendarByCityMonthRequest;
-declare const index$3_GregorianCalendarByCityMonthRequest: typeof GregorianCalendarByCityMonthRequest;
-type index$3_GregorianCalendarByCityYearRequest = GregorianCalendarByCityYearRequest;
-declare const index$3_GregorianCalendarByCityYearRequest: typeof GregorianCalendarByCityYearRequest;
-type index$3_GregorianCalendarByCoordinatesMonthRequest = GregorianCalendarByCoordinatesMonthRequest;
-declare const index$3_GregorianCalendarByCoordinatesMonthRequest: typeof GregorianCalendarByCoordinatesMonthRequest;
-type index$3_GregorianCalendarByCoordinatesYearRequest = GregorianCalendarByCoordinatesYearRequest;
-declare const index$3_GregorianCalendarByCoordinatesYearRequest: typeof GregorianCalendarByCoordinatesYearRequest;
-type index$3_HToGCalendarRequest = HToGCalendarRequest;
-declare const index$3_HToGCalendarRequest: typeof HToGCalendarRequest;
-type index$3_HToGRequest = HToGRequest;
-declare const index$3_HToGRequest: typeof HToGRequest;
-type index$3_HijriCalendarByAddressMonthRequest = HijriCalendarByAddressMonthRequest;
-declare const index$3_HijriCalendarByAddressMonthRequest: typeof HijriCalendarByAddressMonthRequest;
-type index$3_HijriCalendarByAddressYearRequest = HijriCalendarByAddressYearRequest;
-declare const index$3_HijriCalendarByAddressYearRequest: typeof HijriCalendarByAddressYearRequest;
-type index$3_HijriCalendarByCityMonthRequest = HijriCalendarByCityMonthRequest;
-declare const index$3_HijriCalendarByCityMonthRequest: typeof HijriCalendarByCityMonthRequest;
-type index$3_HijriCalendarByCityYearRequest = HijriCalendarByCityYearRequest;
-declare const index$3_HijriCalendarByCityYearRequest: typeof HijriCalendarByCityYearRequest;
-type index$3_HijriCalendarByCoordinatesMonthRequest = HijriCalendarByCoordinatesMonthRequest;
-declare const index$3_HijriCalendarByCoordinatesMonthRequest: typeof HijriCalendarByCoordinatesMonthRequest;
-type index$3_HijriCalendarByCoordinatesYearRequest = HijriCalendarByCoordinatesYearRequest;
-declare const index$3_HijriCalendarByCoordinatesYearRequest: typeof HijriCalendarByCoordinatesYearRequest;
-type index$3_HijriHolidaysRequest = HijriHolidaysRequest;
-declare const index$3_HijriHolidaysRequest: typeof HijriHolidaysRequest;
-type index$3_IslamicHolidaysByHijriYearRequest = IslamicHolidaysByHijriYearRequest;
-declare const index$3_IslamicHolidaysByHijriYearRequest: typeof IslamicHolidaysByHijriYearRequest;
-type index$3_IslamicYearFromGregorianForRamadanRequest = IslamicYearFromGregorianForRamadanRequest;
-declare const index$3_IslamicYearFromGregorianForRamadanRequest: typeof IslamicYearFromGregorianForRamadanRequest;
-type index$3_NextHijriHolidayRequest = NextHijriHolidayRequest;
-declare const index$3_NextHijriHolidayRequest: typeof NextHijriHolidayRequest;
-type index$3_NextPrayerByAddressRequest = NextPrayerByAddressRequest;
-declare const index$3_NextPrayerByAddressRequest: typeof NextPrayerByAddressRequest;
-type index$3_NextPrayerByCoordinatesRequest = NextPrayerByCoordinatesRequest;
-declare const index$3_NextPrayerByCoordinatesRequest: typeof NextPrayerByCoordinatesRequest;
-type index$3_PrayerTimesOptions = PrayerTimesOptions;
-declare const index$3_PrayerTimesOptions: typeof PrayerTimesOptions;
-type index$3_PrayerTimesTune = PrayerTimesTune;
-declare const index$3_PrayerTimesTune: typeof PrayerTimesTune;
-type index$3_QiblaCompassRequest = QiblaCompassRequest;
-declare const index$3_QiblaCompassRequest: typeof QiblaCompassRequest;
-type index$3_QiblaDirectionRequest = QiblaDirectionRequest;
-declare const index$3_QiblaDirectionRequest: typeof QiblaDirectionRequest;
-declare namespace index$3 {
-  export { index$3_AsmaAlHusnaAllRequest as AsmaAlHusnaAllRequest, index$3_AsmaAlHusnaByNumberRequest as AsmaAlHusnaByNumberRequest, index$3_CalendarByAddressDateRangeRequest as CalendarByAddressDateRangeRequest, index$3_CalendarByCityDateRangeRequest as CalendarByCityDateRangeRequest, index$3_CalendarByCoordinatesDateRangeRequest as CalendarByCoordinatesDateRangeRequest, index$3_CalendarOptions as CalendarOptions, index$3_DailyPrayerTimesByAddressRequest as DailyPrayerTimesByAddressRequest, index$3_DailyPrayerTimesByCityRequest as DailyPrayerTimesByCityRequest, index$3_DailyPrayerTimesByCoordinatesRequest as DailyPrayerTimesByCoordinatesRequest, index$3_GToHCalendarRequest as GToHCalendarRequest, index$3_GToHRequest as GToHRequest, index$3_GregorianCalendarByAddressMonthRequest as GregorianCalendarByAddressMonthRequest, index$3_GregorianCalendarByAddressYearRequest as GregorianCalendarByAddressYearRequest, index$3_GregorianCalendarByCityMonthRequest as GregorianCalendarByCityMonthRequest, index$3_GregorianCalendarByCityYearRequest as GregorianCalendarByCityYearRequest, index$3_GregorianCalendarByCoordinatesMonthRequest as GregorianCalendarByCoordinatesMonthRequest, index$3_GregorianCalendarByCoordinatesYearRequest as GregorianCalendarByCoordinatesYearRequest, index$3_HToGCalendarRequest as HToGCalendarRequest, index$3_HToGRequest as HToGRequest, index$3_HijriCalendarByAddressMonthRequest as HijriCalendarByAddressMonthRequest, index$3_HijriCalendarByAddressYearRequest as HijriCalendarByAddressYearRequest, index$3_HijriCalendarByCityMonthRequest as HijriCalendarByCityMonthRequest, index$3_HijriCalendarByCityYearRequest as HijriCalendarByCityYearRequest, index$3_HijriCalendarByCoordinatesMonthRequest as HijriCalendarByCoordinatesMonthRequest, index$3_HijriCalendarByCoordinatesYearRequest as HijriCalendarByCoordinatesYearRequest, index$3_HijriHolidaysRequest as HijriHolidaysRequest, index$3_IslamicHolidaysByHijriYearRequest as IslamicHolidaysByHijriYearRequest, index$3_IslamicYearFromGregorianForRamadanRequest as IslamicYearFromGregorianForRamadanRequest, index$3_NextHijriHolidayRequest as NextHijriHolidayRequest, index$3_NextPrayerByAddressRequest as NextPrayerByAddressRequest, index$3_NextPrayerByCoordinatesRequest as NextPrayerByCoordinatesRequest, index$3_PrayerTimesOptions as PrayerTimesOptions, index$3_PrayerTimesTune as PrayerTimesTune, index$3_QiblaCompassRequest as QiblaCompassRequest, index$3_QiblaDirectionRequest as QiblaDirectionRequest };
+type index$8_AsmaAlHusnaAllRequest = AsmaAlHusnaAllRequest;
+declare const index$8_AsmaAlHusnaAllRequest: typeof AsmaAlHusnaAllRequest;
+type index$8_AsmaAlHusnaByNumberRequest = AsmaAlHusnaByNumberRequest;
+declare const index$8_AsmaAlHusnaByNumberRequest: typeof AsmaAlHusnaByNumberRequest;
+type index$8_CalendarByAddressDateRangeRequest = CalendarByAddressDateRangeRequest;
+declare const index$8_CalendarByAddressDateRangeRequest: typeof CalendarByAddressDateRangeRequest;
+type index$8_CalendarByCityDateRangeRequest = CalendarByCityDateRangeRequest;
+declare const index$8_CalendarByCityDateRangeRequest: typeof CalendarByCityDateRangeRequest;
+type index$8_CalendarByCoordinatesDateRangeRequest = CalendarByCoordinatesDateRangeRequest;
+declare const index$8_CalendarByCoordinatesDateRangeRequest: typeof CalendarByCoordinatesDateRangeRequest;
+type index$8_CalendarOptions = CalendarOptions;
+declare const index$8_CalendarOptions: typeof CalendarOptions;
+type index$8_DailyPrayerTimesByAddressRequest = DailyPrayerTimesByAddressRequest;
+declare const index$8_DailyPrayerTimesByAddressRequest: typeof DailyPrayerTimesByAddressRequest;
+type index$8_DailyPrayerTimesByCityRequest = DailyPrayerTimesByCityRequest;
+declare const index$8_DailyPrayerTimesByCityRequest: typeof DailyPrayerTimesByCityRequest;
+type index$8_DailyPrayerTimesByCoordinatesRequest = DailyPrayerTimesByCoordinatesRequest;
+declare const index$8_DailyPrayerTimesByCoordinatesRequest: typeof DailyPrayerTimesByCoordinatesRequest;
+type index$8_GToHCalendarRequest = GToHCalendarRequest;
+declare const index$8_GToHCalendarRequest: typeof GToHCalendarRequest;
+type index$8_GToHRequest = GToHRequest;
+declare const index$8_GToHRequest: typeof GToHRequest;
+type index$8_GregorianCalendarByAddressMonthRequest = GregorianCalendarByAddressMonthRequest;
+declare const index$8_GregorianCalendarByAddressMonthRequest: typeof GregorianCalendarByAddressMonthRequest;
+type index$8_GregorianCalendarByAddressYearRequest = GregorianCalendarByAddressYearRequest;
+declare const index$8_GregorianCalendarByAddressYearRequest: typeof GregorianCalendarByAddressYearRequest;
+type index$8_GregorianCalendarByCityMonthRequest = GregorianCalendarByCityMonthRequest;
+declare const index$8_GregorianCalendarByCityMonthRequest: typeof GregorianCalendarByCityMonthRequest;
+type index$8_GregorianCalendarByCityYearRequest = GregorianCalendarByCityYearRequest;
+declare const index$8_GregorianCalendarByCityYearRequest: typeof GregorianCalendarByCityYearRequest;
+type index$8_GregorianCalendarByCoordinatesMonthRequest = GregorianCalendarByCoordinatesMonthRequest;
+declare const index$8_GregorianCalendarByCoordinatesMonthRequest: typeof GregorianCalendarByCoordinatesMonthRequest;
+type index$8_GregorianCalendarByCoordinatesYearRequest = GregorianCalendarByCoordinatesYearRequest;
+declare const index$8_GregorianCalendarByCoordinatesYearRequest: typeof GregorianCalendarByCoordinatesYearRequest;
+type index$8_HToGCalendarRequest = HToGCalendarRequest;
+declare const index$8_HToGCalendarRequest: typeof HToGCalendarRequest;
+type index$8_HToGRequest = HToGRequest;
+declare const index$8_HToGRequest: typeof HToGRequest;
+type index$8_HijriCalendarByAddressMonthRequest = HijriCalendarByAddressMonthRequest;
+declare const index$8_HijriCalendarByAddressMonthRequest: typeof HijriCalendarByAddressMonthRequest;
+type index$8_HijriCalendarByAddressYearRequest = HijriCalendarByAddressYearRequest;
+declare const index$8_HijriCalendarByAddressYearRequest: typeof HijriCalendarByAddressYearRequest;
+type index$8_HijriCalendarByCityMonthRequest = HijriCalendarByCityMonthRequest;
+declare const index$8_HijriCalendarByCityMonthRequest: typeof HijriCalendarByCityMonthRequest;
+type index$8_HijriCalendarByCityYearRequest = HijriCalendarByCityYearRequest;
+declare const index$8_HijriCalendarByCityYearRequest: typeof HijriCalendarByCityYearRequest;
+type index$8_HijriCalendarByCoordinatesMonthRequest = HijriCalendarByCoordinatesMonthRequest;
+declare const index$8_HijriCalendarByCoordinatesMonthRequest: typeof HijriCalendarByCoordinatesMonthRequest;
+type index$8_HijriCalendarByCoordinatesYearRequest = HijriCalendarByCoordinatesYearRequest;
+declare const index$8_HijriCalendarByCoordinatesYearRequest: typeof HijriCalendarByCoordinatesYearRequest;
+type index$8_HijriHolidaysRequest = HijriHolidaysRequest;
+declare const index$8_HijriHolidaysRequest: typeof HijriHolidaysRequest;
+type index$8_IslamicHolidaysByHijriYearRequest = IslamicHolidaysByHijriYearRequest;
+declare const index$8_IslamicHolidaysByHijriYearRequest: typeof IslamicHolidaysByHijriYearRequest;
+type index$8_IslamicYearFromGregorianForRamadanRequest = IslamicYearFromGregorianForRamadanRequest;
+declare const index$8_IslamicYearFromGregorianForRamadanRequest: typeof IslamicYearFromGregorianForRamadanRequest;
+type index$8_NextHijriHolidayRequest = NextHijriHolidayRequest;
+declare const index$8_NextHijriHolidayRequest: typeof NextHijriHolidayRequest;
+type index$8_NextPrayerByAddressRequest = NextPrayerByAddressRequest;
+declare const index$8_NextPrayerByAddressRequest: typeof NextPrayerByAddressRequest;
+type index$8_NextPrayerByCoordinatesRequest = NextPrayerByCoordinatesRequest;
+declare const index$8_NextPrayerByCoordinatesRequest: typeof NextPrayerByCoordinatesRequest;
+type index$8_PrayerTimesOptions = PrayerTimesOptions;
+declare const index$8_PrayerTimesOptions: typeof PrayerTimesOptions;
+type index$8_PrayerTimesTune = PrayerTimesTune;
+declare const index$8_PrayerTimesTune: typeof PrayerTimesTune;
+type index$8_QiblaCompassRequest = QiblaCompassRequest;
+declare const index$8_QiblaCompassRequest: typeof QiblaCompassRequest;
+type index$8_QiblaDirectionRequest = QiblaDirectionRequest;
+declare const index$8_QiblaDirectionRequest: typeof QiblaDirectionRequest;
+declare namespace index$8 {
+  export { index$8_AsmaAlHusnaAllRequest as AsmaAlHusnaAllRequest, index$8_AsmaAlHusnaByNumberRequest as AsmaAlHusnaByNumberRequest, index$8_CalendarByAddressDateRangeRequest as CalendarByAddressDateRangeRequest, index$8_CalendarByCityDateRangeRequest as CalendarByCityDateRangeRequest, index$8_CalendarByCoordinatesDateRangeRequest as CalendarByCoordinatesDateRangeRequest, index$8_CalendarOptions as CalendarOptions, index$8_DailyPrayerTimesByAddressRequest as DailyPrayerTimesByAddressRequest, index$8_DailyPrayerTimesByCityRequest as DailyPrayerTimesByCityRequest, index$8_DailyPrayerTimesByCoordinatesRequest as DailyPrayerTimesByCoordinatesRequest, index$8_GToHCalendarRequest as GToHCalendarRequest, index$8_GToHRequest as GToHRequest, index$8_GregorianCalendarByAddressMonthRequest as GregorianCalendarByAddressMonthRequest, index$8_GregorianCalendarByAddressYearRequest as GregorianCalendarByAddressYearRequest, index$8_GregorianCalendarByCityMonthRequest as GregorianCalendarByCityMonthRequest, index$8_GregorianCalendarByCityYearRequest as GregorianCalendarByCityYearRequest, index$8_GregorianCalendarByCoordinatesMonthRequest as GregorianCalendarByCoordinatesMonthRequest, index$8_GregorianCalendarByCoordinatesYearRequest as GregorianCalendarByCoordinatesYearRequest, index$8_HToGCalendarRequest as HToGCalendarRequest, index$8_HToGRequest as HToGRequest, index$8_HijriCalendarByAddressMonthRequest as HijriCalendarByAddressMonthRequest, index$8_HijriCalendarByAddressYearRequest as HijriCalendarByAddressYearRequest, index$8_HijriCalendarByCityMonthRequest as HijriCalendarByCityMonthRequest, index$8_HijriCalendarByCityYearRequest as HijriCalendarByCityYearRequest, index$8_HijriCalendarByCoordinatesMonthRequest as HijriCalendarByCoordinatesMonthRequest, index$8_HijriCalendarByCoordinatesYearRequest as HijriCalendarByCoordinatesYearRequest, index$8_HijriHolidaysRequest as HijriHolidaysRequest, index$8_IslamicHolidaysByHijriYearRequest as IslamicHolidaysByHijriYearRequest, index$8_IslamicYearFromGregorianForRamadanRequest as IslamicYearFromGregorianForRamadanRequest, index$8_NextHijriHolidayRequest as NextHijriHolidayRequest, index$8_NextPrayerByAddressRequest as NextPrayerByAddressRequest, index$8_NextPrayerByCoordinatesRequest as NextPrayerByCoordinatesRequest, index$8_PrayerTimesOptions as PrayerTimesOptions, index$8_PrayerTimesTune as PrayerTimesTune, index$8_QiblaCompassRequest as QiblaCompassRequest, index$8_QiblaDirectionRequest as QiblaDirectionRequest };
 }
 
 declare class AsmaAlHusnaClient {
@@ -1239,54 +1238,54 @@ interface SurahListWithMetaResponse {
     data: SurahReferenceWithMeta[];
 }
 
-type types$2_Ayah = Ayah;
-type types$2_AyahListResponse = AyahListResponse;
-type types$2_AyahResponse = AyahResponse;
-type types$2_AyahWithEdition = AyahWithEdition;
-type types$2_AyahWithEditionListResponse = AyahWithEditionListResponse;
-type types$2_AyahWithEditionResponse = AyahWithEditionResponse;
-type types$2_Edition = Edition;
-type types$2_EditionListResponse = EditionListResponse;
-type types$2_EnrichedSearchMatch = EnrichedSearchMatch;
-type types$2_EnrichedSearchResponse = EnrichedSearchResponse;
-type types$2_EnrichedSearchResult = EnrichedSearchResult;
-type types$2_HighlightRange = HighlightRange;
-type types$2_MetaCount = MetaCount;
-type types$2_MetaData = MetaData;
-type types$2_MetaReference = MetaReference;
-type types$2_MetaResponse = MetaResponse;
-type types$2_MetaSajdaReference = MetaSajdaReference;
-type types$2_MetaSajdaSection = MetaSajdaSection;
-type types$2_MetaSection = MetaSection;
-type types$2_MetaSurahReference = MetaSurahReference;
-type types$2_MetaSurahSection = MetaSurahSection;
-type types$2_Quran = Quran;
-type types$2_QuranResponse = QuranResponse;
-type types$2_QuranSegment = QuranSegment;
-type types$2_QuranSegmentResponse = QuranSegmentResponse;
-type types$2_QuranSegmentWithEdition = QuranSegmentWithEdition;
-type types$2_QuranSegmentWithEditionResponse = QuranSegmentWithEditionResponse;
-type types$2_QuranSurah = QuranSurah;
-type types$2_SajdaAyah = SajdaAyah;
-type types$2_SajdaData = SajdaData;
-type types$2_SajdaInfo = SajdaInfo;
-type types$2_SajdaResponse = SajdaResponse;
-type types$2_SearchEdition = SearchEdition;
-type types$2_SearchMatch = SearchMatch;
-type types$2_SearchOptions = SearchOptions;
-type types$2_SearchResponse = SearchResponse;
-type types$2_SearchResult = SearchResult;
-type types$2_StringListResponse = StringListResponse;
-type types$2_Surah = Surah;
-type types$2_SurahEditionsResponse = SurahEditionsResponse;
-type types$2_SurahListResponse = SurahListResponse;
-type types$2_SurahListWithMetaResponse = SurahListWithMetaResponse;
-type types$2_SurahReference = SurahReference;
-type types$2_SurahReferenceWithMeta = SurahReferenceWithMeta;
-type types$2_SurahResponse = SurahResponse;
-type types$2_SurahWithEdition = SurahWithEdition;
-declare namespace types$2 {
-  export type { types$2_Ayah as Ayah, types$2_AyahListResponse as AyahListResponse, types$2_AyahResponse as AyahResponse, types$2_AyahWithEdition as AyahWithEdition, types$2_AyahWithEditionListResponse as AyahWithEditionListResponse, types$2_AyahWithEditionResponse as AyahWithEditionResponse, types$2_Edition as Edition, types$2_EditionListResponse as EditionListResponse, types$2_EnrichedSearchMatch as EnrichedSearchMatch, types$2_EnrichedSearchResponse as EnrichedSearchResponse, types$2_EnrichedSearchResult as EnrichedSearchResult, types$2_HighlightRange as HighlightRange, types$2_MetaCount as MetaCount, types$2_MetaData as MetaData, types$2_MetaReference as MetaReference, types$2_MetaResponse as MetaResponse, types$2_MetaSajdaReference as MetaSajdaReference, types$2_MetaSajdaSection as MetaSajdaSection, types$2_MetaSection as MetaSection, types$2_MetaSurahReference as MetaSurahReference, types$2_MetaSurahSection as MetaSurahSection, types$2_Quran as Quran, types$2_QuranResponse as QuranResponse, types$2_QuranSegment as QuranSegment, types$2_QuranSegmentResponse as QuranSegmentResponse, types$2_QuranSegmentWithEdition as QuranSegmentWithEdition, types$2_QuranSegmentWithEditionResponse as QuranSegmentWithEditionResponse, types$2_QuranSurah as QuranSurah, types$2_SajdaAyah as SajdaAyah, types$2_SajdaData as SajdaData, types$2_SajdaInfo as SajdaInfo, types$2_SajdaResponse as SajdaResponse, types$2_SearchEdition as SearchEdition, types$2_SearchMatch as SearchMatch, types$2_SearchOptions as SearchOptions, types$2_SearchResponse as SearchResponse, types$2_SearchResult as SearchResult, types$2_StringListResponse as StringListResponse, types$2_Surah as Surah, types$2_SurahEditionsResponse as SurahEditionsResponse, types$2_SurahListResponse as SurahListResponse, types$2_SurahListWithMetaResponse as SurahListWithMetaResponse, types$2_SurahReference as SurahReference, types$2_SurahReferenceWithMeta as SurahReferenceWithMeta, types$2_SurahResponse as SurahResponse, types$2_SurahWithEdition as SurahWithEdition };
+type types$8_Ayah = Ayah;
+type types$8_AyahListResponse = AyahListResponse;
+type types$8_AyahResponse = AyahResponse;
+type types$8_AyahWithEdition = AyahWithEdition;
+type types$8_AyahWithEditionListResponse = AyahWithEditionListResponse;
+type types$8_AyahWithEditionResponse = AyahWithEditionResponse;
+type types$8_Edition = Edition;
+type types$8_EditionListResponse = EditionListResponse;
+type types$8_EnrichedSearchMatch = EnrichedSearchMatch;
+type types$8_EnrichedSearchResponse = EnrichedSearchResponse;
+type types$8_EnrichedSearchResult = EnrichedSearchResult;
+type types$8_HighlightRange = HighlightRange;
+type types$8_MetaCount = MetaCount;
+type types$8_MetaData = MetaData;
+type types$8_MetaReference = MetaReference;
+type types$8_MetaResponse = MetaResponse;
+type types$8_MetaSajdaReference = MetaSajdaReference;
+type types$8_MetaSajdaSection = MetaSajdaSection;
+type types$8_MetaSection = MetaSection;
+type types$8_MetaSurahReference = MetaSurahReference;
+type types$8_MetaSurahSection = MetaSurahSection;
+type types$8_Quran = Quran;
+type types$8_QuranResponse = QuranResponse;
+type types$8_QuranSegment = QuranSegment;
+type types$8_QuranSegmentResponse = QuranSegmentResponse;
+type types$8_QuranSegmentWithEdition = QuranSegmentWithEdition;
+type types$8_QuranSegmentWithEditionResponse = QuranSegmentWithEditionResponse;
+type types$8_QuranSurah = QuranSurah;
+type types$8_SajdaAyah = SajdaAyah;
+type types$8_SajdaData = SajdaData;
+type types$8_SajdaInfo = SajdaInfo;
+type types$8_SajdaResponse = SajdaResponse;
+type types$8_SearchEdition = SearchEdition;
+type types$8_SearchMatch = SearchMatch;
+type types$8_SearchOptions = SearchOptions;
+type types$8_SearchResponse = SearchResponse;
+type types$8_SearchResult = SearchResult;
+type types$8_StringListResponse = StringListResponse;
+type types$8_Surah = Surah;
+type types$8_SurahEditionsResponse = SurahEditionsResponse;
+type types$8_SurahListResponse = SurahListResponse;
+type types$8_SurahListWithMetaResponse = SurahListWithMetaResponse;
+type types$8_SurahReference = SurahReference;
+type types$8_SurahReferenceWithMeta = SurahReferenceWithMeta;
+type types$8_SurahResponse = SurahResponse;
+type types$8_SurahWithEdition = SurahWithEdition;
+declare namespace types$8 {
+  export type { types$8_Ayah as Ayah, types$8_AyahListResponse as AyahListResponse, types$8_AyahResponse as AyahResponse, types$8_AyahWithEdition as AyahWithEdition, types$8_AyahWithEditionListResponse as AyahWithEditionListResponse, types$8_AyahWithEditionResponse as AyahWithEditionResponse, types$8_Edition as Edition, types$8_EditionListResponse as EditionListResponse, types$8_EnrichedSearchMatch as EnrichedSearchMatch, types$8_EnrichedSearchResponse as EnrichedSearchResponse, types$8_EnrichedSearchResult as EnrichedSearchResult, types$8_HighlightRange as HighlightRange, types$8_MetaCount as MetaCount, types$8_MetaData as MetaData, types$8_MetaReference as MetaReference, types$8_MetaResponse as MetaResponse, types$8_MetaSajdaReference as MetaSajdaReference, types$8_MetaSajdaSection as MetaSajdaSection, types$8_MetaSection as MetaSection, types$8_MetaSurahReference as MetaSurahReference, types$8_MetaSurahSection as MetaSurahSection, types$8_Quran as Quran, types$8_QuranResponse as QuranResponse, types$8_QuranSegment as QuranSegment, types$8_QuranSegmentResponse as QuranSegmentResponse, types$8_QuranSegmentWithEdition as QuranSegmentWithEdition, types$8_QuranSegmentWithEditionResponse as QuranSegmentWithEditionResponse, types$8_QuranSurah as QuranSurah, types$8_SajdaAyah as SajdaAyah, types$8_SajdaData as SajdaData, types$8_SajdaInfo as SajdaInfo, types$8_SajdaResponse as SajdaResponse, types$8_SearchEdition as SearchEdition, types$8_SearchMatch as SearchMatch, types$8_SearchOptions as SearchOptions, types$8_SearchResponse as SearchResponse, types$8_SearchResult as SearchResult, types$8_StringListResponse as StringListResponse, types$8_Surah as Surah, types$8_SurahEditionsResponse as SurahEditionsResponse, types$8_SurahListResponse as SurahListResponse, types$8_SurahListWithMetaResponse as SurahListWithMetaResponse, types$8_SurahReference as SurahReference, types$8_SurahReferenceWithMeta as SurahReferenceWithMeta, types$8_SurahResponse as SurahResponse, types$8_SurahWithEdition as SurahWithEdition };
 }
 
 declare enum ContentEncoding {
@@ -1566,7 +1565,7 @@ declare class SajdaRequest {
     toHeaders(): Record<string, string>;
 }
 
-declare class SearchRequest$1 {
+declare class SearchRequest$6 {
     readonly query: string;
     readonly acceptEncoding?: ContentEncoding | null;
     constructor(query: string, acceptEncoding?: ContentEncoding | null);
@@ -1629,78 +1628,78 @@ declare class SurahRequest {
     toHeaders(): Record<string, string>;
 }
 
-type index$2_AyahByNumberEditionRequest = AyahByNumberEditionRequest;
-declare const index$2_AyahByNumberEditionRequest: typeof AyahByNumberEditionRequest;
-type index$2_AyahByNumberEditionsRequest = AyahByNumberEditionsRequest;
-declare const index$2_AyahByNumberEditionsRequest: typeof AyahByNumberEditionsRequest;
-type index$2_AyahByNumberRequest = AyahByNumberRequest;
-declare const index$2_AyahByNumberRequest: typeof AyahByNumberRequest;
-type index$2_EditionFormatRequest = EditionFormatRequest;
-declare const index$2_EditionFormatRequest: typeof EditionFormatRequest;
-type index$2_EditionFormatsRequest = EditionFormatsRequest;
-declare const index$2_EditionFormatsRequest: typeof EditionFormatsRequest;
-type index$2_EditionLanguageRequest = EditionLanguageRequest;
-declare const index$2_EditionLanguageRequest: typeof EditionLanguageRequest;
-type index$2_EditionLanguagesRequest = EditionLanguagesRequest;
-declare const index$2_EditionLanguagesRequest: typeof EditionLanguagesRequest;
-type index$2_EditionListRequest = EditionListRequest;
-declare const index$2_EditionListRequest: typeof EditionListRequest;
-type index$2_EditionTypeRequest = EditionTypeRequest;
-declare const index$2_EditionTypeRequest: typeof EditionTypeRequest;
-type index$2_EditionTypesRequest = EditionTypesRequest;
-declare const index$2_EditionTypesRequest: typeof EditionTypesRequest;
-type index$2_HizbQuarterByEditionRequest = HizbQuarterByEditionRequest;
-declare const index$2_HizbQuarterByEditionRequest: typeof HizbQuarterByEditionRequest;
-type index$2_HizbQuarterRequest = HizbQuarterRequest;
-declare const index$2_HizbQuarterRequest: typeof HizbQuarterRequest;
-type index$2_JuzByEditionRequest = JuzByEditionRequest;
-declare const index$2_JuzByEditionRequest: typeof JuzByEditionRequest;
-type index$2_JuzRequest = JuzRequest;
-declare const index$2_JuzRequest: typeof JuzRequest;
-type index$2_ManzilByEditionRequest = ManzilByEditionRequest;
-declare const index$2_ManzilByEditionRequest: typeof ManzilByEditionRequest;
-type index$2_ManzilRequest = ManzilRequest;
-declare const index$2_ManzilRequest: typeof ManzilRequest;
-type index$2_MetaRequest = MetaRequest;
-declare const index$2_MetaRequest: typeof MetaRequest;
-type index$2_PageByEditionRequest = PageByEditionRequest;
-declare const index$2_PageByEditionRequest: typeof PageByEditionRequest;
-type index$2_PageRequest = PageRequest;
-declare const index$2_PageRequest: typeof PageRequest;
-type index$2_QuranByEditionRequest = QuranByEditionRequest;
-declare const index$2_QuranByEditionRequest: typeof QuranByEditionRequest;
-type index$2_QuranRequest = QuranRequest;
-declare const index$2_QuranRequest: typeof QuranRequest;
-type index$2_RandomAyahByEditionRequest = RandomAyahByEditionRequest;
-declare const index$2_RandomAyahByEditionRequest: typeof RandomAyahByEditionRequest;
-type index$2_RandomAyahByEditionsRequest = RandomAyahByEditionsRequest;
-declare const index$2_RandomAyahByEditionsRequest: typeof RandomAyahByEditionsRequest;
-type index$2_RandomAyahRequest = RandomAyahRequest;
-declare const index$2_RandomAyahRequest: typeof RandomAyahRequest;
-type index$2_RukuByEditionRequest = RukuByEditionRequest;
-declare const index$2_RukuByEditionRequest: typeof RukuByEditionRequest;
-type index$2_RukuRequest = RukuRequest;
-declare const index$2_RukuRequest: typeof RukuRequest;
-type index$2_SajdaByEditionRequest = SajdaByEditionRequest;
-declare const index$2_SajdaByEditionRequest: typeof SajdaByEditionRequest;
-type index$2_SajdaRequest = SajdaRequest;
-declare const index$2_SajdaRequest: typeof SajdaRequest;
-type index$2_SearchSurahLanguageRequest = SearchSurahLanguageRequest;
-declare const index$2_SearchSurahLanguageRequest: typeof SearchSurahLanguageRequest;
-type index$2_SearchSurahRequest = SearchSurahRequest;
-declare const index$2_SearchSurahRequest: typeof SearchSurahRequest;
-type index$2_SectionOptions = SectionOptions;
-declare const index$2_SectionOptions: typeof SectionOptions;
-type index$2_SurahByEditionRequest = SurahByEditionRequest;
-declare const index$2_SurahByEditionRequest: typeof SurahByEditionRequest;
-type index$2_SurahByEditionsRequest = SurahByEditionsRequest;
-declare const index$2_SurahByEditionsRequest: typeof SurahByEditionsRequest;
-type index$2_SurahListRequest = SurahListRequest;
-declare const index$2_SurahListRequest: typeof SurahListRequest;
-type index$2_SurahRequest = SurahRequest;
-declare const index$2_SurahRequest: typeof SurahRequest;
-declare namespace index$2 {
-  export { index$2_AyahByNumberEditionRequest as AyahByNumberEditionRequest, index$2_AyahByNumberEditionsRequest as AyahByNumberEditionsRequest, index$2_AyahByNumberRequest as AyahByNumberRequest, index$2_EditionFormatRequest as EditionFormatRequest, index$2_EditionFormatsRequest as EditionFormatsRequest, index$2_EditionLanguageRequest as EditionLanguageRequest, index$2_EditionLanguagesRequest as EditionLanguagesRequest, index$2_EditionListRequest as EditionListRequest, index$2_EditionTypeRequest as EditionTypeRequest, index$2_EditionTypesRequest as EditionTypesRequest, index$2_HizbQuarterByEditionRequest as HizbQuarterByEditionRequest, index$2_HizbQuarterRequest as HizbQuarterRequest, index$2_JuzByEditionRequest as JuzByEditionRequest, index$2_JuzRequest as JuzRequest, index$2_ManzilByEditionRequest as ManzilByEditionRequest, index$2_ManzilRequest as ManzilRequest, index$2_MetaRequest as MetaRequest, index$2_PageByEditionRequest as PageByEditionRequest, index$2_PageRequest as PageRequest, index$2_QuranByEditionRequest as QuranByEditionRequest, index$2_QuranRequest as QuranRequest, index$2_RandomAyahByEditionRequest as RandomAyahByEditionRequest, index$2_RandomAyahByEditionsRequest as RandomAyahByEditionsRequest, index$2_RandomAyahRequest as RandomAyahRequest, index$2_RukuByEditionRequest as RukuByEditionRequest, index$2_RukuRequest as RukuRequest, index$2_SajdaByEditionRequest as SajdaByEditionRequest, index$2_SajdaRequest as SajdaRequest, SearchRequest$1 as SearchRequest, index$2_SearchSurahLanguageRequest as SearchSurahLanguageRequest, index$2_SearchSurahRequest as SearchSurahRequest, index$2_SectionOptions as SectionOptions, index$2_SurahByEditionRequest as SurahByEditionRequest, index$2_SurahByEditionsRequest as SurahByEditionsRequest, index$2_SurahListRequest as SurahListRequest, index$2_SurahRequest as SurahRequest };
+type index$7_AyahByNumberEditionRequest = AyahByNumberEditionRequest;
+declare const index$7_AyahByNumberEditionRequest: typeof AyahByNumberEditionRequest;
+type index$7_AyahByNumberEditionsRequest = AyahByNumberEditionsRequest;
+declare const index$7_AyahByNumberEditionsRequest: typeof AyahByNumberEditionsRequest;
+type index$7_AyahByNumberRequest = AyahByNumberRequest;
+declare const index$7_AyahByNumberRequest: typeof AyahByNumberRequest;
+type index$7_EditionFormatRequest = EditionFormatRequest;
+declare const index$7_EditionFormatRequest: typeof EditionFormatRequest;
+type index$7_EditionFormatsRequest = EditionFormatsRequest;
+declare const index$7_EditionFormatsRequest: typeof EditionFormatsRequest;
+type index$7_EditionLanguageRequest = EditionLanguageRequest;
+declare const index$7_EditionLanguageRequest: typeof EditionLanguageRequest;
+type index$7_EditionLanguagesRequest = EditionLanguagesRequest;
+declare const index$7_EditionLanguagesRequest: typeof EditionLanguagesRequest;
+type index$7_EditionListRequest = EditionListRequest;
+declare const index$7_EditionListRequest: typeof EditionListRequest;
+type index$7_EditionTypeRequest = EditionTypeRequest;
+declare const index$7_EditionTypeRequest: typeof EditionTypeRequest;
+type index$7_EditionTypesRequest = EditionTypesRequest;
+declare const index$7_EditionTypesRequest: typeof EditionTypesRequest;
+type index$7_HizbQuarterByEditionRequest = HizbQuarterByEditionRequest;
+declare const index$7_HizbQuarterByEditionRequest: typeof HizbQuarterByEditionRequest;
+type index$7_HizbQuarterRequest = HizbQuarterRequest;
+declare const index$7_HizbQuarterRequest: typeof HizbQuarterRequest;
+type index$7_JuzByEditionRequest = JuzByEditionRequest;
+declare const index$7_JuzByEditionRequest: typeof JuzByEditionRequest;
+type index$7_JuzRequest = JuzRequest;
+declare const index$7_JuzRequest: typeof JuzRequest;
+type index$7_ManzilByEditionRequest = ManzilByEditionRequest;
+declare const index$7_ManzilByEditionRequest: typeof ManzilByEditionRequest;
+type index$7_ManzilRequest = ManzilRequest;
+declare const index$7_ManzilRequest: typeof ManzilRequest;
+type index$7_MetaRequest = MetaRequest;
+declare const index$7_MetaRequest: typeof MetaRequest;
+type index$7_PageByEditionRequest = PageByEditionRequest;
+declare const index$7_PageByEditionRequest: typeof PageByEditionRequest;
+type index$7_PageRequest = PageRequest;
+declare const index$7_PageRequest: typeof PageRequest;
+type index$7_QuranByEditionRequest = QuranByEditionRequest;
+declare const index$7_QuranByEditionRequest: typeof QuranByEditionRequest;
+type index$7_QuranRequest = QuranRequest;
+declare const index$7_QuranRequest: typeof QuranRequest;
+type index$7_RandomAyahByEditionRequest = RandomAyahByEditionRequest;
+declare const index$7_RandomAyahByEditionRequest: typeof RandomAyahByEditionRequest;
+type index$7_RandomAyahByEditionsRequest = RandomAyahByEditionsRequest;
+declare const index$7_RandomAyahByEditionsRequest: typeof RandomAyahByEditionsRequest;
+type index$7_RandomAyahRequest = RandomAyahRequest;
+declare const index$7_RandomAyahRequest: typeof RandomAyahRequest;
+type index$7_RukuByEditionRequest = RukuByEditionRequest;
+declare const index$7_RukuByEditionRequest: typeof RukuByEditionRequest;
+type index$7_RukuRequest = RukuRequest;
+declare const index$7_RukuRequest: typeof RukuRequest;
+type index$7_SajdaByEditionRequest = SajdaByEditionRequest;
+declare const index$7_SajdaByEditionRequest: typeof SajdaByEditionRequest;
+type index$7_SajdaRequest = SajdaRequest;
+declare const index$7_SajdaRequest: typeof SajdaRequest;
+type index$7_SearchSurahLanguageRequest = SearchSurahLanguageRequest;
+declare const index$7_SearchSurahLanguageRequest: typeof SearchSurahLanguageRequest;
+type index$7_SearchSurahRequest = SearchSurahRequest;
+declare const index$7_SearchSurahRequest: typeof SearchSurahRequest;
+type index$7_SectionOptions = SectionOptions;
+declare const index$7_SectionOptions: typeof SectionOptions;
+type index$7_SurahByEditionRequest = SurahByEditionRequest;
+declare const index$7_SurahByEditionRequest: typeof SurahByEditionRequest;
+type index$7_SurahByEditionsRequest = SurahByEditionsRequest;
+declare const index$7_SurahByEditionsRequest: typeof SurahByEditionsRequest;
+type index$7_SurahListRequest = SurahListRequest;
+declare const index$7_SurahListRequest: typeof SurahListRequest;
+type index$7_SurahRequest = SurahRequest;
+declare const index$7_SurahRequest: typeof SurahRequest;
+declare namespace index$7 {
+  export { index$7_AyahByNumberEditionRequest as AyahByNumberEditionRequest, index$7_AyahByNumberEditionsRequest as AyahByNumberEditionsRequest, index$7_AyahByNumberRequest as AyahByNumberRequest, index$7_EditionFormatRequest as EditionFormatRequest, index$7_EditionFormatsRequest as EditionFormatsRequest, index$7_EditionLanguageRequest as EditionLanguageRequest, index$7_EditionLanguagesRequest as EditionLanguagesRequest, index$7_EditionListRequest as EditionListRequest, index$7_EditionTypeRequest as EditionTypeRequest, index$7_EditionTypesRequest as EditionTypesRequest, index$7_HizbQuarterByEditionRequest as HizbQuarterByEditionRequest, index$7_HizbQuarterRequest as HizbQuarterRequest, index$7_JuzByEditionRequest as JuzByEditionRequest, index$7_JuzRequest as JuzRequest, index$7_ManzilByEditionRequest as ManzilByEditionRequest, index$7_ManzilRequest as ManzilRequest, index$7_MetaRequest as MetaRequest, index$7_PageByEditionRequest as PageByEditionRequest, index$7_PageRequest as PageRequest, index$7_QuranByEditionRequest as QuranByEditionRequest, index$7_QuranRequest as QuranRequest, index$7_RandomAyahByEditionRequest as RandomAyahByEditionRequest, index$7_RandomAyahByEditionsRequest as RandomAyahByEditionsRequest, index$7_RandomAyahRequest as RandomAyahRequest, index$7_RukuByEditionRequest as RukuByEditionRequest, index$7_RukuRequest as RukuRequest, index$7_SajdaByEditionRequest as SajdaByEditionRequest, index$7_SajdaRequest as SajdaRequest, SearchRequest$6 as SearchRequest, index$7_SearchSurahLanguageRequest as SearchSurahLanguageRequest, index$7_SearchSurahRequest as SearchSurahRequest, index$7_SectionOptions as SectionOptions, index$7_SurahByEditionRequest as SurahByEditionRequest, index$7_SurahByEditionsRequest as SurahByEditionsRequest, index$7_SurahListRequest as SurahListRequest, index$7_SurahRequest as SurahRequest };
 }
 
 type Encoding = ContentEncoding | null;
@@ -1832,7 +1831,7 @@ declare class AlQuranClient {
     sajdaByEdition(request: SajdaByEditionRequest): Promise<SajdaResponse>;
     /** Search the whole muṣḥaf for a keyword in all editions. */
     search(query: string, acceptEncoding?: Encoding): Promise<SearchResponse>;
-    search(request: SearchRequest$1): Promise<SearchResponse>;
+    search(request: SearchRequest$6): Promise<SearchResponse>;
     /** Search within one specific sūrah. */
     searchBySurah(query: string, surahNumber: number, acceptEncoding?: Encoding): Promise<SearchResponse>;
     searchBySurah(request: SearchSurahRequest): Promise<SearchResponse>;
@@ -1907,17 +1906,17 @@ interface CompaniesResponse {
     data: Company[];
 }
 
-type types$1_CategoriesResponse = CategoriesResponse;
-type types$1_Category = Category;
-type types$1_CompaniesResponse = CompaniesResponse;
-type types$1_Company = Company;
-type types$1_CompanyAlternative = CompanyAlternative;
-type types$1_Logo = Logo;
-declare namespace types$1 {
-  export type { types$1_CategoriesResponse as CategoriesResponse, types$1_Category as Category, types$1_CompaniesResponse as CompaniesResponse, types$1_Company as Company, types$1_CompanyAlternative as CompanyAlternative, types$1_Logo as Logo };
+type types$7_CategoriesResponse = CategoriesResponse;
+type types$7_Category = Category;
+type types$7_CompaniesResponse = CompaniesResponse;
+type types$7_Company = Company;
+type types$7_CompanyAlternative = CompanyAlternative;
+type types$7_Logo = Logo;
+declare namespace types$7 {
+  export type { types$7_CategoriesResponse as CategoriesResponse, types$7_Category as Category, types$7_CompaniesResponse as CompaniesResponse, types$7_Company as Company, types$7_CompanyAlternative as CompanyAlternative, types$7_Logo as Logo };
 }
 
-declare class PaginationOptions {
+declare class PaginationOptions$1 {
     readonly limit?: number | null;
     readonly offset?: number | null;
     constructor(params?: {
@@ -1928,23 +1927,23 @@ declare class PaginationOptions {
 }
 
 declare class CategoriesRequest {
-    readonly options: PaginationOptions;
-    constructor(options?: PaginationOptions);
+    readonly options: PaginationOptions$1;
+    constructor(options?: PaginationOptions$1);
     path(): string;
     toQuery(): QueryParams;
 }
 
 declare class CategoryCompaniesRequest {
     readonly slug: string;
-    readonly options: PaginationOptions;
-    constructor(slug: string, options?: PaginationOptions);
+    readonly options: PaginationOptions$1;
+    constructor(slug: string, options?: PaginationOptions$1);
     path(): string;
     toQuery(): QueryParams;
 }
 
 declare class CompaniesRequest {
-    readonly options: PaginationOptions;
-    constructor(options?: PaginationOptions);
+    readonly options: PaginationOptions$1;
+    constructor(options?: PaginationOptions$1);
     path(): string;
     toQuery(): QueryParams;
 }
@@ -1955,28 +1954,24 @@ declare class CompanyRequest {
     path(): string;
 }
 
-declare class SearchRequest {
+declare class SearchRequest$5 {
     readonly query: string;
-    readonly options: PaginationOptions;
-    constructor(query: string, options?: PaginationOptions);
+    readonly options: PaginationOptions$1;
+    constructor(query: string, options?: PaginationOptions$1);
     path(): string;
     toQuery(): QueryParams;
 }
 
-type index$1_CategoriesRequest = CategoriesRequest;
-declare const index$1_CategoriesRequest: typeof CategoriesRequest;
-type index$1_CategoryCompaniesRequest = CategoryCompaniesRequest;
-declare const index$1_CategoryCompaniesRequest: typeof CategoryCompaniesRequest;
-type index$1_CompaniesRequest = CompaniesRequest;
-declare const index$1_CompaniesRequest: typeof CompaniesRequest;
-type index$1_CompanyRequest = CompanyRequest;
-declare const index$1_CompanyRequest: typeof CompanyRequest;
-type index$1_PaginationOptions = PaginationOptions;
-declare const index$1_PaginationOptions: typeof PaginationOptions;
-type index$1_SearchRequest = SearchRequest;
-declare const index$1_SearchRequest: typeof SearchRequest;
-declare namespace index$1 {
-  export { index$1_CategoriesRequest as CategoriesRequest, index$1_CategoryCompaniesRequest as CategoryCompaniesRequest, index$1_CompaniesRequest as CompaniesRequest, index$1_CompanyRequest as CompanyRequest, index$1_PaginationOptions as PaginationOptions, index$1_SearchRequest as SearchRequest };
+type index$6_CategoriesRequest = CategoriesRequest;
+declare const index$6_CategoriesRequest: typeof CategoriesRequest;
+type index$6_CategoryCompaniesRequest = CategoryCompaniesRequest;
+declare const index$6_CategoryCompaniesRequest: typeof CategoryCompaniesRequest;
+type index$6_CompaniesRequest = CompaniesRequest;
+declare const index$6_CompaniesRequest: typeof CompaniesRequest;
+type index$6_CompanyRequest = CompanyRequest;
+declare const index$6_CompanyRequest: typeof CompanyRequest;
+declare namespace index$6 {
+  export { index$6_CategoriesRequest as CategoriesRequest, index$6_CategoryCompaniesRequest as CategoryCompaniesRequest, index$6_CompaniesRequest as CompaniesRequest, index$6_CompanyRequest as CompanyRequest, PaginationOptions$1 as PaginationOptions, SearchRequest$5 as SearchRequest };
 }
 
 declare class BoycottIsraeliClient {
@@ -1990,7 +1985,1135 @@ declare class BoycottIsraeliClient {
     categoryCompanies(request: CategoryCompaniesRequest): Promise<CompaniesResponse>;
     companies(request: CompaniesRequest): Promise<CompaniesResponse>;
     company(request: CompanyRequest): Promise<CompaniesResponse>;
-    search(request: SearchRequest): Promise<CompaniesResponse>;
+    search(request: SearchRequest$5): Promise<CompaniesResponse>;
+}
+
+/**
+ * Shared conventions for the ilm content APIs
+ * (pray, events, people, quotes, stories — `<name>.api.islamic.network`).
+ *
+ * Every response is an envelope `{ code, status, data }`; list endpoints add a
+ * `meta` pagination sibling. Prose fields are maps of BCP 47 language code to
+ * `{ raw, html }` renditions (`raw` is the authored Markdown). Optional or
+ * empty fields are omitted from the JSON entirely — never `null`, never `""`.
+ */
+/** Pagination block carried by list endpoints alongside `data`. */
+interface Meta {
+    total: number;
+    page: number;
+    limit: number;
+    pages: number;
+}
+/** A prose rendition: `raw` is the authored Markdown, `html` is rendered from it. */
+interface Prose {
+    raw: string;
+    html: string;
+}
+/** Language-keyed prose, e.g. `{ "en": { raw, html } }`. Keys are BCP 47 tags. */
+type ProseMap = Record<string, Prose>;
+/**
+ * Language-keyed strings (names, titles, honorifics, translations).
+ * Keys are BCP 47 tags: `ar`, `en`, `ur`, … and `ar-Latn` for transliteration.
+ */
+type LocalizedText = Record<string, string>;
+/** The `{ code, status, data }` envelope every ilm API response is wrapped in. */
+interface Envelope<T> {
+    code: number;
+    status: string;
+    data: T;
+}
+/** A paginated list envelope: `data` is the array, `meta` the pagination block. */
+interface ListEnvelope<T> extends Envelope<T[]> {
+    meta: Meta;
+}
+/** The `data` object returned by every ilm `/search?q=` endpoint. */
+interface SearchData<T> {
+    query: string;
+    total: number;
+    results: T[];
+}
+/** Search responses carry `meta` alongside the `{ query, total, results }` data. */
+interface SearchEnvelope<T> extends Envelope<SearchData<T>> {
+    meta: Meta;
+}
+
+type types$6_Envelope<T> = Envelope<T>;
+type types$6_ListEnvelope<T> = ListEnvelope<T>;
+type types$6_LocalizedText = LocalizedText;
+type types$6_Meta = Meta;
+type types$6_Prose = Prose;
+type types$6_ProseMap = ProseMap;
+type types$6_SearchData<T> = SearchData<T>;
+type types$6_SearchEnvelope<T> = SearchEnvelope<T>;
+declare namespace types$6 {
+  export type { types$6_Envelope as Envelope, types$6_ListEnvelope as ListEnvelope, types$6_LocalizedText as LocalizedText, types$6_Meta as Meta, types$6_Prose as Prose, types$6_ProseMap as ProseMap, types$6_SearchData as SearchData, types$6_SearchEnvelope as SearchEnvelope };
+}
+
+/** The Hijri anniversary an event is observed on — the calendar key. */
+interface EventDate$1 {
+    month: number;
+    day: number;
+}
+/**
+ * When an event actually happened. Either calendar's year may be omitted
+ * (pre-Hijra events have only `gregorian`); timeless anniversaries omit
+ * `year` entirely.
+ */
+interface EventYear {
+    hijri?: number;
+    gregorian?: number;
+}
+/** A person link carrying the ecosystem-wide slug; `url` points into the people registry. */
+interface EventPerson {
+    slug: string;
+    name: LocalizedText;
+    url: string;
+}
+/** Cross-links into sibling APIs; `day` is the pray API's record for the observed date. */
+interface EventLinks {
+    day?: string;
+}
+/** An event summary as returned by `/events` (no people/description). */
+interface EventSummary {
+    slug: string;
+    title: LocalizedText;
+    date: EventDate$1;
+    year?: EventYear;
+    url: string;
+}
+/** `GET /events/{slug}` — the full event. */
+interface EventDetail {
+    id: string;
+    slug: string;
+    url: string;
+    title: LocalizedText;
+    date: EventDate$1;
+    year?: EventYear;
+    description?: ProseMap;
+    people?: EventPerson[];
+    source?: string;
+    links?: EventLinks;
+}
+/** An event item on the day/today calendar endpoints (the date is the path). */
+interface CalendarEvent {
+    slug: string;
+    title: LocalizedText;
+    year?: EventYear;
+    people?: EventPerson[];
+    url: string;
+}
+/** An event item on the month calendar endpoint — same shape plus its date. */
+interface CalendarMonthEvent extends CalendarEvent {
+    date: EventDate$1;
+}
+/** A Hijri month reference. */
+interface MonthRef$1 {
+    number: number;
+    name: LocalizedText;
+}
+interface HijriDate$1 {
+    year: number;
+    month: number;
+    day: number;
+}
+interface CalendarDate$1 {
+    gregorian: string;
+    hijri: HijriDate$1;
+}
+/** `GET /calendar/{month}/{day}` — events observed on a Hijri day. */
+interface CalendarDay {
+    date: EventDate$1;
+    month: MonthRef$1;
+    events: CalendarEvent[];
+    links?: EventLinks;
+}
+/** `GET /calendar/{month}` — events observed in a Hijri month. */
+interface CalendarMonth {
+    month: MonthRef$1;
+    events: CalendarMonthEvent[];
+}
+/**
+ * `GET /calendar/today` — Gregorian → Hijri resolver. `month` and `next` are
+ * contractually present even when null; `next` is the next upcoming event, wrapping.
+ */
+interface CalendarToday$1 {
+    date: CalendarDate$1;
+    month: MonthRef$1 | null;
+    events: CalendarEvent[];
+    links?: EventLinks;
+    next: EventSummary | null;
+}
+/** A person referenced by events, as returned by `/people`; `registry` is the canonical record. */
+interface EventsPersonSummary {
+    slug: string;
+    name: LocalizedText;
+    events: number;
+    url: string;
+    registry: string;
+}
+/** The person block on `/people/{slug}/events`. */
+interface PersonRef {
+    slug: string;
+    name: LocalizedText;
+    registry: string;
+}
+/** `GET /people/{slug}/events` — events involving a person. */
+interface PersonEventsData$1 {
+    person: PersonRef;
+    events: EventSummary[];
+}
+interface PersonEventsResponse$1 extends Envelope<PersonEventsData$1> {
+    meta: Meta;
+}
+/** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
+interface EventsSearchResult {
+    type: string;
+    matched_in: string[];
+    id: string;
+    slug: string;
+    title: LocalizedText;
+    date: EventDate$1;
+    year?: EventYear;
+    url: string;
+}
+type EventsResponse = ListEnvelope<EventSummary>;
+type EventResponse = Envelope<EventDetail>;
+type CalendarDayResponse = Envelope<CalendarDay>;
+type CalendarMonthResponse = Envelope<CalendarMonth>;
+type CalendarTodayResponse$1 = Envelope<CalendarToday$1>;
+type EventsPeopleResponse = ListEnvelope<EventsPersonSummary>;
+type EventsSearchResponse = SearchEnvelope<EventsSearchResult>;
+
+type types$5_CalendarDay = CalendarDay;
+type types$5_CalendarDayResponse = CalendarDayResponse;
+type types$5_CalendarEvent = CalendarEvent;
+type types$5_CalendarMonth = CalendarMonth;
+type types$5_CalendarMonthEvent = CalendarMonthEvent;
+type types$5_CalendarMonthResponse = CalendarMonthResponse;
+type types$5_EventDetail = EventDetail;
+type types$5_EventLinks = EventLinks;
+type types$5_EventPerson = EventPerson;
+type types$5_EventResponse = EventResponse;
+type types$5_EventSummary = EventSummary;
+type types$5_EventYear = EventYear;
+type types$5_EventsPeopleResponse = EventsPeopleResponse;
+type types$5_EventsPersonSummary = EventsPersonSummary;
+type types$5_EventsResponse = EventsResponse;
+type types$5_EventsSearchResponse = EventsSearchResponse;
+type types$5_EventsSearchResult = EventsSearchResult;
+type types$5_PersonRef = PersonRef;
+declare namespace types$5 {
+  export type { CalendarDate$1 as CalendarDate, types$5_CalendarDay as CalendarDay, types$5_CalendarDayResponse as CalendarDayResponse, types$5_CalendarEvent as CalendarEvent, types$5_CalendarMonth as CalendarMonth, types$5_CalendarMonthEvent as CalendarMonthEvent, types$5_CalendarMonthResponse as CalendarMonthResponse, CalendarToday$1 as CalendarToday, CalendarTodayResponse$1 as CalendarTodayResponse, EventDate$1 as EventDate, types$5_EventDetail as EventDetail, types$5_EventLinks as EventLinks, types$5_EventPerson as EventPerson, types$5_EventResponse as EventResponse, types$5_EventSummary as EventSummary, types$5_EventYear as EventYear, types$5_EventsPeopleResponse as EventsPeopleResponse, types$5_EventsPersonSummary as EventsPersonSummary, types$5_EventsResponse as EventsResponse, types$5_EventsSearchResponse as EventsSearchResponse, types$5_EventsSearchResult as EventsSearchResult, HijriDate$1 as HijriDate, MonthRef$1 as MonthRef, PersonEventsData$1 as PersonEventsData, PersonEventsResponse$1 as PersonEventsResponse, types$5_PersonRef as PersonRef };
+}
+
+/**
+ * Pagination for ilm list endpoints: `?page=` (default 1) and
+ * `?limit=` (default 50, max 200).
+ */
+declare class PaginationOptions {
+    readonly page?: number | null;
+    readonly limit?: number | null;
+    constructor(params?: {
+        page?: number | null;
+        limit?: number | null;
+    });
+    toQuery(): QueryParams;
+}
+
+declare class CalendarDayRequest$1 {
+    readonly month: number;
+    readonly day: number;
+    /**
+     * @param month Hijri month number, 1–12.
+     * @param day Hijri day of month, 1–30.
+     */
+    constructor(month: number, day: number);
+    path(): string;
+}
+
+declare class CalendarMonthRequest$1 {
+    readonly month: number;
+    /** @param month Hijri month number, 1–12. */
+    constructor(month: number);
+    path(): string;
+}
+
+declare class CalendarTodayRequest$1 {
+    readonly date: string | null;
+    /** @param date Optional Gregorian date as `DD-MM-YYYY`; defaults to the server's UTC date. */
+    constructor(date?: string | null);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class EventRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class EventsRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class PeopleRequest$1 {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class PersonEventsRequest$1 {
+    readonly slug: string;
+    readonly options: PaginationOptions;
+    constructor(slug: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class SearchRequest$4 {
+    readonly query: string;
+    readonly options: PaginationOptions;
+    /** @param query The search term; matching is diacritic-folded. */
+    constructor(query: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+type index$5_EventRequest = EventRequest;
+declare const index$5_EventRequest: typeof EventRequest;
+type index$5_EventsRequest = EventsRequest;
+declare const index$5_EventsRequest: typeof EventsRequest;
+type index$5_PaginationOptions = PaginationOptions;
+declare const index$5_PaginationOptions: typeof PaginationOptions;
+declare namespace index$5 {
+  export { CalendarDayRequest$1 as CalendarDayRequest, CalendarMonthRequest$1 as CalendarMonthRequest, CalendarTodayRequest$1 as CalendarTodayRequest, index$5_EventRequest as EventRequest, index$5_EventsRequest as EventsRequest, index$5_PaginationOptions as PaginationOptions, PeopleRequest$1 as PeopleRequest, PersonEventsRequest$1 as PersonEventsRequest, SearchRequest$4 as SearchRequest };
+}
+
+declare class EventsClient {
+    private readonly http;
+    static readonly DEFAULT_BASE_URL = "https://events.api.islamic.network/v1";
+    constructor(http: HttpClient);
+    static create(options?: ClientOptions): EventsClient;
+    /** Async factory mirroring {@link EventsClient.create}. */
+    static createAsync(options?: ClientOptions): Promise<EventsClient>;
+    /** `GET /events` — all events (summaries), calendar order, paginated. */
+    events(request: EventsRequest): Promise<EventsResponse>;
+    /** `GET /events/{slug}` — the full event. */
+    event(request: EventRequest): Promise<EventResponse>;
+    /** `GET /calendar/today` — Gregorian → Hijri resolver; accepts `?date=DD-MM-YYYY`. */
+    calendarToday(request: CalendarTodayRequest$1): Promise<CalendarTodayResponse$1>;
+    /** `GET /calendar/{month}` — events observed in a Hijri month. */
+    calendarMonth(request: CalendarMonthRequest$1): Promise<CalendarMonthResponse>;
+    /** `GET /calendar/{month}/{day}` — events observed on a Hijri day. */
+    calendarDay(request: CalendarDayRequest$1): Promise<CalendarDayResponse>;
+    /** `GET /people` — people referenced by events, with shared slugs. */
+    people(request: PeopleRequest$1): Promise<EventsPeopleResponse>;
+    /** `GET /people/{slug}/events` — events involving a person. */
+    personEvents(request: PersonEventsRequest$1): Promise<PersonEventsResponse$1>;
+    /** `GET /search?q=` — diacritic-folded search across titles, descriptions and sources. */
+    search(request: SearchRequest$4): Promise<EventsSearchResponse>;
+}
+
+/**
+ * The kind of person. The contract enum is additive — more values may be
+ * introduced — so unknown strings remain assignable.
+ */
+type PersonKind = "prophet" | "wali" | "family-of-the-prophet" | "companion" | "scholar" | "ruler" | "other" | (string & {});
+/**
+ * A `{ hijri, gregorian }` year pair (birth/death). Either calendar may be
+ * omitted (pre-Hijra births have only `gregorian`; unknown years are absent).
+ */
+interface YearPair {
+    hijri?: number;
+    gregorian?: number;
+}
+/** A person summary as returned by `/people` and embedded in sub-endpoints. */
+interface PersonSummary {
+    slug: string;
+    name: LocalizedText;
+    honorific?: LocalizedText;
+    kind: PersonKind;
+    url: string;
+}
+/** The Hijri anniversary an event is observed on. */
+interface EventDate {
+    month: number;
+    day: number;
+}
+/** An event summary aggregated from the events domain. */
+interface EventPreview {
+    slug: string;
+    title: LocalizedText;
+    date: EventDate;
+    year?: YearPair;
+    url: string;
+}
+/** A quote's original utterance. */
+interface QuoteOriginal$1 {
+    language: string;
+    text: string;
+}
+/** A quote summary aggregated from the quotes domain. */
+interface QuotePreview {
+    id: number;
+    original: QuoteOriginal$1;
+    url: string;
+}
+/** A story about the person, aggregated from the stories domain; `url` points into the stories API. */
+interface StoryRef {
+    slug: string;
+    title: LocalizedText;
+    /** Publication date, `YYYY-MM-DD`. */
+    published: string;
+    url: string;
+}
+/** An aggregation block: count + a preview of up to 3 + the URL to the full list. */
+interface AggregationBlock<T> {
+    total: number;
+    url: string;
+    preview: T[];
+}
+/**
+ * `GET /people/{slug}` — the full person: biography plus what the ecosystem
+ * knows about them. Aggregation blocks are omitted when the ecosystem has nothing.
+ */
+interface PersonDetail {
+    id: string;
+    slug: string;
+    url: string;
+    name: LocalizedText;
+    honorific?: LocalizedText;
+    kind: PersonKind;
+    birth?: YearPair;
+    death?: YearPair;
+    biography?: ProseMap;
+    events?: AggregationBlock<EventPreview>;
+    quotes?: AggregationBlock<QuotePreview>;
+    stories?: AggregationBlock<StoryRef>;
+}
+/** `GET /people/{slug}/events` — the person's full event list. */
+interface PersonEventsData {
+    person: PersonSummary;
+    events: EventPreview[];
+}
+/** `GET /people/{slug}/quotes` — the person's full quote list. */
+interface PersonQuotesData$1 {
+    person: PersonSummary;
+    quotes: QuotePreview[];
+}
+interface PersonEventsResponse extends Envelope<PersonEventsData> {
+    meta: Meta;
+}
+interface PersonQuotesResponse$1 extends Envelope<PersonQuotesData$1> {
+    meta: Meta;
+}
+/** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
+interface PeopleSearchResult {
+    type: string;
+    matched_in: string[];
+    id: string;
+    slug: string;
+    name: LocalizedText;
+    honorific?: LocalizedText;
+    kind: PersonKind;
+    url: string;
+}
+type PeopleResponse = ListEnvelope<PersonSummary>;
+type PersonResponse = Envelope<PersonDetail>;
+type PeopleSearchResponse = SearchEnvelope<PeopleSearchResult>;
+
+type types$4_AggregationBlock<T> = AggregationBlock<T>;
+type types$4_EventDate = EventDate;
+type types$4_EventPreview = EventPreview;
+type types$4_PeopleResponse = PeopleResponse;
+type types$4_PeopleSearchResponse = PeopleSearchResponse;
+type types$4_PeopleSearchResult = PeopleSearchResult;
+type types$4_PersonDetail = PersonDetail;
+type types$4_PersonEventsData = PersonEventsData;
+type types$4_PersonEventsResponse = PersonEventsResponse;
+type types$4_PersonKind = PersonKind;
+type types$4_PersonResponse = PersonResponse;
+type types$4_PersonSummary = PersonSummary;
+type types$4_QuotePreview = QuotePreview;
+type types$4_StoryRef = StoryRef;
+type types$4_YearPair = YearPair;
+declare namespace types$4 {
+  export type { types$4_AggregationBlock as AggregationBlock, types$4_EventDate as EventDate, types$4_EventPreview as EventPreview, types$4_PeopleResponse as PeopleResponse, types$4_PeopleSearchResponse as PeopleSearchResponse, types$4_PeopleSearchResult as PeopleSearchResult, types$4_PersonDetail as PersonDetail, types$4_PersonEventsData as PersonEventsData, types$4_PersonEventsResponse as PersonEventsResponse, types$4_PersonKind as PersonKind, PersonQuotesData$1 as PersonQuotesData, PersonQuotesResponse$1 as PersonQuotesResponse, types$4_PersonResponse as PersonResponse, types$4_PersonSummary as PersonSummary, QuoteOriginal$1 as QuoteOriginal, types$4_QuotePreview as QuotePreview, types$4_StoryRef as StoryRef, types$4_YearPair as YearPair };
+}
+
+declare class PeopleRequest {
+    readonly kind: string | null;
+    readonly options: PaginationOptions;
+    /** @param kind Optional `?kind=` filter, e.g. `"companion"`. */
+    constructor(kind?: string | null, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class PersonEventsRequest {
+    readonly slug: string;
+    readonly options: PaginationOptions;
+    constructor(slug: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class PersonQuotesRequest$1 {
+    readonly slug: string;
+    readonly options: PaginationOptions;
+    constructor(slug: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class PersonRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class SearchRequest$3 {
+    readonly query: string;
+    readonly options: PaginationOptions;
+    /** @param query The search term; matching is diacritic-folded. */
+    constructor(query: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+type index$4_PaginationOptions = PaginationOptions;
+declare const index$4_PaginationOptions: typeof PaginationOptions;
+type index$4_PeopleRequest = PeopleRequest;
+declare const index$4_PeopleRequest: typeof PeopleRequest;
+type index$4_PersonEventsRequest = PersonEventsRequest;
+declare const index$4_PersonEventsRequest: typeof PersonEventsRequest;
+type index$4_PersonRequest = PersonRequest;
+declare const index$4_PersonRequest: typeof PersonRequest;
+declare namespace index$4 {
+  export { index$4_PaginationOptions as PaginationOptions, index$4_PeopleRequest as PeopleRequest, index$4_PersonEventsRequest as PersonEventsRequest, PersonQuotesRequest$1 as PersonQuotesRequest, index$4_PersonRequest as PersonRequest, SearchRequest$3 as SearchRequest };
+}
+
+declare class PeopleClient {
+    private readonly http;
+    static readonly DEFAULT_BASE_URL = "https://people.api.islamic.network/v1";
+    constructor(http: HttpClient);
+    static create(options?: ClientOptions): PeopleClient;
+    /** Async factory mirroring {@link PeopleClient.create}. */
+    static createAsync(options?: ClientOptions): Promise<PeopleClient>;
+    /** `GET /people` — the canonical registry (summaries), slug order; filter with `?kind=`. */
+    people(request: PeopleRequest): Promise<PeopleResponse>;
+    /** `GET /people/{slug}` — the full person: biography plus aggregated events and quotes. */
+    person(request: PersonRequest): Promise<PersonResponse>;
+    /** `GET /people/{slug}/events` — the person's full event list. */
+    personEvents(request: PersonEventsRequest): Promise<PersonEventsResponse>;
+    /** `GET /people/{slug}/quotes` — the person's full quote list. */
+    personQuotes(request: PersonQuotesRequest$1): Promise<PersonQuotesResponse$1>;
+    /** `GET /search?q=` — diacritic-folded search across names, honorifics and biographies. */
+    search(request: SearchRequest$3): Promise<PeopleSearchResponse>;
+}
+
+/** Language-keyed highlight chips, e.g. `{ "en": ["4 Rakʿahs", …] }`. */
+type Highlights = Record<string, string[]>;
+/** A recommended time-of-day: stable machine `key` plus English display `label`. */
+interface PrayerTime {
+    key: string;
+    label: string;
+}
+/** A Hijri month reference (no URL) embedded in day/salaat records. */
+interface MonthRef {
+    number: number;
+    name: LocalizedText;
+}
+/** A Hijri month summary as returned by `/months`. */
+interface MonthSummary {
+    number: number;
+    name: LocalizedText;
+    url: string;
+}
+/** A day record linked from a month detail. */
+interface MonthDayRef {
+    number: number;
+    slug: string;
+    name: LocalizedText;
+    url: string;
+}
+/** A prayer summary embedded in a month detail. */
+interface MonthSalaat {
+    id: string;
+    slug: string;
+    name: LocalizedText;
+    highlights?: Highlights;
+    note?: string;
+    url: string;
+}
+/** `GET /calendar/{month}` — month detail with its day records and prayers. */
+interface MonthDetail {
+    number: number;
+    name: LocalizedText;
+    url: string;
+    description?: ProseMap;
+    days: MonthDayRef[];
+    salaats: MonthSalaat[];
+}
+/** A day summary as returned by `/days`. */
+interface DaySummary {
+    id: string;
+    number: number;
+    slug: string;
+    month: MonthRef;
+    name: LocalizedText;
+    url: string;
+}
+/** An event observed on a day; `url` appears when it is a first-class events-API record. */
+interface DayEvent {
+    title: LocalizedText;
+    url?: string;
+}
+/** A prayer summary embedded in a day record, with its note and recommended times. */
+interface DaySalaat {
+    id: string;
+    slug: string;
+    url: string;
+    name: LocalizedText;
+    highlights?: Highlights;
+    note?: string;
+    times?: PrayerTime[];
+}
+/** A full recitation (ṣalawāt / dhikr / duʿā) embedded in a day record. */
+interface DayRecitation {
+    id: string;
+    slug: string;
+    url: string;
+    name: LocalizedText;
+    formula: string;
+    translations?: LocalizedText;
+    source?: string;
+}
+/** `GET /calendar/{month}/{day}` — the full day record. */
+interface DayDetail {
+    id: string;
+    slug: string;
+    url: string;
+    number: number;
+    month: MonthSummary;
+    name: LocalizedText;
+    description?: ProseMap;
+    events?: DayEvent[];
+    what_to_do?: ProseMap;
+    salaats: DaySalaat[];
+    salawaats: DayRecitation[];
+    adhkaars: DayRecitation[];
+    duas: DayRecitation[];
+}
+interface HijriDate {
+    year: number;
+    month: number;
+    day: number;
+}
+interface CalendarDate {
+    gregorian: string;
+    hijri: HijriDate;
+}
+/** The next upcoming day record, as embedded in `/calendar/today`. */
+interface UpcomingDay {
+    number: number;
+    slug: string;
+    month: MonthRef;
+    name: LocalizedText;
+    url: string;
+}
+/** `GET /calendar/today` — Gregorian → Hijri resolver with the day record (or null). */
+interface CalendarToday {
+    date: CalendarDate;
+    month: MonthSummary;
+    day: DayDetail | null;
+    next: UpcomingDay | null;
+}
+/** A day reference on a salaat summary. */
+interface SalaatDayRef {
+    month: number;
+    day: number;
+    name: LocalizedText;
+}
+/** A prayer summary as returned by `/salaats`. */
+interface SalaatSummary {
+    id: string;
+    slug: string;
+    name: LocalizedText;
+    highlights?: Highlights;
+    months: MonthRef[];
+    days: SalaatDayRef[];
+    url: string;
+}
+/** A month link on a salaat detail, with the note explaining the recommendation. */
+interface SalaatMonth extends MonthRef {
+    note?: string;
+    url: string;
+}
+/** A day link on a salaat detail, with note and recommended times. */
+interface SalaatDay {
+    month: number;
+    day: number;
+    slug: string;
+    name: LocalizedText;
+    note?: string;
+    times?: PrayerTime[];
+    url: string;
+}
+/** `GET /salaats/{slug}` — the full prayer record. */
+interface SalaatDetail {
+    id: string;
+    slug: string;
+    url: string;
+    name: LocalizedText;
+    highlights?: Highlights;
+    description?: ProseMap;
+    method?: ProseMap;
+    months: SalaatMonth[];
+    days: SalaatDay[];
+}
+/** A recitation summary (`/salawaats`, `/adhkaars`, `/duas`) — keeps `formula` so lists render alone. */
+interface RecitationSummary {
+    id: string;
+    slug: string;
+    name: LocalizedText;
+    formula: string;
+    url: string;
+}
+/** A day this recitation is connected to. */
+interface RecitationDayRef {
+    month: number;
+    day: number;
+    slug: string;
+    name: LocalizedText;
+    url: string;
+}
+/** A full recitation record (`/salawaats/{slug}`, `/adhkaars/{slug}`, `/duas/{slug}`). */
+interface RecitationDetail {
+    id: string;
+    slug: string;
+    url: string;
+    name: LocalizedText;
+    formula: string;
+    translations?: LocalizedText;
+    source?: string;
+    days?: RecitationDayRef[];
+}
+/** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
+interface PraySearchResult {
+    type: string;
+    matched_in: string[];
+    id: string;
+    slug: string;
+    name: LocalizedText;
+    highlights?: Highlights;
+    url: string;
+}
+type MonthsResponse = Envelope<MonthSummary[]>;
+type MonthResponse = Envelope<MonthDetail>;
+type CalendarTodayResponse = Envelope<CalendarToday>;
+type DayResponse = Envelope<DayDetail>;
+type DaysResponse = ListEnvelope<DaySummary>;
+type SalaatsResponse = ListEnvelope<SalaatSummary>;
+type SalaatResponse = Envelope<SalaatDetail>;
+type RecitationsResponse = ListEnvelope<RecitationSummary>;
+type RecitationResponse = Envelope<RecitationDetail>;
+type PraySearchResponse = SearchEnvelope<PraySearchResult>;
+
+type types$3_CalendarDate = CalendarDate;
+type types$3_CalendarToday = CalendarToday;
+type types$3_CalendarTodayResponse = CalendarTodayResponse;
+type types$3_DayDetail = DayDetail;
+type types$3_DayEvent = DayEvent;
+type types$3_DayRecitation = DayRecitation;
+type types$3_DayResponse = DayResponse;
+type types$3_DaySalaat = DaySalaat;
+type types$3_DaySummary = DaySummary;
+type types$3_DaysResponse = DaysResponse;
+type types$3_Highlights = Highlights;
+type types$3_HijriDate = HijriDate;
+type types$3_MonthDayRef = MonthDayRef;
+type types$3_MonthDetail = MonthDetail;
+type types$3_MonthRef = MonthRef;
+type types$3_MonthResponse = MonthResponse;
+type types$3_MonthSalaat = MonthSalaat;
+type types$3_MonthSummary = MonthSummary;
+type types$3_MonthsResponse = MonthsResponse;
+type types$3_PraySearchResponse = PraySearchResponse;
+type types$3_PraySearchResult = PraySearchResult;
+type types$3_PrayerTime = PrayerTime;
+type types$3_RecitationDayRef = RecitationDayRef;
+type types$3_RecitationDetail = RecitationDetail;
+type types$3_RecitationResponse = RecitationResponse;
+type types$3_RecitationSummary = RecitationSummary;
+type types$3_RecitationsResponse = RecitationsResponse;
+type types$3_SalaatDay = SalaatDay;
+type types$3_SalaatDayRef = SalaatDayRef;
+type types$3_SalaatDetail = SalaatDetail;
+type types$3_SalaatMonth = SalaatMonth;
+type types$3_SalaatResponse = SalaatResponse;
+type types$3_SalaatSummary = SalaatSummary;
+type types$3_SalaatsResponse = SalaatsResponse;
+type types$3_UpcomingDay = UpcomingDay;
+declare namespace types$3 {
+  export type { types$3_CalendarDate as CalendarDate, types$3_CalendarToday as CalendarToday, types$3_CalendarTodayResponse as CalendarTodayResponse, types$3_DayDetail as DayDetail, types$3_DayEvent as DayEvent, types$3_DayRecitation as DayRecitation, types$3_DayResponse as DayResponse, types$3_DaySalaat as DaySalaat, types$3_DaySummary as DaySummary, types$3_DaysResponse as DaysResponse, types$3_Highlights as Highlights, types$3_HijriDate as HijriDate, types$3_MonthDayRef as MonthDayRef, types$3_MonthDetail as MonthDetail, types$3_MonthRef as MonthRef, types$3_MonthResponse as MonthResponse, types$3_MonthSalaat as MonthSalaat, types$3_MonthSummary as MonthSummary, types$3_MonthsResponse as MonthsResponse, types$3_PraySearchResponse as PraySearchResponse, types$3_PraySearchResult as PraySearchResult, types$3_PrayerTime as PrayerTime, types$3_RecitationDayRef as RecitationDayRef, types$3_RecitationDetail as RecitationDetail, types$3_RecitationResponse as RecitationResponse, types$3_RecitationSummary as RecitationSummary, types$3_RecitationsResponse as RecitationsResponse, types$3_SalaatDay as SalaatDay, types$3_SalaatDayRef as SalaatDayRef, types$3_SalaatDetail as SalaatDetail, types$3_SalaatMonth as SalaatMonth, types$3_SalaatResponse as SalaatResponse, types$3_SalaatSummary as SalaatSummary, types$3_SalaatsResponse as SalaatsResponse, types$3_UpcomingDay as UpcomingDay };
+}
+
+declare class AdhkaarRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class AdhkaarsRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class CalendarDayRequest {
+    readonly month: number;
+    readonly day: number;
+    /**
+     * @param month Hijri month number, 1–12.
+     * @param day Hijri day of month, 1–30.
+     */
+    constructor(month: number, day: number);
+    path(): string;
+}
+
+declare class CalendarMonthRequest {
+    readonly month: number;
+    /** @param month Hijri month number, 1–12. */
+    constructor(month: number);
+    path(): string;
+}
+
+declare class CalendarTodayRequest {
+    readonly date: string | null;
+    /** @param date Optional Gregorian date as `DD-MM-YYYY`; defaults to the server date. */
+    constructor(date?: string | null);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class DaysRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class DuaRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class DuasRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class MonthsRequest {
+    path(): string;
+}
+
+declare class SalaatRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class SalaatsRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class SalawaatRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class SalawaatsRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class SearchRequest$2 {
+    readonly query: string;
+    readonly type: string | null;
+    readonly options: PaginationOptions;
+    /**
+     * @param query The search term; matching is diacritic-folded.
+     * @param options Pagination.
+     * @param type Optional comma-separated collection filter, e.g. `"salaats,adhkaars"`.
+     */
+    constructor(query: string, options?: PaginationOptions, type?: string | null);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+type index$3_AdhkaarRequest = AdhkaarRequest;
+declare const index$3_AdhkaarRequest: typeof AdhkaarRequest;
+type index$3_AdhkaarsRequest = AdhkaarsRequest;
+declare const index$3_AdhkaarsRequest: typeof AdhkaarsRequest;
+type index$3_CalendarDayRequest = CalendarDayRequest;
+declare const index$3_CalendarDayRequest: typeof CalendarDayRequest;
+type index$3_CalendarMonthRequest = CalendarMonthRequest;
+declare const index$3_CalendarMonthRequest: typeof CalendarMonthRequest;
+type index$3_CalendarTodayRequest = CalendarTodayRequest;
+declare const index$3_CalendarTodayRequest: typeof CalendarTodayRequest;
+type index$3_DaysRequest = DaysRequest;
+declare const index$3_DaysRequest: typeof DaysRequest;
+type index$3_DuaRequest = DuaRequest;
+declare const index$3_DuaRequest: typeof DuaRequest;
+type index$3_DuasRequest = DuasRequest;
+declare const index$3_DuasRequest: typeof DuasRequest;
+type index$3_MonthsRequest = MonthsRequest;
+declare const index$3_MonthsRequest: typeof MonthsRequest;
+type index$3_PaginationOptions = PaginationOptions;
+declare const index$3_PaginationOptions: typeof PaginationOptions;
+type index$3_SalaatRequest = SalaatRequest;
+declare const index$3_SalaatRequest: typeof SalaatRequest;
+type index$3_SalaatsRequest = SalaatsRequest;
+declare const index$3_SalaatsRequest: typeof SalaatsRequest;
+type index$3_SalawaatRequest = SalawaatRequest;
+declare const index$3_SalawaatRequest: typeof SalawaatRequest;
+type index$3_SalawaatsRequest = SalawaatsRequest;
+declare const index$3_SalawaatsRequest: typeof SalawaatsRequest;
+declare namespace index$3 {
+  export { index$3_AdhkaarRequest as AdhkaarRequest, index$3_AdhkaarsRequest as AdhkaarsRequest, index$3_CalendarDayRequest as CalendarDayRequest, index$3_CalendarMonthRequest as CalendarMonthRequest, index$3_CalendarTodayRequest as CalendarTodayRequest, index$3_DaysRequest as DaysRequest, index$3_DuaRequest as DuaRequest, index$3_DuasRequest as DuasRequest, index$3_MonthsRequest as MonthsRequest, index$3_PaginationOptions as PaginationOptions, index$3_SalaatRequest as SalaatRequest, index$3_SalaatsRequest as SalaatsRequest, index$3_SalawaatRequest as SalawaatRequest, index$3_SalawaatsRequest as SalawaatsRequest, SearchRequest$2 as SearchRequest };
+}
+
+declare class PrayClient {
+    private readonly http;
+    static readonly DEFAULT_BASE_URL = "https://pray.api.islamic.network/v1";
+    constructor(http: HttpClient);
+    static create(options?: ClientOptions): PrayClient;
+    /** Async factory mirroring {@link PrayClient.create}. */
+    static createAsync(options?: ClientOptions): Promise<PrayClient>;
+    /** `GET /months` — all 12 Hijri months. */
+    months(request: MonthsRequest): Promise<MonthsResponse>;
+    /** `GET /calendar/today` — Gregorian → Hijri resolver; accepts `?date=DD-MM-YYYY`. */
+    calendarToday(request: CalendarTodayRequest): Promise<CalendarTodayResponse>;
+    /** `GET /calendar/{month}` — month detail with its day records and prayers. */
+    calendarMonth(request: CalendarMonthRequest): Promise<MonthResponse>;
+    /** `GET /calendar/{month}/{day}` — the full day record. */
+    calendarDay(request: CalendarDayRequest): Promise<DayResponse>;
+    /** `GET /days` — all day records (summaries) in calendar order. */
+    days(request: DaysRequest): Promise<DaysResponse>;
+    /** `GET /salaats` — prayer summaries. */
+    salaats(request: SalaatsRequest): Promise<SalaatsResponse>;
+    /** `GET /salaats/{slug}` — the full prayer record. */
+    salaat(request: SalaatRequest): Promise<SalaatResponse>;
+    /** `GET /salawaats` — ṣalawāt summaries. */
+    salawaats(request: SalawaatsRequest): Promise<RecitationsResponse>;
+    /** `GET /salawaats/{slug}` — the full ṣalawāt record. */
+    salawaat(request: SalawaatRequest): Promise<RecitationResponse>;
+    /** `GET /adhkaars` — dhikr summaries. */
+    adhkaars(request: AdhkaarsRequest): Promise<RecitationsResponse>;
+    /** `GET /adhkaars/{slug}` — the full dhikr record. */
+    adhkaar(request: AdhkaarRequest): Promise<RecitationResponse>;
+    /** `GET /duas` — duʿā summaries. */
+    duas(request: DuasRequest): Promise<RecitationsResponse>;
+    /** `GET /duas/{slug}` — the full duʿā record. */
+    dua(request: DuaRequest): Promise<RecitationResponse>;
+    /** `GET /search?q=` — diacritic-folded search across names, formulas, translations and prose. */
+    search(request: SearchRequest$2): Promise<PraySearchResponse>;
+}
+
+/** The quote as uttered or written — the source of every translation. */
+interface QuoteOriginal {
+    language: string;
+    text: string;
+}
+/**
+ * A translated rendition. `provenance` records how it was produced
+ * (`claude-retranslation-from-en`, a translator credit, …) and is omitted
+ * when unknown.
+ */
+interface QuoteTranslation {
+    text: string;
+    provenance?: string;
+}
+/** The embedded person summary from the shared people registry. */
+interface QuoteAuthor {
+    slug: string;
+    name: LocalizedText;
+    honorific?: LocalizedText;
+    kind: string;
+    url: string;
+}
+/**
+ * A quote. `author` is omitted for anonymous and scriptural quotes — the
+ * verbatim citation always survives in `source`. `tags` are shared-taxonomy
+ * topic slugs, omitted while a quote is untagged.
+ */
+interface Quote {
+    id: number;
+    url: string;
+    original: QuoteOriginal;
+    translations?: Record<string, QuoteTranslation>;
+    author?: QuoteAuthor;
+    tags?: string[];
+    source: string;
+}
+/** A quote summary on `/people/{slug}/quotes`; the full renditions live at `/quotes/{id}`. */
+interface QuoteSummary {
+    id: number;
+    original: QuoteOriginal;
+    source: string;
+    url: string;
+}
+/** The person block on `/people/{slug}/quotes`; `registry` is the canonical record. */
+interface QuotesPersonRef {
+    slug: string;
+    name: LocalizedText;
+    honorific?: LocalizedText;
+    kind: string;
+    registry: string;
+}
+/** `GET /people/{slug}/quotes` — a person's quotes. */
+interface PersonQuotesData {
+    person: QuotesPersonRef;
+    quotes: QuoteSummary[];
+}
+interface PersonQuotesResponse extends Envelope<PersonQuotesData> {
+    meta: Meta;
+}
+/** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
+interface QuotesSearchResult {
+    type: string;
+    matched_in: string[];
+    id: number;
+    original: QuoteOriginal;
+    source: string;
+    url: string;
+}
+type QuotesResponse = ListEnvelope<Quote>;
+type QuoteResponse = Envelope<Quote>;
+type QuotesSearchResponse = SearchEnvelope<QuotesSearchResult>;
+
+type types$2_PersonQuotesData = PersonQuotesData;
+type types$2_PersonQuotesResponse = PersonQuotesResponse;
+type types$2_Quote = Quote;
+type types$2_QuoteAuthor = QuoteAuthor;
+type types$2_QuoteOriginal = QuoteOriginal;
+type types$2_QuoteResponse = QuoteResponse;
+type types$2_QuoteSummary = QuoteSummary;
+type types$2_QuoteTranslation = QuoteTranslation;
+type types$2_QuotesPersonRef = QuotesPersonRef;
+type types$2_QuotesResponse = QuotesResponse;
+type types$2_QuotesSearchResponse = QuotesSearchResponse;
+type types$2_QuotesSearchResult = QuotesSearchResult;
+declare namespace types$2 {
+  export type { types$2_PersonQuotesData as PersonQuotesData, types$2_PersonQuotesResponse as PersonQuotesResponse, types$2_Quote as Quote, types$2_QuoteAuthor as QuoteAuthor, types$2_QuoteOriginal as QuoteOriginal, types$2_QuoteResponse as QuoteResponse, types$2_QuoteSummary as QuoteSummary, types$2_QuoteTranslation as QuoteTranslation, types$2_QuotesPersonRef as QuotesPersonRef, types$2_QuotesResponse as QuotesResponse, types$2_QuotesSearchResponse as QuotesSearchResponse, types$2_QuotesSearchResult as QuotesSearchResult };
+}
+
+declare class PersonQuotesRequest {
+    readonly slug: string;
+    readonly options: PaginationOptions;
+    constructor(slug: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+/**
+ * Filters shared by `GET /quotes` and `GET /quotes/random`:
+ * `?author=<slug>`, `?tag=<slug>`, `?lang=<code>` (only quotes having that
+ * rendition), `?original=<code>`.
+ */
+declare class QuoteFilterOptions {
+    readonly author: string | null;
+    readonly tag: string | null;
+    readonly lang: string | null;
+    readonly original: string | null;
+    constructor(params?: {
+        author?: string | null;
+        tag?: string | null;
+        lang?: string | null;
+        original?: string | null;
+    });
+    toQuery(): QueryParams;
+}
+
+declare class QuoteRequest {
+    readonly id: number;
+    /** @param id The public numeric quote id. */
+    constructor(id: number);
+    path(): string;
+}
+
+declare class QuotesRequest {
+    readonly filters: QuoteFilterOptions;
+    readonly options: PaginationOptions;
+    constructor(filters?: QuoteFilterOptions, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class RandomQuoteRequest {
+    readonly filters: QuoteFilterOptions;
+    constructor(filters?: QuoteFilterOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class SearchRequest$1 {
+    readonly query: string;
+    readonly options: PaginationOptions;
+    /** @param query The search term; matching is diacritic-folded. */
+    constructor(query: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+type index$2_PaginationOptions = PaginationOptions;
+declare const index$2_PaginationOptions: typeof PaginationOptions;
+type index$2_PersonQuotesRequest = PersonQuotesRequest;
+declare const index$2_PersonQuotesRequest: typeof PersonQuotesRequest;
+type index$2_QuoteFilterOptions = QuoteFilterOptions;
+declare const index$2_QuoteFilterOptions: typeof QuoteFilterOptions;
+type index$2_QuoteRequest = QuoteRequest;
+declare const index$2_QuoteRequest: typeof QuoteRequest;
+type index$2_QuotesRequest = QuotesRequest;
+declare const index$2_QuotesRequest: typeof QuotesRequest;
+type index$2_RandomQuoteRequest = RandomQuoteRequest;
+declare const index$2_RandomQuoteRequest: typeof RandomQuoteRequest;
+declare namespace index$2 {
+  export { index$2_PaginationOptions as PaginationOptions, index$2_PersonQuotesRequest as PersonQuotesRequest, index$2_QuoteFilterOptions as QuoteFilterOptions, index$2_QuoteRequest as QuoteRequest, index$2_QuotesRequest as QuotesRequest, index$2_RandomQuoteRequest as RandomQuoteRequest, SearchRequest$1 as SearchRequest };
+}
+
+declare class QuotesClient {
+    private readonly http;
+    static readonly DEFAULT_BASE_URL = "https://quotes.api.islamic.network/v1";
+    constructor(http: HttpClient);
+    static create(options?: ClientOptions): QuotesClient;
+    /** Async factory mirroring {@link QuotesClient.create}. */
+    static createAsync(options?: ClientOptions): Promise<QuotesClient>;
+    /** `GET /quotes` — paginated list, full entries; filters via {@link QuotesRequest}. */
+    quotes(request: QuotesRequest): Promise<QuotesResponse>;
+    /** `GET /quotes/{id}` — a single quote by its public numeric id. */
+    quote(request: QuoteRequest): Promise<QuoteResponse>;
+    /** `GET /quotes/random` — one random quote; accepts the same filters as the list. */
+    random(request: RandomQuoteRequest): Promise<QuoteResponse>;
+    /** `GET /people/{slug}/quotes` — a person's quotes. */
+    personQuotes(request: PersonQuotesRequest): Promise<PersonQuotesResponse>;
+    /** `GET /search?q=` — diacritic-folded search across original text, translations, source and tags. */
+    search(request: SearchRequest$1): Promise<QuotesSearchResponse>;
 }
 
 interface SermonDatePart {
@@ -2030,15 +3153,15 @@ interface SermonLanguage {
     name: string;
 }
 
-type types_MonthSermons = MonthSermons;
-type types_Sermon = Sermon;
-type types_SermonDate = SermonDate;
-type types_SermonDatePart = SermonDatePart;
-type types_SermonEdition = SermonEdition;
-type types_SermonLanguage = SermonLanguage;
-type types_SermonSource = SermonSource;
-declare namespace types {
-  export type { types_MonthSermons as MonthSermons, types_Sermon as Sermon, types_SermonDate as SermonDate, types_SermonDatePart as SermonDatePart, types_SermonEdition as SermonEdition, types_SermonLanguage as SermonLanguage, types_SermonSource as SermonSource };
+type types$1_MonthSermons = MonthSermons;
+type types$1_Sermon = Sermon;
+type types$1_SermonDate = SermonDate;
+type types$1_SermonDatePart = SermonDatePart;
+type types$1_SermonEdition = SermonEdition;
+type types$1_SermonLanguage = SermonLanguage;
+type types$1_SermonSource = SermonSource;
+declare namespace types$1 {
+  export type { types$1_MonthSermons as MonthSermons, types$1_Sermon as Sermon, types$1_SermonDate as SermonDate, types$1_SermonDatePart as SermonDatePart, types$1_SermonEdition as SermonEdition, types$1_SermonLanguage as SermonLanguage, types$1_SermonSource as SermonSource };
 }
 
 declare class LanguagesRequest {
@@ -2071,18 +3194,18 @@ declare class YearSermonsRequest {
     path(): string;
 }
 
-type index_LanguagesRequest = LanguagesRequest;
-declare const index_LanguagesRequest: typeof LanguagesRequest;
-type index_MonthSermonsRequest = MonthSermonsRequest;
-declare const index_MonthSermonsRequest: typeof MonthSermonsRequest;
-type index_SermonType = SermonType;
-declare const index_SermonType: typeof SermonType;
-type index_SourcesRequest = SourcesRequest;
-declare const index_SourcesRequest: typeof SourcesRequest;
-type index_YearSermonsRequest = YearSermonsRequest;
-declare const index_YearSermonsRequest: typeof YearSermonsRequest;
-declare namespace index {
-  export { index_LanguagesRequest as LanguagesRequest, index_MonthSermonsRequest as MonthSermonsRequest, index_SermonType as SermonType, index_SourcesRequest as SourcesRequest, index_YearSermonsRequest as YearSermonsRequest };
+type index$1_LanguagesRequest = LanguagesRequest;
+declare const index$1_LanguagesRequest: typeof LanguagesRequest;
+type index$1_MonthSermonsRequest = MonthSermonsRequest;
+declare const index$1_MonthSermonsRequest: typeof MonthSermonsRequest;
+type index$1_SermonType = SermonType;
+declare const index$1_SermonType: typeof SermonType;
+type index$1_SourcesRequest = SourcesRequest;
+declare const index$1_SourcesRequest: typeof SourcesRequest;
+type index$1_YearSermonsRequest = YearSermonsRequest;
+declare const index$1_YearSermonsRequest: typeof YearSermonsRequest;
+declare namespace index$1 {
+  export { index$1_LanguagesRequest as LanguagesRequest, index$1_MonthSermonsRequest as MonthSermonsRequest, index$1_SermonType as SermonType, index$1_SourcesRequest as SourcesRequest, index$1_YearSermonsRequest as YearSermonsRequest };
 }
 
 declare class SermonsClient {
@@ -2098,4 +3221,152 @@ declare class SermonsClient {
     monthSermons(request: MonthSermonsRequest): Promise<MonthSermons>;
 }
 
-export { AlAdhanClient, enums$1 as AlAdhanEnums, index$3 as AlAdhanRequests, types$3 as AlAdhanTypes, AlQuranClient, enums as AlQuranEnums, index$2 as AlQuranRequests, types$2 as AlQuranTypes, type ApiError, ApiException, type BinaryResponse, BoycottIsraeliClient, index$1 as BoycottIsraeliRequests, types$1 as BoycottIsraeliTypes, type ClientOptions, SermonsClient, index as SermonsRequests, types as SermonsTypes };
+/** The story's artwork, a Directus asset served through `/assets/{id}`. */
+interface StoryImage {
+    id: string;
+    url: string;
+    /** Language-keyed alt text (a plain-string map like `title`); omitted when the CMS has none. */
+    alt?: LocalizedText;
+}
+/** An embedded person summary from the shared registry. */
+interface StoryPerson {
+    slug: string;
+    name: LocalizedText;
+    url: string;
+}
+/**
+ * A story summary as returned by `/stories` (no body), newest first.
+ * `tags` are shared-taxonomy topic slugs; people are registry links, never tags.
+ */
+interface StorySummary {
+    slug: string;
+    url: string;
+    /** Publication date, `YYYY-MM-DD`. */
+    published: string;
+    title: LocalizedText;
+    description?: LocalizedText;
+    image?: StoryImage;
+    tags?: string[];
+    source?: string;
+    people?: StoryPerson[];
+}
+/** `GET /stories/{slug}` — the full story with body. */
+interface StoryDetail extends StorySummary {
+    body: ProseMap;
+}
+/** A topic tag with its story count; `url` is this API's filtered story list. */
+interface StoryTag {
+    slug: string;
+    name: string;
+    stories: number;
+    url: string;
+}
+/** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
+interface StoriesSearchResult {
+    type: string;
+    matched_in: string[];
+    slug: string;
+    title: LocalizedText;
+    published: string;
+    url: string;
+}
+type StoriesResponse = ListEnvelope<StorySummary>;
+type StoryResponse = Envelope<StoryDetail>;
+type TagsResponse = ListEnvelope<StoryTag>;
+type StoriesSearchResponse = SearchEnvelope<StoriesSearchResult>;
+
+type types_StoriesResponse = StoriesResponse;
+type types_StoriesSearchResponse = StoriesSearchResponse;
+type types_StoriesSearchResult = StoriesSearchResult;
+type types_StoryDetail = StoryDetail;
+type types_StoryImage = StoryImage;
+type types_StoryPerson = StoryPerson;
+type types_StoryResponse = StoryResponse;
+type types_StorySummary = StorySummary;
+type types_StoryTag = StoryTag;
+type types_TagsResponse = TagsResponse;
+declare namespace types {
+  export type { types_StoriesResponse as StoriesResponse, types_StoriesSearchResponse as StoriesSearchResponse, types_StoriesSearchResult as StoriesSearchResult, types_StoryDetail as StoryDetail, types_StoryImage as StoryImage, types_StoryPerson as StoryPerson, types_StoryResponse as StoryResponse, types_StorySummary as StorySummary, types_StoryTag as StoryTag, types_TagsResponse as TagsResponse };
+}
+
+declare class AssetRequest {
+    readonly id: string;
+    /** @param id The immutable Directus asset id (uuid). */
+    constructor(id: string);
+    path(): string;
+}
+
+declare class SearchRequest {
+    readonly query: string;
+    readonly options: PaginationOptions;
+    /** @param query The search term; matching is diacritic-folded. */
+    constructor(query: string, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class StoriesRequest {
+    readonly tag: string | null;
+    readonly person: string | null;
+    readonly options: PaginationOptions;
+    /**
+     * @param filters Optional `?tag=<slug>` and `?person=<slug>` filters.
+     * @param options Pagination.
+     */
+    constructor(filters?: {
+        tag?: string | null;
+        person?: string | null;
+    }, options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+declare class StoryRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class TagsRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
+type index_AssetRequest = AssetRequest;
+declare const index_AssetRequest: typeof AssetRequest;
+type index_PaginationOptions = PaginationOptions;
+declare const index_PaginationOptions: typeof PaginationOptions;
+type index_SearchRequest = SearchRequest;
+declare const index_SearchRequest: typeof SearchRequest;
+type index_StoriesRequest = StoriesRequest;
+declare const index_StoriesRequest: typeof StoriesRequest;
+type index_StoryRequest = StoryRequest;
+declare const index_StoryRequest: typeof StoryRequest;
+type index_TagsRequest = TagsRequest;
+declare const index_TagsRequest: typeof TagsRequest;
+declare namespace index {
+  export { index_AssetRequest as AssetRequest, index_PaginationOptions as PaginationOptions, index_SearchRequest as SearchRequest, index_StoriesRequest as StoriesRequest, index_StoryRequest as StoryRequest, index_TagsRequest as TagsRequest };
+}
+
+declare class StoriesClient {
+    private readonly http;
+    static readonly DEFAULT_BASE_URL = "https://stories.api.islamic.network/v1";
+    constructor(http: HttpClient);
+    static create(options?: ClientOptions): StoriesClient;
+    /** Async factory mirroring {@link StoriesClient.create}. */
+    static createAsync(options?: ClientOptions): Promise<StoriesClient>;
+    /** `GET /stories` — paginated summaries (no body), newest first; filter with `?tag=` / `?person=`. */
+    stories(request: StoriesRequest): Promise<StoriesResponse>;
+    /** `GET /stories/{slug}` — the full story with body. */
+    story(request: StoryRequest): Promise<StoryResponse>;
+    /** `GET /tags` — the topic tags used by stories, with counts. */
+    tags(request: TagsRequest): Promise<TagsResponse>;
+    /** `GET /assets/{id}` — the story artwork as binary image data. */
+    asset(request: AssetRequest): Promise<BinaryResponse>;
+    /** `GET /search?q=` — diacritic-folded search across titles, descriptions, bodies, sources and tags. */
+    search(request: SearchRequest): Promise<StoriesSearchResponse>;
+}
+
+export { AlAdhanClient, enums$1 as AlAdhanEnums, index$8 as AlAdhanRequests, types$9 as AlAdhanTypes, AlQuranClient, enums as AlQuranEnums, index$7 as AlQuranRequests, types$8 as AlQuranTypes, type ApiError, ApiException, type BinaryResponse, BoycottIsraeliClient, index$6 as BoycottIsraeliRequests, types$7 as BoycottIsraeliTypes, type ClientOptions, EventsClient, index$5 as EventsRequests, types$5 as EventsTypes, types$6 as IlmTypes, PeopleClient, index$4 as PeopleRequests, types$4 as PeopleTypes, PrayClient, index$3 as PrayRequests, types$3 as PrayTypes, QuotesClient, index$2 as QuotesRequests, types$2 as QuotesTypes, SermonsClient, index$1 as SermonsRequests, types$1 as SermonsTypes, StoriesClient, index as StoriesRequests, types as StoriesTypes };

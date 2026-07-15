@@ -1,5 +1,46 @@
 # Changelog
 
+## Unreleased
+
+Purely additive: five new clients for the ilm content APIs. No existing
+public symbols were changed.
+
+### Added
+
+- **Five typed clients for the ilm content APIs**, one per domain, each
+  with the `create()` / `createAsync()` factories, a
+  `DEFAULT_BASE_URL` of `https://<domain>.api.islamic.network/v1`, and
+  `*Request` classes under the matching `*Requests` namespace:
+  - **`PrayClient`** — `months`, `calendarToday` (`?date=DD-MM-YYYY`),
+    `calendarMonth`, `calendarDay`, `days`, `salaats`/`salaat`,
+    `salawaats`/`salawaat`, `adhkaars`/`adhkaar`, `duas`/`dua`, `search`
+    (with the optional `?type=` collection filter).
+  - **`EventsClient`** — `events`, `event`, `calendarToday`,
+    `calendarMonth`, `calendarDay`, `people`, `personEvents`, `search`.
+  - **`PeopleClient`** — `people` (`?kind=` filter), `person`,
+    `personEvents`, `personQuotes`, `search`.
+  - **`QuotesClient`** — `quotes` (`?author=`, `?tag=`, `?lang=`,
+    `?original=` filters via `QuoteFilterOptions`), `quote` (numeric id),
+    `random` (same filters), `personQuotes`, `search`.
+  - **`StoriesClient`** — `stories` (`?tag=`, `?person=` filters),
+    `story`, `tags`, `asset` (binary artwork passthrough), `search`.
+
+- **`IlmTypes`** — the shared response conventions of the ilm APIs:
+  `Envelope`, `ListEnvelope`, `Meta`, `Prose`, `ProseMap`,
+  `LocalizedText`, `SearchData`, `SearchEnvelope`. Every method returns
+  the typed `{ code, status, data }` envelope; list endpoints carry the
+  `meta` pagination block.
+
+- **Shared `PaginationOptions`** (`?page=`, `?limit=` — default 50,
+  max 200) re-exported by each new domain's `*Requests` namespace.
+
+### Tests
+
+- 31 new unit tests (`ilm-requests`, `ilm-clients`) covering
+  `path()`/`toQuery()` on every new request class and one-per-client
+  round-trips against a stubbed `fetch` with contract-sample fixtures —
+  no network involved.
+
 ## 0.2.0
 
 Additive improvements to ergonomics and enrichment. No public symbols
