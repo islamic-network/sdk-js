@@ -1,5 +1,6 @@
 import { HttpClient } from "../http/http-client";
 import type { ClientOptions } from "../http/client-config";
+import type { BinaryResponse } from "../http/types";
 import type {
   PeopleResponse,
   PeopleSearchResponse,
@@ -8,6 +9,7 @@ import type {
   PersonResponse
 } from "./types";
 import type {
+  AssetRequest,
   PeopleRequest,
   PersonEventsRequest,
   PersonQuotesRequest,
@@ -56,6 +58,11 @@ export class PeopleClient {
   /** `GET /people/{slug}/quotes` — the person's full quote list. */
   personQuotes(request: PersonQuotesRequest): Promise<PersonQuotesResponse> {
     return this.http.getJson(request.path(), request.toQuery());
+  }
+
+  /** `GET /assets/{id}` — the person's imagery as binary image data. */
+  asset(request: AssetRequest): Promise<BinaryResponse> {
+    return this.http.getBinary(request.path());
   }
 
   /** `GET /search?q=` — diacritic-folded search across names, honorifics and biographies. */

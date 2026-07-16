@@ -2331,12 +2331,37 @@ interface YearPair {
     hijri?: number;
     gregorian?: number;
 }
+/**
+ * The person's imagery, a Directus asset served through `/assets/{id}` — a
+ * photograph for recent figures, associated imagery otherwise; omitted
+ * entirely when the CMS has none (most classical figures).
+ */
+interface PersonImage {
+    id: string;
+    url: string;
+    /** Language-keyed alt text (a plain-string map like `name`); omitted when the CMS has none. */
+    alt?: LocalizedText;
+}
+/**
+ * Counts of what the ecosystem holds about a person, on list summaries —
+ * derived from the sync-time aggregations. Keys are omitted at zero; the
+ * whole block is omitted when the ecosystem has nothing.
+ */
+interface PersonTraces {
+    events?: number;
+    quotes?: number;
+    stories?: number;
+}
 /** A person summary as returned by `/people` and embedded in sub-endpoints. */
 interface PersonSummary {
     slug: string;
     name: LocalizedText;
     honorific?: LocalizedText;
+    /** The honoured byname — the spiritual station, never a military rank. */
+    epithet?: LocalizedText;
     kind: PersonKind;
+    image?: PersonImage;
+    traces?: PersonTraces;
     url: string;
 }
 /** The Hijri anniversary an event is observed on. */
@@ -2361,6 +2386,8 @@ interface QuoteOriginal$1 {
 interface QuotePreview {
     id: number;
     original: QuoteOriginal$1;
+    /** Verbatim citation carried by the quote; omitted when the quotes domain has none. */
+    source?: string;
     url: string;
 }
 /** A story about the person, aggregated from the stories domain; `url` points into the stories API. */
@@ -2378,6 +2405,19 @@ interface AggregationBlock<T> {
     preview: T[];
 }
 /**
+ * A studio-curated link to another registry person — teacher, student, kin,
+ * line. Directional as stored; `note` is a plain-English relation
+ * ("his shaykh", "his cousin"), omitted when blank.
+ */
+interface RelatedPerson {
+    slug: string;
+    name: LocalizedText;
+    honorific?: LocalizedText;
+    kind: PersonKind;
+    note?: string;
+    url: string;
+}
+/**
  * `GET /people/{slug}` — the full person: biography plus what the ecosystem
  * knows about them. Aggregation blocks are omitted when the ecosystem has nothing.
  */
@@ -2387,13 +2427,20 @@ interface PersonDetail {
     url: string;
     name: LocalizedText;
     honorific?: LocalizedText;
+    /** The honoured byname — the spiritual station, never a military rank. */
+    epithet?: LocalizedText;
     kind: PersonKind;
+    /** Where the person is known by, e.g. "Bisṭām, Khurāsān". Detail only. */
+    place?: LocalizedText;
+    image?: PersonImage;
     birth?: YearPair;
     death?: YearPair;
     biography?: ProseMap;
     events?: AggregationBlock<EventPreview>;
     quotes?: AggregationBlock<QuotePreview>;
     stories?: AggregationBlock<StoryRef>;
+    /** Studio-curated links to others of the person's circle; omitted when empty. */
+    related?: RelatedPerson[];
 }
 /** `GET /people/{slug}/events` — the person's full event list. */
 interface PersonEventsData {
@@ -2435,14 +2482,24 @@ type types$4_PeopleSearchResult = PeopleSearchResult;
 type types$4_PersonDetail = PersonDetail;
 type types$4_PersonEventsData = PersonEventsData;
 type types$4_PersonEventsResponse = PersonEventsResponse;
+type types$4_PersonImage = PersonImage;
 type types$4_PersonKind = PersonKind;
 type types$4_PersonResponse = PersonResponse;
 type types$4_PersonSummary = PersonSummary;
+type types$4_PersonTraces = PersonTraces;
 type types$4_QuotePreview = QuotePreview;
+type types$4_RelatedPerson = RelatedPerson;
 type types$4_StoryRef = StoryRef;
 type types$4_YearPair = YearPair;
 declare namespace types$4 {
-  export type { types$4_AggregationBlock as AggregationBlock, types$4_EventDate as EventDate, types$4_EventPreview as EventPreview, types$4_PeopleResponse as PeopleResponse, types$4_PeopleSearchResponse as PeopleSearchResponse, types$4_PeopleSearchResult as PeopleSearchResult, types$4_PersonDetail as PersonDetail, types$4_PersonEventsData as PersonEventsData, types$4_PersonEventsResponse as PersonEventsResponse, types$4_PersonKind as PersonKind, PersonQuotesData$1 as PersonQuotesData, PersonQuotesResponse$1 as PersonQuotesResponse, types$4_PersonResponse as PersonResponse, types$4_PersonSummary as PersonSummary, QuoteOriginal$1 as QuoteOriginal, types$4_QuotePreview as QuotePreview, types$4_StoryRef as StoryRef, types$4_YearPair as YearPair };
+  export type { types$4_AggregationBlock as AggregationBlock, types$4_EventDate as EventDate, types$4_EventPreview as EventPreview, types$4_PeopleResponse as PeopleResponse, types$4_PeopleSearchResponse as PeopleSearchResponse, types$4_PeopleSearchResult as PeopleSearchResult, types$4_PersonDetail as PersonDetail, types$4_PersonEventsData as PersonEventsData, types$4_PersonEventsResponse as PersonEventsResponse, types$4_PersonImage as PersonImage, types$4_PersonKind as PersonKind, PersonQuotesData$1 as PersonQuotesData, PersonQuotesResponse$1 as PersonQuotesResponse, types$4_PersonResponse as PersonResponse, types$4_PersonSummary as PersonSummary, types$4_PersonTraces as PersonTraces, QuoteOriginal$1 as QuoteOriginal, types$4_QuotePreview as QuotePreview, types$4_RelatedPerson as RelatedPerson, types$4_StoryRef as StoryRef, types$4_YearPair as YearPair };
+}
+
+declare class AssetRequest$1 {
+    readonly id: string;
+    /** @param id The immutable Directus asset id (uuid). */
+    constructor(id: string);
+    path(): string;
 }
 
 declare class PeopleRequest {
@@ -2494,7 +2551,7 @@ declare const index$4_PersonEventsRequest: typeof PersonEventsRequest;
 type index$4_PersonRequest = PersonRequest;
 declare const index$4_PersonRequest: typeof PersonRequest;
 declare namespace index$4 {
-  export { index$4_PaginationOptions as PaginationOptions, index$4_PeopleRequest as PeopleRequest, index$4_PersonEventsRequest as PersonEventsRequest, PersonQuotesRequest$1 as PersonQuotesRequest, index$4_PersonRequest as PersonRequest, SearchRequest$3 as SearchRequest };
+  export { AssetRequest$1 as AssetRequest, index$4_PaginationOptions as PaginationOptions, index$4_PeopleRequest as PeopleRequest, index$4_PersonEventsRequest as PersonEventsRequest, PersonQuotesRequest$1 as PersonQuotesRequest, index$4_PersonRequest as PersonRequest, SearchRequest$3 as SearchRequest };
 }
 
 declare class PeopleClient {
@@ -2512,6 +2569,8 @@ declare class PeopleClient {
     personEvents(request: PersonEventsRequest): Promise<PersonEventsResponse>;
     /** `GET /people/{slug}/quotes` — the person's full quote list. */
     personQuotes(request: PersonQuotesRequest$1): Promise<PersonQuotesResponse$1>;
+    /** `GET /assets/{id}` — the person's imagery as binary image data. */
+    asset(request: AssetRequest$1): Promise<BinaryResponse>;
     /** `GET /search?q=` — diacritic-folded search across names, honorifics and biographies. */
     search(request: SearchRequest$3): Promise<PeopleSearchResponse>;
 }

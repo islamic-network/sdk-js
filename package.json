@@ -1,6 +1,6 @@
 {
   "name": "@islamicnetwork/sdk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Typed JavaScript SDK for Islamic Network APIs (AlAdhan, AlQuran, Pray, Events, People, Quotes, Stories, Sermons, Boycott Israeli).",
   "license": "LGPL-3.0-or-later",
   "type": "module",

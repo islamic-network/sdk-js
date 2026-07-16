@@ -23,12 +23,39 @@ export interface YearPair {
   gregorian?: number;
 }
 
+/**
+ * The person's imagery, a Directus asset served through `/assets/{id}` — a
+ * photograph for recent figures, associated imagery otherwise; omitted
+ * entirely when the CMS has none (most classical figures).
+ */
+export interface PersonImage {
+  id: string;
+  url: string;
+  /** Language-keyed alt text (a plain-string map like `name`); omitted when the CMS has none. */
+  alt?: LocalizedText;
+}
+
+/**
+ * Counts of what the ecosystem holds about a person, on list summaries —
+ * derived from the sync-time aggregations. Keys are omitted at zero; the
+ * whole block is omitted when the ecosystem has nothing.
+ */
+export interface PersonTraces {
+  events?: number;
+  quotes?: number;
+  stories?: number;
+}
+
 /** A person summary as returned by `/people` and embedded in sub-endpoints. */
 export interface PersonSummary {
   slug: string;
   name: LocalizedText;
   honorific?: LocalizedText;
+  /** The honoured byname — the spiritual station, never a military rank. */
+  epithet?: LocalizedText;
   kind: PersonKind;
+  image?: PersonImage;
+  traces?: PersonTraces;
   url: string;
 }
 
@@ -57,6 +84,8 @@ export interface QuoteOriginal {
 export interface QuotePreview {
   id: number;
   original: QuoteOriginal;
+  /** Verbatim citation carried by the quote; omitted when the quotes domain has none. */
+  source?: string;
   url: string;
 }
 
@@ -77,6 +106,20 @@ export interface AggregationBlock<T> {
 }
 
 /**
+ * A studio-curated link to another registry person — teacher, student, kin,
+ * line. Directional as stored; `note` is a plain-English relation
+ * ("his shaykh", "his cousin"), omitted when blank.
+ */
+export interface RelatedPerson {
+  slug: string;
+  name: LocalizedText;
+  honorific?: LocalizedText;
+  kind: PersonKind;
+  note?: string;
+  url: string;
+}
+
+/**
  * `GET /people/{slug}` — the full person: biography plus what the ecosystem
  * knows about them. Aggregation blocks are omitted when the ecosystem has nothing.
  */
@@ -86,13 +129,20 @@ export interface PersonDetail {
   url: string;
   name: LocalizedText;
   honorific?: LocalizedText;
+  /** The honoured byname — the spiritual station, never a military rank. */
+  epithet?: LocalizedText;
   kind: PersonKind;
+  /** Where the person is known by, e.g. "Bisṭām, Khurāsān". Detail only. */
+  place?: LocalizedText;
+  image?: PersonImage;
   birth?: YearPair;
   death?: YearPair;
   biography?: ProseMap;
   events?: AggregationBlock<EventPreview>;
   quotes?: AggregationBlock<QuotePreview>;
   stories?: AggregationBlock<StoryRef>;
+  /** Studio-curated links to others of the person's circle; omitted when empty. */
+  related?: RelatedPerson[];
 }
 
 /** `GET /people/{slug}/events` — the person's full event list. */

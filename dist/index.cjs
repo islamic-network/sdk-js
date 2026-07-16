@@ -1512,6 +1512,10 @@ var _PeopleClient = class _PeopleClient {
   personQuotes(request) {
     return this.http.getJson(request.path(), request.toQuery());
   }
+  /** `GET /assets/{id}` — the person's imagery as binary image data. */
+  asset(request) {
+    return this.http.getBinary(request.path());
+  }
   /** `GET /search?q=` — diacritic-folded search across names, honorifics and biographies. */
   search(request) {
     return this.http.getJson(request.path(), request.toQuery());
@@ -2981,6 +2985,7 @@ var types_exports6 = {};
 // src/people/requests/index.ts
 var requests_exports6 = {};
 __export(requests_exports6, {
+  AssetRequest: () => AssetRequest,
   PaginationOptions: () => PaginationOptions2,
   PeopleRequest: () => PeopleRequest2,
   PersonEventsRequest: () => PersonEventsRequest2,
@@ -2988,6 +2993,17 @@ __export(requests_exports6, {
   PersonRequest: () => PersonRequest,
   SearchRequest: () => SearchRequest4
 });
+
+// src/people/requests/AssetRequest.ts
+var AssetRequest = class {
+  /** @param id The immutable Directus asset id (uuid). */
+  constructor(id) {
+    this.id = id;
+  }
+  path() {
+    return `/assets/${encodeURIComponent(this.id)}`;
+  }
+};
 
 // src/people/requests/PeopleRequest.ts
 var PeopleRequest2 = class {
@@ -3378,7 +3394,7 @@ var types_exports9 = {};
 // src/stories/requests/index.ts
 var requests_exports9 = {};
 __export(requests_exports9, {
-  AssetRequest: () => AssetRequest,
+  AssetRequest: () => AssetRequest2,
   PaginationOptions: () => PaginationOptions2,
   SearchRequest: () => SearchRequest7,
   StoriesRequest: () => StoriesRequest,
@@ -3387,7 +3403,7 @@ __export(requests_exports9, {
 });
 
 // src/stories/requests/AssetRequest.ts
-var AssetRequest = class {
+var AssetRequest2 = class {
   /** @param id The immutable Directus asset id (uuid). */
   constructor(id) {
     this.id = id;
