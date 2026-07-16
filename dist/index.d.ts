@@ -2322,7 +2322,7 @@ declare class EventsClient {
  * The kind of person. The contract enum is additive — more values may be
  * introduced — so unknown strings remain assignable.
  */
-type PersonKind = "prophet" | "wali" | "family-of-the-prophet" | "companion" | "scholar" | "ruler" | "other" | (string & {});
+type PersonKind = "prophet" | "wali" | "shaykh" | "family-of-the-prophet" | "companion" | "scholar" | "ruler" | "other" | (string & {});
 /**
  * A `{ hijri, gregorian }` year pair (birth/death). Either calendar may be
  * omitted (pre-Hijra births have only `gregorian`; unknown years are absent).

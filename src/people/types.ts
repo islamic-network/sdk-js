@@ -7,6 +7,7 @@ import type { Envelope, ListEnvelope, LocalizedText, Meta, ProseMap, SearchEnvel
 export type PersonKind =
   | "prophet"
   | "wali"
+  | "shaykh"
   | "family-of-the-prophet"
   | "companion"
   | "scholar"
