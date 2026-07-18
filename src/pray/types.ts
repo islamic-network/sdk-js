@@ -88,14 +88,22 @@ export interface DayRecitation {
   source?: string;
 }
 
-/** `GET /calendar/{month}/{day}` — the full day record. */
+/**
+ * `GET /calendar/{month}/{day}` — the full day. Every valid Hijri date
+ * resolves: a date with no authored day record serves the unnamed variant,
+ * where `id`/`slug`/`name` and the editorial prose are absent, the
+ * date-matched events are present, and the devotional lists are empty.
+ */
 export interface DayDetail {
-  id: string;
-  slug: string;
+  /** Authored day records only. */
+  id?: string;
+  /** Authored day records only. */
+  slug?: string;
   url: string;
   number: number;
   month: MonthSummary;
-  name: LocalizedText;
+  /** Authored day records only. */
+  name?: LocalizedText;
   description?: ProseMap;
   events?: DayEvent[];
   what_to_do?: ProseMap;
