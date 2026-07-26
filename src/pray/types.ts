@@ -215,6 +215,8 @@ export interface RecitationDetail {
   name: LocalizedText;
   formula: string;
   translations?: LocalizedText;
+  /** Optional background/context, present only when authored in the CMS. */
+  description?: ProseMap;
   source?: string;
   days?: RecitationDayRef[];
 }
