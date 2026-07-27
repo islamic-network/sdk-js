@@ -2617,6 +2617,17 @@ interface MonthDetail {
     description?: ProseMap;
     days: MonthDayRef[];
     salaats: MonthSalaat[];
+    salawaats: MonthRecitation[];
+    adhkaars: MonthRecitation[];
+    duas: MonthRecitation[];
+}
+/** A recitation recommended in a month (derived from the recitation→month link). */
+interface MonthRecitation {
+    id: string;
+    slug: string;
+    name: LocalizedText;
+    note?: string;
+    url: string;
 }
 /** A day summary as returned by `/days`. */
 interface DaySummary {
@@ -2770,7 +2781,14 @@ interface RecitationDetail {
     /** Optional background/context, present only when authored in the CMS. */
     description?: ProseMap;
     source?: string;
+    /** Months this recitation is linked to (same shape as a salaat's months). */
+    months: RecitationMonth[];
     days?: RecitationDayRef[];
+}
+/** A month link on a recitation detail, with the junction note. */
+interface RecitationMonth extends MonthRef {
+    note?: string;
+    url: string;
 }
 /** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
 interface PraySearchResult {
@@ -2807,6 +2825,7 @@ type types$3_Highlights = Highlights;
 type types$3_HijriDate = HijriDate;
 type types$3_MonthDayRef = MonthDayRef;
 type types$3_MonthDetail = MonthDetail;
+type types$3_MonthRecitation = MonthRecitation;
 type types$3_MonthRef = MonthRef;
 type types$3_MonthResponse = MonthResponse;
 type types$3_MonthSalaat = MonthSalaat;
@@ -2817,6 +2836,7 @@ type types$3_PraySearchResult = PraySearchResult;
 type types$3_PrayerTime = PrayerTime;
 type types$3_RecitationDayRef = RecitationDayRef;
 type types$3_RecitationDetail = RecitationDetail;
+type types$3_RecitationMonth = RecitationMonth;
 type types$3_RecitationResponse = RecitationResponse;
 type types$3_RecitationSummary = RecitationSummary;
 type types$3_RecitationsResponse = RecitationsResponse;
@@ -2829,7 +2849,7 @@ type types$3_SalaatSummary = SalaatSummary;
 type types$3_SalaatsResponse = SalaatsResponse;
 type types$3_UpcomingDay = UpcomingDay;
 declare namespace types$3 {
-  export type { types$3_CalendarDate as CalendarDate, types$3_CalendarToday as CalendarToday, types$3_CalendarTodayResponse as CalendarTodayResponse, types$3_DayDetail as DayDetail, types$3_DayEvent as DayEvent, types$3_DayRecitation as DayRecitation, types$3_DayResponse as DayResponse, types$3_DaySalaat as DaySalaat, types$3_DaySummary as DaySummary, types$3_DaysResponse as DaysResponse, types$3_Highlights as Highlights, types$3_HijriDate as HijriDate, types$3_MonthDayRef as MonthDayRef, types$3_MonthDetail as MonthDetail, types$3_MonthRef as MonthRef, types$3_MonthResponse as MonthResponse, types$3_MonthSalaat as MonthSalaat, types$3_MonthSummary as MonthSummary, types$3_MonthsResponse as MonthsResponse, types$3_PraySearchResponse as PraySearchResponse, types$3_PraySearchResult as PraySearchResult, types$3_PrayerTime as PrayerTime, types$3_RecitationDayRef as RecitationDayRef, types$3_RecitationDetail as RecitationDetail, types$3_RecitationResponse as RecitationResponse, types$3_RecitationSummary as RecitationSummary, types$3_RecitationsResponse as RecitationsResponse, types$3_SalaatDay as SalaatDay, types$3_SalaatDayRef as SalaatDayRef, types$3_SalaatDetail as SalaatDetail, types$3_SalaatMonth as SalaatMonth, types$3_SalaatResponse as SalaatResponse, types$3_SalaatSummary as SalaatSummary, types$3_SalaatsResponse as SalaatsResponse, types$3_UpcomingDay as UpcomingDay };
+  export type { types$3_CalendarDate as CalendarDate, types$3_CalendarToday as CalendarToday, types$3_CalendarTodayResponse as CalendarTodayResponse, types$3_DayDetail as DayDetail, types$3_DayEvent as DayEvent, types$3_DayRecitation as DayRecitation, types$3_DayResponse as DayResponse, types$3_DaySalaat as DaySalaat, types$3_DaySummary as DaySummary, types$3_DaysResponse as DaysResponse, types$3_Highlights as Highlights, types$3_HijriDate as HijriDate, types$3_MonthDayRef as MonthDayRef, types$3_MonthDetail as MonthDetail, types$3_MonthRecitation as MonthRecitation, types$3_MonthRef as MonthRef, types$3_MonthResponse as MonthResponse, types$3_MonthSalaat as MonthSalaat, types$3_MonthSummary as MonthSummary, types$3_MonthsResponse as MonthsResponse, types$3_PraySearchResponse as PraySearchResponse, types$3_PraySearchResult as PraySearchResult, types$3_PrayerTime as PrayerTime, types$3_RecitationDayRef as RecitationDayRef, types$3_RecitationDetail as RecitationDetail, types$3_RecitationMonth as RecitationMonth, types$3_RecitationResponse as RecitationResponse, types$3_RecitationSummary as RecitationSummary, types$3_RecitationsResponse as RecitationsResponse, types$3_SalaatDay as SalaatDay, types$3_SalaatDayRef as SalaatDayRef, types$3_SalaatDetail as SalaatDetail, types$3_SalaatMonth as SalaatMonth, types$3_SalaatResponse as SalaatResponse, types$3_SalaatSummary as SalaatSummary, types$3_SalaatsResponse as SalaatsResponse, types$3_UpcomingDay as UpcomingDay };
 }
 
 declare class AdhkaarRequest {

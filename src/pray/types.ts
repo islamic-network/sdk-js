@@ -48,6 +48,18 @@ export interface MonthDetail {
   description?: ProseMap;
   days: MonthDayRef[];
   salaats: MonthSalaat[];
+  salawaats: MonthRecitation[];
+  adhkaars: MonthRecitation[];
+  duas: MonthRecitation[];
+}
+
+/** A recitation recommended in a month (derived from the recitation→month link). */
+export interface MonthRecitation {
+  id: string;
+  slug: string;
+  name: LocalizedText;
+  note?: string;
+  url: string;
 }
 
 /** A day summary as returned by `/days`. */
@@ -218,7 +230,15 @@ export interface RecitationDetail {
   /** Optional background/context, present only when authored in the CMS. */
   description?: ProseMap;
   source?: string;
+  /** Months this recitation is linked to (same shape as a salaat's months). */
+  months: RecitationMonth[];
   days?: RecitationDayRef[];
+}
+
+/** A month link on a recitation detail, with the junction note. */
+export interface RecitationMonth extends MonthRef {
+  note?: string;
+  url: string;
 }
 
 /** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
