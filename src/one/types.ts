@@ -25,6 +25,10 @@ export interface SaveTypesByApp {
   pray: "salaat" | "salawaat" | "adhkaar" | "dua" | "day";
   /** Refs are numeric quote ids, e.g. `1234`. */
   quotes: "quote";
+  /** Refs are person slugs, e.g. `hasan-al-basri`. */
+  people: "person";
+  /** Refs are story slugs, e.g. `one-thing-which-must-never-be-forgotten`. */
+  stories: "story";
 }
 
 export type OneApp = keyof SaveTypesByApp;

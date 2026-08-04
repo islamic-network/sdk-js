@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0
+
+### Added
+
+- OneClient registry: `people/person` (person slugs) and `stories/story`
+  (story slugs) save types, matching the one.api registry extension.
+
 ## 0.9.0
 
 Additive: the first authenticated client. No existing public symbols were

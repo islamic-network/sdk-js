@@ -356,7 +356,7 @@ if (story.data.image) {
 ### One (per-user saves & sync)
 
 `one.api.islamic.network` — authenticated per-user saves across the
-islamic.network apps (quran ayahs, pray items, quotes). Unlike the content
+islamic.network apps (quran ayahs, pray items, quotes, people, stories). Unlike the content
 clients, every call needs a Bearer token from the Islamic Network Keycloak
 (`id.mamluk.net`, realm `mamluk`): pass `token` as a raw access token or as
 a provider function, which is called before **every** request — back it with
