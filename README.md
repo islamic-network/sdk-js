@@ -12,6 +12,7 @@ Supported APIs:
 - People (the canonical person registry: biographies, aggregated events and quotes, search)
 - Quotes (quotes with translations, random quote, per-person quotes, search)
 - Stories (marifa.org stories, tags, artwork assets, search)
+- One (authenticated per-user saves & sync across the apps — requires a Keycloak Bearer token)
 
 ## Installation
 
@@ -351,6 +352,51 @@ if (story.data.image) {
   const blob = new Blob([image.body], { type: image.contentType });
 }
 ```
+
+### One (per-user saves & sync)
+
+`one.api.islamic.network` — authenticated per-user saves across the
+islamic.network apps (quran ayahs, pray items, quotes). Unlike the content
+clients, every call needs a Bearer token from the Islamic Network Keycloak
+(`id.mamluk.net`, realm `mamluk`): pass `token` as a raw access token or as
+a provider function, which is called before **every** request — back it with
+your OIDC library so a refreshed token is always sent.
+
+A save is a reference plus your metadata (`{ savedAt, note? }`) — never a
+copy of the content; render saves by fetching the refs from the content APIs.
+
+```ts
+import { OneClient, OneRequests } from "@islamicnetwork/sdk";
+
+const client = OneClient.create({
+  token: async () => auth.getAccessToken() // or a plain string
+});
+
+// Idempotent upsert — envelope code 201 on create, 200 on update
+const put = await client.save(
+  new OneRequests.PutSaveRequest("quran", "ayah", "2:255", {
+    savedAt: Date.now(),
+    note: "Āyat al-Kursī"
+  })
+);
+
+// Your saves, newest first (optionally filtered by type)
+const saves = await client.saves(new OneRequests.ListSavesRequest("quran"));
+
+// Sign-in sync: POST locally-held saves, adopt the returned list (server wins)
+const merged = await client.merge(
+  new OneRequests.MergeSavesRequest("quran", [
+    { type: "ayah", ref: "1:1", payload: { savedAt: Date.now() } }
+  ])
+);
+
+// Idempotent removal
+await client.unsave(new OneRequests.DeleteSaveRequest("quran", "ayah", "2:255"));
+```
+
+Errors follow the API contract: `401` no token sent, `400` expired/malformed
+token or invalid payload/ref, `503` saves store temporarily unreachable
+(retry with backoff) — all thrown as `ApiException`.
 
 ## Configuration
 

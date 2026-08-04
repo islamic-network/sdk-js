@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.9.0
+
+Additive: the first authenticated client. No existing public symbols were
+changed.
+
+### Added
+
+- **`OneClient`** for `one.api.islamic.network` — per-user saves/sync
+  across the islamic.network apps. Methods: `saves` (list, optional
+  `?type=` filter), `save` (idempotent PUT upsert; envelope `code` 201 on
+  create, 200 on update), `unsave` (idempotent DELETE) and `merge` (the
+  sign-in sync: POST locally-held saves, server wins, response is the
+  authoritative list). Request classes under `OneRequests`
+  (`ListSavesRequest`, `PutSaveRequest`, `DeleteSaveRequest`,
+  `MergeSavesRequest` — the last enforces the 200-item contract cap);
+  types under `OneTypes` with the app/type registry
+  (`quran/ayah`, `pray/{salaat,salawaat,adhkaar,dua,day}`,
+  `quotes/quote`) paired generically so an invalid app/type combination
+  is a compile error.
+- **Bearer auth plumbing**: `OneClientOptions.token` takes a raw access
+  token or a `TokenProvider` (sync or async) that is resolved before
+  every request — back it with an OIDC library to always send a fresh
+  token. Calls without a configured token throw before any request is
+  sent.
+- **`HttpClient.requestJson(method, path, query, headers, body)`** —
+  JSON requests beyond GET (bodies are JSON-encoded with
+  `Content-Type: application/json`). `getJson` now delegates to it.
+  Transport-failure retries are GET-only (a non-GET may already have
+  been applied); the single 429 retry still applies to all methods.
+
+### Tests
+
+- 8 unit tests (`one-client`) covering URLs/methods/bodies for all four
+  endpoints, per-request async token resolution, the no-token guard, the
+  401 envelope surfaced as `ApiException`, and the merge item cap.
+
 ## Unreleased
 
 Purely additive: five new clients for the ilm content APIs. No existing

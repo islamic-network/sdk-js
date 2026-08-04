@@ -65,7 +65,12 @@ var _HttpClient = class _HttpClient {
     }
   }
   async getJson(path, query = {}, headers = {}) {
-    const response = await this.sendWithRetry(path, query, headers);
+    return this.requestJson("GET", path, query, headers);
+  }
+  async requestJson(method, path, query = {}, headers = {}, body) {
+    const encodedBody = body === void 0 ? void 0 : JSON.stringify(body);
+    const requestHeaders = encodedBody === void 0 ? headers : { "Content-Type": "application/json", ...headers };
+    const response = await this.sendWithRetry(path, query, requestHeaders, method, encodedBody);
     if (!response.ok) {
       throw await ApiException.fromResponse(response);
     }
@@ -94,7 +99,7 @@ var _HttpClient = class _HttpClient {
     }
     return merged;
   }
-  async sendWithRetry(path, query, headers) {
+  async sendWithRetry(path, query, headers, method = "GET", body) {
     const url = buildUrl(this.baseUrl, path, this.mergeQuery(query));
     const mergedHeaders = this.mergeHeaders(headers);
     let attempt = 0;
@@ -108,9 +113,12 @@ var _HttpClient = class _HttpClient {
       }
       try {
         const requestInit = {
-          method: "GET",
+          method,
           headers: mergedHeaders
         };
+        if (body !== void 0) {
+          requestInit.body = body;
+        }
         if (controller) {
           requestInit.signal = controller.signal;
         }
@@ -127,7 +135,7 @@ var _HttpClient = class _HttpClient {
         if (timeoutId) {
           clearTimeout(timeoutId);
         }
-        if (attempt < _HttpClient.MAX_ATTEMPTS) {
+        if (method === "GET" && attempt < _HttpClient.MAX_ATTEMPTS) {
           await this.delay(1e3);
           continue;
         }
@@ -1425,6 +1433,65 @@ var _EventsClient = class _EventsClient {
 };
 _EventsClient.DEFAULT_BASE_URL = "https://events.api.islamic.network/v1";
 var EventsClient = _EventsClient;
+
+// src/one/one-client.ts
+var _OneClient = class _OneClient {
+  constructor(http, token) {
+    this.http = http;
+    this.token = token;
+  }
+  static create(options = {}) {
+    const http = new HttpClient({
+      baseUrl: options.baseUrl ?? _OneClient.DEFAULT_BASE_URL,
+      ...options.defaultHeaders ? { defaultHeaders: options.defaultHeaders } : {},
+      ...options.defaultQuery ? { defaultQuery: options.defaultQuery } : {},
+      ...options.timeoutMs !== void 0 ? { timeoutMs: options.timeoutMs } : {},
+      ...options.userAgent ? { userAgent: options.userAgent } : {},
+      ...options.fetch ? { fetch: options.fetch } : {}
+    });
+    return new _OneClient(http, options.token);
+  }
+  /** Async factory mirroring {@link OneClient.create}. */
+  static async createAsync(options = {}) {
+    return _OneClient.create(options);
+  }
+  /** `GET /{app}/saves[?type=]` — your saves for the app, newest first. */
+  async saves(request) {
+    return this.http.requestJson("GET", request.path(), request.toQuery(), await this.bearer());
+  }
+  /**
+   * `PUT /{app}/saves/{type}/{ref}` — idempotent upsert. The envelope's
+   * `code` is 201 when the save was created, 200 when its payload was
+   * replaced (`createdAt` preserved).
+   */
+  async save(request) {
+    return this.http.requestJson("PUT", request.path(), {}, await this.bearer(), request.body());
+  }
+  /** `DELETE /{app}/saves/{type}/{ref}` — idempotent; 200 either way. */
+  async unsave(request) {
+    return this.http.requestJson("DELETE", request.path(), {}, await this.bearer());
+  }
+  /**
+   * `POST /{app}/saves/merge` — the sign-in sync: send your locally-held
+   * saves (max 200, validated all-or-nothing); the server keeps what it
+   * already holds (server wins) and creates the rest. Replace your local
+   * store with the returned authoritative list.
+   */
+  async merge(request) {
+    return this.http.requestJson("POST", request.path(), {}, await this.bearer(), request.body());
+  }
+  async bearer() {
+    if (!this.token) {
+      throw new Error(
+        "OneClient requires a token \u2014 pass `token` (an access token or a provider) to create()."
+      );
+    }
+    const value = typeof this.token === "function" ? await this.token() : this.token;
+    return { Authorization: `Bearer ${value}` };
+  }
+};
+_OneClient.DEFAULT_BASE_URL = "https://one.api.islamic.network/v1";
+var OneClient = _OneClient;
 
 // src/people/people-client.ts
 var _PeopleClient = class _PeopleClient {
@@ -2932,9 +2999,108 @@ var SearchRequest3 = class {
 // src/events/types.ts
 var types_exports6 = {};
 
-// src/people/requests/index.ts
+// src/one/requests/index.ts
 var requests_exports6 = {};
 __export(requests_exports6, {
+  DeleteSaveRequest: () => DeleteSaveRequest,
+  ListSavesRequest: () => ListSavesRequest,
+  MergeSavesRequest: () => MergeSavesRequest,
+  PutSaveRequest: () => PutSaveRequest
+});
+
+// src/one/requests/DeleteSaveRequest.ts
+var DeleteSaveRequest = class {
+  /**
+   * @param app  The app the saved item belongs to.
+   * @param type The save type within that app.
+   * @param ref  The item's reference. Deletion is idempotent.
+   */
+  constructor(app, type, ref) {
+    this.app = app;
+    this.type = type;
+    this.ref = ref;
+  }
+  path() {
+    return `/${this.app}/saves/${this.type}/${this.ref}`;
+  }
+};
+
+// src/one/requests/ListSavesRequest.ts
+var ListSavesRequest = class {
+  /**
+   * @param app  The app whose saves to list.
+   * @param type Optional filter to a single save type of that app.
+   */
+  constructor(app, type) {
+    this.app = app;
+    this.type = type;
+  }
+  path() {
+    return `/${this.app}/saves`;
+  }
+  toQuery() {
+    return this.type ? { type: this.type } : {};
+  }
+};
+
+// src/one/requests/MergeSavesRequest.ts
+var _MergeSavesRequest = class _MergeSavesRequest {
+  /**
+   * @param app   The app whose saves are being merged.
+   * @param items The locally-held saves. Items the server already holds are
+   *              untouched (server wins); unknown items are created. Adopt
+   *              the response as the authoritative list.
+   */
+  constructor(app, items) {
+    this.app = app;
+    this.items = items;
+    if (items.length > _MergeSavesRequest.MAX_ITEMS) {
+      throw new RangeError(
+        `A merge accepts at most ${_MergeSavesRequest.MAX_ITEMS} items; got ${items.length}.`
+      );
+    }
+  }
+  path() {
+    return `/${this.app}/saves/merge`;
+  }
+  body() {
+    return this.items;
+  }
+};
+/** The API validates merges all-or-nothing and caps them at 200 items. */
+_MergeSavesRequest.MAX_ITEMS = 200;
+var MergeSavesRequest = _MergeSavesRequest;
+
+// src/one/requests/PutSaveRequest.ts
+var PutSaveRequest = class {
+  /**
+   * @param app     The app the saved item belongs to.
+   * @param type    The save type within that app.
+   * @param ref     The item's reference, e.g. `2:255` or `salat-al-tasbih`.
+   *                Refs are registry-constrained to URL-safe characters and
+   *                are sent verbatim.
+   * @param payload `{ savedAt, note? }` — replaces any existing payload.
+   */
+  constructor(app, type, ref, payload) {
+    this.app = app;
+    this.type = type;
+    this.ref = ref;
+    this.payload = payload;
+  }
+  path() {
+    return `/${this.app}/saves/${this.type}/${this.ref}`;
+  }
+  body() {
+    return this.payload;
+  }
+};
+
+// src/one/types.ts
+var types_exports7 = {};
+
+// src/people/requests/index.ts
+var requests_exports7 = {};
+__export(requests_exports7, {
   AssetRequest: () => AssetRequest,
   PaginationOptions: () => PaginationOptions2,
   PeopleRequest: () => PeopleRequest2,
@@ -3028,11 +3194,11 @@ var SearchRequest4 = class {
 };
 
 // src/people/types.ts
-var types_exports7 = {};
+var types_exports8 = {};
 
 // src/pray/requests/index.ts
-var requests_exports7 = {};
-__export(requests_exports7, {
+var requests_exports8 = {};
+__export(requests_exports8, {
   AdhkaarRequest: () => AdhkaarRequest,
   AdhkaarsRequest: () => AdhkaarsRequest,
   CalendarDayRequest: () => CalendarDayRequest2,
@@ -3231,11 +3397,11 @@ var SearchRequest5 = class {
 };
 
 // src/pray/types.ts
-var types_exports8 = {};
+var types_exports9 = {};
 
 // src/quotes/requests/index.ts
-var requests_exports8 = {};
-__export(requests_exports8, {
+var requests_exports9 = {};
+__export(requests_exports9, {
   PaginationOptions: () => PaginationOptions2,
   PersonQuotesRequest: () => PersonQuotesRequest2,
   QuoteFilterOptions: () => QuoteFilterOptions,
@@ -3339,11 +3505,11 @@ var SearchRequest6 = class {
 };
 
 // src/quotes/types.ts
-var types_exports9 = {};
+var types_exports10 = {};
 
 // src/stories/requests/index.ts
-var requests_exports9 = {};
-__export(requests_exports9, {
+var requests_exports10 = {};
+__export(requests_exports10, {
   AssetRequest: () => AssetRequest2,
   PaginationOptions: () => PaginationOptions2,
   SearchRequest: () => SearchRequest7,
@@ -3428,7 +3594,7 @@ var TagsRequest = class {
 };
 
 // src/stories/types.ts
-var types_exports10 = {};
+var types_exports11 = {};
 export {
   AlAdhanClient,
   enums_exports as AlAdhanEnums,
@@ -3446,20 +3612,23 @@ export {
   requests_exports5 as EventsRequests,
   types_exports6 as EventsTypes,
   types_exports5 as IlmTypes,
+  OneClient,
+  requests_exports6 as OneRequests,
+  types_exports7 as OneTypes,
   PeopleClient,
-  requests_exports6 as PeopleRequests,
-  types_exports7 as PeopleTypes,
+  requests_exports7 as PeopleRequests,
+  types_exports8 as PeopleTypes,
   PrayClient,
-  requests_exports7 as PrayRequests,
-  types_exports8 as PrayTypes,
+  requests_exports8 as PrayRequests,
+  types_exports9 as PrayTypes,
   QuotesClient,
-  requests_exports8 as QuotesRequests,
-  types_exports9 as QuotesTypes,
+  requests_exports9 as QuotesRequests,
+  types_exports10 as QuotesTypes,
   SermonsClient,
   requests_exports4 as SermonsRequests,
   types_exports4 as SermonsTypes,
   StoriesClient,
-  requests_exports9 as StoriesRequests,
-  types_exports10 as StoriesTypes
+  requests_exports10 as StoriesRequests,
+  types_exports11 as StoriesTypes
 };
 //# sourceMappingURL=index.js.map

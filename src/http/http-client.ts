@@ -36,7 +36,21 @@ export class HttpClient {
   }
 
   async getJson<T>(path: string, query: QueryParams = {}, headers: Record<string, string> = {}): Promise<T> {
-    const response = await this.sendWithRetry(path, query, headers);
+    return this.requestJson<T>("GET", path, query, headers);
+  }
+
+  async requestJson<T>(
+    method: string,
+    path: string,
+    query: QueryParams = {},
+    headers: Record<string, string> = {},
+    body?: unknown
+  ): Promise<T> {
+    const encodedBody = body === undefined ? undefined : JSON.stringify(body);
+    const requestHeaders =
+      encodedBody === undefined ? headers : { "Content-Type": "application/json", ...headers };
+
+    const response = await this.sendWithRetry(path, query, requestHeaders, method, encodedBody);
 
     if (!response.ok) {
       throw await ApiException.fromResponse(response);
@@ -78,7 +92,9 @@ export class HttpClient {
   private async sendWithRetry(
     path: string,
     query: QueryParams,
-    headers: Record<string, string>
+    headers: Record<string, string>,
+    method: string = "GET",
+    body?: string
   ): Promise<Response> {
     const url = buildUrl(this.baseUrl, path, this.mergeQuery(query));
     const mergedHeaders = this.mergeHeaders(headers);
@@ -96,9 +112,13 @@ export class HttpClient {
 
       try {
         const requestInit: RequestInit = {
-          method: "GET",
+          method,
           headers: mergedHeaders
         };
+
+        if (body !== undefined) {
+          requestInit.body = body;
+        }
 
         if (controller) {
           requestInit.signal = controller.signal;
@@ -121,7 +141,9 @@ export class HttpClient {
           clearTimeout(timeoutId);
         }
 
-        if (attempt < HttpClient.MAX_ATTEMPTS) {
+        // Only GETs are retried after a transport failure — a non-GET may
+        // already have been applied by the time the connection dropped.
+        if (method === "GET" && attempt < HttpClient.MAX_ATTEMPTS) {
           await this.delay(1000);
           continue;
         }

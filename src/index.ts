@@ -2,6 +2,7 @@ export { AlAdhanClient } from "./aladhan/aladhan-client";
 export { AlQuranClient } from "./alquran/alquran-client";
 export { BoycottIsraeliClient } from "./boycott-israeli/boycott-israeli-client";
 export { EventsClient } from "./events/events-client";
+export { OneClient } from "./one/one-client";
 export { PeopleClient } from "./people/people-client";
 export { PrayClient } from "./pray/pray-client";
 export { QuotesClient } from "./quotes/quotes-client";
@@ -30,6 +31,10 @@ export * as IlmTypes from "./ilm/types";
 
 export * as EventsRequests from "./events/requests";
 export * as EventsTypes from "./events/types";
+
+export * as OneRequests from "./one/requests";
+export * as OneTypes from "./one/types";
+export type { OneClientOptions, TokenProvider } from "./one/one-client";
 
 export * as PeopleRequests from "./people/requests";
 export * as PeopleTypes from "./people/types";
