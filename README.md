@@ -429,3 +429,13 @@ npm test
 ```
 
 Integration tests call the live APIs. When a 429 or timeout occurs, the client retries once after 1 second.
+
+---
+
+<p>
+  <a href="https://islamic.network"><img src="assets/islamic-network.svg" alt="Islamic Network" height="40"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://bahriya.cloud/product/containers"><img src="assets/bahriya.svg" alt="Bahriya" height="40"></a>
+</p>
+
+An [Islamic Network](https://islamic.network) project, hosted on [Bahriya's Distributed Container Platform](https://bahriya.cloud/product/containers).
