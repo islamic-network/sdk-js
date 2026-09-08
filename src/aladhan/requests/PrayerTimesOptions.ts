@@ -2,6 +2,7 @@ import type { QueryParams } from "../../http/types";
 import {
   CalendarMethod,
   ContentEncoding,
+  GeocodingProvider,
   LatitudeAdjustmentMethod,
   PrayerCalculationMethod,
   PrayerMidnightMode,
@@ -22,7 +23,15 @@ export class PrayerTimesOptions {
   readonly adjustment?: number | null;
   readonly iso8601?: boolean | null;
   readonly annual?: boolean | null;
-  readonly x7xApiKey?: string | null;
+  /**
+   * Supply with `geocodingKey` to geocode addresses against your own provider
+   * account. Doing so bills the lookup to you rather than to AlAdhan, and
+   * returns the real co-ordinates in the response meta instead of masked
+   * placeholders. Both must be given together or neither is sent.
+   */
+  readonly geocodingProvider?: GeocodingProvider | null;
+  /** Your API key for `geocodingProvider`. */
+  readonly geocodingKey?: string | null;
   readonly acceptEncoding?: ContentEncoding | null;
 
   constructor(params: {
@@ -37,7 +46,8 @@ export class PrayerTimesOptions {
     adjustment?: number | null;
     iso8601?: boolean | null;
     annual?: boolean | null;
-    x7xApiKey?: string | null;
+    geocodingProvider?: GeocodingProvider | null;
+    geocodingKey?: string | null;
     acceptEncoding?: ContentEncoding | null;
   } = {}) {
     this.method = params.method ?? null;
@@ -51,7 +61,8 @@ export class PrayerTimesOptions {
     this.adjustment = params.adjustment ?? null;
     this.iso8601 = params.iso8601 ?? null;
     this.annual = params.annual ?? null;
-    this.x7xApiKey = params.x7xApiKey ?? null;
+    this.geocodingProvider = params.geocodingProvider ?? null;
+    this.geocodingKey = params.geocodingKey ?? null;
     this.acceptEncoding = params.acceptEncoding ?? null;
   }
 
@@ -91,8 +102,11 @@ export class PrayerTimesOptions {
     if (this.annual !== null && this.annual !== undefined) {
       query.annual = this.annual;
     }
-    if (this.x7xApiKey) {
-      query.x7xapikey = this.x7xApiKey;
+    // Both or neither. The API rejects a provider without a key, and sending one
+    // alone would only earn the caller a 400.
+    if (this.geocodingProvider && this.geocodingKey) {
+      query.geocodingProvider = this.geocodingProvider;
+      query.geocodingKey = this.geocodingKey;
     }
 
     return query;

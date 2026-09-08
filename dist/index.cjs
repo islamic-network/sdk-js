@@ -1803,6 +1803,7 @@ var enums_exports = {};
 __export(enums_exports, {
   CalendarMethod: () => CalendarMethod,
   ContentEncoding: () => ContentEncoding,
+  GeocodingProvider: () => GeocodingProvider,
   LatitudeAdjustmentMethod: () => LatitudeAdjustmentMethod,
   PrayerCalculationMethod: () => PrayerCalculationMethod,
   PrayerMidnightMode: () => PrayerMidnightMode,
@@ -1871,6 +1872,11 @@ var ContentEncoding = /* @__PURE__ */ ((ContentEncoding3) => {
   ContentEncoding3["ZSTD"] = "zstd";
   return ContentEncoding3;
 })(ContentEncoding || {});
+var GeocodingProvider = /* @__PURE__ */ ((GeocodingProvider2) => {
+  GeocodingProvider2["HERE"] = "here";
+  GeocodingProvider2["GOOGLE"] = "google";
+  return GeocodingProvider2;
+})(GeocodingProvider || {});
 
 // src/aladhan/requests/index.ts
 var requests_exports2 = {};
@@ -1967,7 +1973,8 @@ var PrayerTimesOptions = class {
     this.adjustment = params.adjustment ?? null;
     this.iso8601 = params.iso8601 ?? null;
     this.annual = params.annual ?? null;
-    this.x7xApiKey = params.x7xApiKey ?? null;
+    this.geocodingProvider = params.geocodingProvider ?? null;
+    this.geocodingKey = params.geocodingKey ?? null;
     this.acceptEncoding = params.acceptEncoding ?? null;
   }
   toQuery() {
@@ -2005,8 +2012,9 @@ var PrayerTimesOptions = class {
     if (this.annual !== null && this.annual !== void 0) {
       query.annual = this.annual;
     }
-    if (this.x7xApiKey) {
-      query.x7xapikey = this.x7xApiKey;
+    if (this.geocodingProvider && this.geocodingKey) {
+      query.geocodingProvider = this.geocodingProvider;
+      query.geocodingKey = this.geocodingKey;
     }
     return query;
   }

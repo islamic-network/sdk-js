@@ -59,3 +59,8 @@ export enum ContentEncoding {
   GZIP = "gzip",
   ZSTD = "zstd"
 }
+
+export enum GeocodingProvider {
+  HERE = "here",
+  GOOGLE = "google"
+}

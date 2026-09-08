@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.11.0
+
+Breaking: the retired 7x geocoding parameter is replaced.
+
+### Removed
+
+- **`PrayerTimesOptions.x7xApiKey`** and the `x7xapikey` query parameter. The
+  7x platform has been decommissioned and the API no longer reads it.
+
+### Added
+
+- **`PrayerTimesOptions.geocodingProvider`** and **`geocodingKey`**, plus the
+  `AlAdhanEnums.GeocodingProvider` enum (`here`, `google`). Supply both to have
+  address lookups geocoded against your own provider account: the request is
+  billed to you rather than to AlAdhan, and the response returns real
+  co-ordinates in `meta` instead of masked placeholders. The SDK sends neither
+  unless both are set, since the API rejects a provider without a key.
+
+### Migration
+
+```ts
+// before
+new PrayerTimesOptions({ x7xApiKey: "..." })
+
+// after
+new PrayerTimesOptions({
+  geocodingProvider: AlAdhanEnums.GeocodingProvider.HERE,
+  geocodingKey: "..."
+})
+```
+
+
 ## 0.10.0
 
 ### Added

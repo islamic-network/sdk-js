@@ -398,6 +398,26 @@ Errors follow the API contract: `401` no token sent, `400` expired/malformed
 token or invalid payload/ref, `503` saves store temporarily unreachable
 (retry with backoff) — all thrown as `ApiException`.
 
+### Using your own geocoding credentials
+
+Endpoints that resolve an address (`...ByAddress` and `...ByCity`) geocode it on
+AlAdhan's account, and mask the resulting co-ordinates in the response meta. Pass
+your own provider credentials to have the lookup billed to you instead and get the
+real co-ordinates back:
+
+```ts
+import { AlAdhanEnums, AlAdhanRequests } from "@islamic-network/sdk";
+
+const options = new AlAdhanRequests.PrayerTimesOptions({
+  geocodingProvider: AlAdhanEnums.GeocodingProvider.HERE,
+  geocodingKey: "your-here-api-key"
+});
+```
+
+Both values are required together; the SDK sends neither unless both are set. Note
+that AlAdhan only spends your key on addresses it has never resolved before, so a
+well-known address costs you nothing.
+
 ## Configuration
 
 Both clients accept the same options:

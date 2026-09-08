@@ -390,9 +390,15 @@ declare enum ContentEncoding$1 {
     GZIP = "gzip",
     ZSTD = "zstd"
 }
+declare enum GeocodingProvider {
+    HERE = "here",
+    GOOGLE = "google"
+}
 
 type enums$1_CalendarMethod = CalendarMethod;
 declare const enums$1_CalendarMethod: typeof CalendarMethod;
+type enums$1_GeocodingProvider = GeocodingProvider;
+declare const enums$1_GeocodingProvider: typeof GeocodingProvider;
 type enums$1_LatitudeAdjustmentMethod = LatitudeAdjustmentMethod;
 declare const enums$1_LatitudeAdjustmentMethod: typeof LatitudeAdjustmentMethod;
 type enums$1_PrayerCalculationMethod = PrayerCalculationMethod;
@@ -404,7 +410,7 @@ declare const enums$1_PrayerSchool: typeof PrayerSchool;
 type enums$1_PrayerShafaq = PrayerShafaq;
 declare const enums$1_PrayerShafaq: typeof PrayerShafaq;
 declare namespace enums$1 {
-  export { enums$1_CalendarMethod as CalendarMethod, ContentEncoding$1 as ContentEncoding, enums$1_LatitudeAdjustmentMethod as LatitudeAdjustmentMethod, enums$1_PrayerCalculationMethod as PrayerCalculationMethod, enums$1_PrayerMidnightMode as PrayerMidnightMode, enums$1_PrayerSchool as PrayerSchool, enums$1_PrayerShafaq as PrayerShafaq };
+  export { enums$1_CalendarMethod as CalendarMethod, ContentEncoding$1 as ContentEncoding, enums$1_GeocodingProvider as GeocodingProvider, enums$1_LatitudeAdjustmentMethod as LatitudeAdjustmentMethod, enums$1_PrayerCalculationMethod as PrayerCalculationMethod, enums$1_PrayerMidnightMode as PrayerMidnightMode, enums$1_PrayerSchool as PrayerSchool, enums$1_PrayerShafaq as PrayerShafaq };
 }
 
 declare class AsmaAlHusnaAllRequest {
@@ -458,7 +464,15 @@ declare class PrayerTimesOptions {
     readonly adjustment?: number | null;
     readonly iso8601?: boolean | null;
     readonly annual?: boolean | null;
-    readonly x7xApiKey?: string | null;
+    /**
+     * Supply with `geocodingKey` to geocode addresses against your own provider
+     * account. Doing so bills the lookup to you rather than to AlAdhan, and
+     * returns the real co-ordinates in the response meta instead of masked
+     * placeholders. Both must be given together or neither is sent.
+     */
+    readonly geocodingProvider?: GeocodingProvider | null;
+    /** Your API key for `geocodingProvider`. */
+    readonly geocodingKey?: string | null;
     readonly acceptEncoding?: ContentEncoding$1 | null;
     constructor(params?: {
         method?: PrayerCalculationMethod | null;
@@ -472,7 +486,8 @@ declare class PrayerTimesOptions {
         adjustment?: number | null;
         iso8601?: boolean | null;
         annual?: boolean | null;
-        x7xApiKey?: string | null;
+        geocodingProvider?: GeocodingProvider | null;
+        geocodingKey?: string | null;
         acceptEncoding?: ContentEncoding$1 | null;
     });
     toQuery(): QueryParams;
