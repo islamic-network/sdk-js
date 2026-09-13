@@ -29,7 +29,7 @@ yarn add @islamicnetwork/sdk
 ### AlAdhan
 
 ```ts
-import { AlAdhanClient, AlAdhanRequests } from "@islamic-network/sdk";
+import { AlAdhanClient, AlAdhanRequests } from "@islamicnetwork/sdk";
 
 const client = AlAdhanClient.create();
 
@@ -46,7 +46,7 @@ console.log(response.data.timings.Fajr);
 ```
 
 ```ts
-import { AlAdhanClient, AlAdhanRequests } from "@islamic-network/sdk";
+import { AlAdhanClient, AlAdhanRequests } from "@islamicnetwork/sdk";
 
 const client = AlAdhanClient.create();
 
@@ -58,7 +58,7 @@ console.log(qibla.data.direction);
 ```
 
 ```ts
-import { AlAdhanClient, AlAdhanRequests } from "@islamic-network/sdk";
+import { AlAdhanClient, AlAdhanRequests } from "@islamicnetwork/sdk";
 
 const client = AlAdhanClient.create();
 
@@ -72,7 +72,7 @@ console.log(asma.data[0]?.en.meaning);
 ### Qibla Compass (Binary)
 
 ```ts
-import { AlAdhanClient, AlAdhanRequests } from "@islamic-network/sdk";
+import { AlAdhanClient, AlAdhanRequests } from "@islamicnetwork/sdk";
 
 const client = AlAdhanClient.create();
 const image = await client
@@ -193,7 +193,7 @@ try {
 ### Boycott Israeli
 
 ```ts
-import { BoycottIsraeliClient, BoycottIsraeliRequests } from "@islamic-network/sdk";
+import { BoycottIsraeliClient, BoycottIsraeliRequests } from "@islamicnetwork/sdk";
 
 const client = BoycottIsraeliClient.create();
 
@@ -217,7 +217,7 @@ console.log(companies.data[0]?.name);
 ### Sermons
 
 ```ts
-import { SermonsClient, SermonsRequests } from "@islamic-network/sdk";
+import { SermonsClient, SermonsRequests } from "@islamicnetwork/sdk";
 
 const client = SermonsClient.create();
 
@@ -406,7 +406,7 @@ your own provider credentials to have the lookup billed to you instead and get t
 real co-ordinates back:
 
 ```ts
-import { AlAdhanEnums, AlAdhanRequests } from "@islamic-network/sdk";
+import { AlAdhanEnums, AlAdhanRequests } from "@islamicnetwork/sdk";
 
 const options = new AlAdhanRequests.PrayerTimesOptions({
   geocodingProvider: AlAdhanEnums.GeocodingProvider.HERE,
@@ -423,7 +423,7 @@ well-known address costs you nothing.
 Both clients accept the same options:
 
 ```ts
-import { AlAdhanClient } from "@islamic-network/sdk";
+import { AlAdhanClient } from "@islamicnetwork/sdk";
 
 const client = AlAdhanClient.create({
   baseUrl: "https://api.aladhan.com/v1",
