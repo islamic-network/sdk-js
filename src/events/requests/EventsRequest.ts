@@ -4,7 +4,8 @@ import { PaginationOptions } from "../../ilm/requests/pagination-options";
 export class EventsRequest {
   readonly options: PaginationOptions;
 
-  constructor(options: PaginationOptions = new PaginationOptions()) {
+  /** @param category Optional `?category=` filter, e.g. `"birth"`. */
+  constructor(options: PaginationOptions = new PaginationOptions(), readonly category: string | null = null) {
     this.options = options;
   }
 
@@ -13,6 +14,12 @@ export class EventsRequest {
   }
 
   toQuery(): QueryParams {
-    return this.options.toQuery();
+    const query: QueryParams = {};
+
+    if (this.category) {
+      query.category = this.category;
+    }
+
+    return { ...query, ...this.options.toQuery() };
   }
 }

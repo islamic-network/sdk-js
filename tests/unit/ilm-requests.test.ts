@@ -91,6 +91,12 @@ describe("events requests", () => {
     );
   });
 
+  it("adds the optional category filter", () => {
+    expect(new EventsRequests.EventsRequest().toQuery()).toEqual({});
+    const births = new EventsRequests.EventsRequest(new EventsRequests.PaginationOptions({ page: 2 }), "birth");
+    expect(births.toQuery()).toEqual({ category: "birth", page: 2 });
+  });
+
   it("builds calendar paths", () => {
     expect(new EventsRequests.CalendarMonthRequest(1).path()).toBe("/calendar/1");
     expect(new EventsRequests.CalendarDayRequest(1, 10).path()).toBe("/calendar/1/10");

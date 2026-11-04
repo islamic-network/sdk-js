@@ -2951,14 +2951,20 @@ var EventRequest = class {
 
 // src/events/requests/EventsRequest.ts
 var EventsRequest = class {
-  constructor(options = new PaginationOptions2()) {
+  /** @param category Optional `?category=` filter, e.g. `"birth"`. */
+  constructor(options = new PaginationOptions2(), category = null) {
+    this.category = category;
     this.options = options;
   }
   path() {
     return "/events";
   }
   toQuery() {
-    return this.options.toQuery();
+    const query = {};
+    if (this.category) {
+      query.category = this.category;
+    }
+    return { ...query, ...this.options.toQuery() };
   }
 };
 

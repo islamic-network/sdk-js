@@ -1,5 +1,17 @@
 import type { Envelope, ListEnvelope, LocalizedText, Meta, ProseMap, SearchEnvelope } from "../ilm/types";
 
+/**
+ * What kind of occasion an event is. Optional on every event (absent until
+ * categorised). The contract enum is additive — more values may be
+ * introduced — so unknown strings remain assignable.
+ */
+export type EventCategory =
+  | "observance"
+  | "birth"
+  | "passing"
+  | "historical"
+  | (string & {});
+
 /** The Hijri anniversary an event is observed on — the calendar key. */
 export interface EventDate {
   month: number;
@@ -32,6 +44,7 @@ export interface EventLinks {
 export interface EventSummary {
   slug: string;
   title: LocalizedText;
+  category?: EventCategory;
   date: EventDate;
   year?: EventYear;
   url: string;
@@ -43,6 +56,7 @@ export interface EventDetail {
   slug: string;
   url: string;
   title: LocalizedText;
+  category?: EventCategory;
   date: EventDate;
   year?: EventYear;
   description?: ProseMap;
@@ -55,6 +69,7 @@ export interface EventDetail {
 export interface CalendarEvent {
   slug: string;
   title: LocalizedText;
+  category?: EventCategory;
   year?: EventYear;
   people?: EventPerson[];
   url: string;
@@ -141,6 +156,7 @@ export interface EventsSearchResult {
   id: string;
   slug: string;
   title: LocalizedText;
+  category?: EventCategory;
   date: EventDate;
   year?: EventYear;
   url: string;

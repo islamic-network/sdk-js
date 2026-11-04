@@ -2065,6 +2065,12 @@ declare namespace types$7 {
   export type { types$7_Envelope as Envelope, types$7_ListEnvelope as ListEnvelope, types$7_LocalizedText as LocalizedText, types$7_Meta as Meta, types$7_Prose as Prose, types$7_ProseMap as ProseMap, types$7_SearchData as SearchData, types$7_SearchEnvelope as SearchEnvelope };
 }
 
+/**
+ * What kind of occasion an event is. Optional on every event (absent until
+ * categorised). The contract enum is additive — more values may be
+ * introduced — so unknown strings remain assignable.
+ */
+type EventCategory = "observance" | "birth" | "passing" | "historical" | (string & {});
 /** The Hijri anniversary an event is observed on — the calendar key. */
 interface EventDate$1 {
     month: number;
@@ -2093,6 +2099,7 @@ interface EventLinks {
 interface EventSummary {
     slug: string;
     title: LocalizedText;
+    category?: EventCategory;
     date: EventDate$1;
     year?: EventYear;
     url: string;
@@ -2103,6 +2110,7 @@ interface EventDetail {
     slug: string;
     url: string;
     title: LocalizedText;
+    category?: EventCategory;
     date: EventDate$1;
     year?: EventYear;
     description?: ProseMap;
@@ -2114,6 +2122,7 @@ interface EventDetail {
 interface CalendarEvent {
     slug: string;
     title: LocalizedText;
+    category?: EventCategory;
     year?: EventYear;
     people?: EventPerson[];
     url: string;
@@ -2188,6 +2197,7 @@ interface EventsSearchResult {
     id: string;
     slug: string;
     title: LocalizedText;
+    category?: EventCategory;
     date: EventDate$1;
     year?: EventYear;
     url: string;
@@ -2206,6 +2216,7 @@ type types$6_CalendarEvent = CalendarEvent;
 type types$6_CalendarMonth = CalendarMonth;
 type types$6_CalendarMonthEvent = CalendarMonthEvent;
 type types$6_CalendarMonthResponse = CalendarMonthResponse;
+type types$6_EventCategory = EventCategory;
 type types$6_EventDetail = EventDetail;
 type types$6_EventLinks = EventLinks;
 type types$6_EventPerson = EventPerson;
@@ -2219,7 +2230,7 @@ type types$6_EventsSearchResponse = EventsSearchResponse;
 type types$6_EventsSearchResult = EventsSearchResult;
 type types$6_PersonRef = PersonRef;
 declare namespace types$6 {
-  export type { CalendarDate$1 as CalendarDate, types$6_CalendarDay as CalendarDay, types$6_CalendarDayResponse as CalendarDayResponse, types$6_CalendarEvent as CalendarEvent, types$6_CalendarMonth as CalendarMonth, types$6_CalendarMonthEvent as CalendarMonthEvent, types$6_CalendarMonthResponse as CalendarMonthResponse, CalendarToday$1 as CalendarToday, CalendarTodayResponse$1 as CalendarTodayResponse, EventDate$1 as EventDate, types$6_EventDetail as EventDetail, types$6_EventLinks as EventLinks, types$6_EventPerson as EventPerson, types$6_EventResponse as EventResponse, types$6_EventSummary as EventSummary, types$6_EventYear as EventYear, types$6_EventsPeopleResponse as EventsPeopleResponse, types$6_EventsPersonSummary as EventsPersonSummary, types$6_EventsResponse as EventsResponse, types$6_EventsSearchResponse as EventsSearchResponse, types$6_EventsSearchResult as EventsSearchResult, HijriDate$1 as HijriDate, MonthRef$1 as MonthRef, PersonEventsData$1 as PersonEventsData, PersonEventsResponse$1 as PersonEventsResponse, types$6_PersonRef as PersonRef };
+  export type { CalendarDate$1 as CalendarDate, types$6_CalendarDay as CalendarDay, types$6_CalendarDayResponse as CalendarDayResponse, types$6_CalendarEvent as CalendarEvent, types$6_CalendarMonth as CalendarMonth, types$6_CalendarMonthEvent as CalendarMonthEvent, types$6_CalendarMonthResponse as CalendarMonthResponse, CalendarToday$1 as CalendarToday, CalendarTodayResponse$1 as CalendarTodayResponse, types$6_EventCategory as EventCategory, EventDate$1 as EventDate, types$6_EventDetail as EventDetail, types$6_EventLinks as EventLinks, types$6_EventPerson as EventPerson, types$6_EventResponse as EventResponse, types$6_EventSummary as EventSummary, types$6_EventYear as EventYear, types$6_EventsPeopleResponse as EventsPeopleResponse, types$6_EventsPersonSummary as EventsPersonSummary, types$6_EventsResponse as EventsResponse, types$6_EventsSearchResponse as EventsSearchResponse, types$6_EventsSearchResult as EventsSearchResult, HijriDate$1 as HijriDate, MonthRef$1 as MonthRef, PersonEventsData$1 as PersonEventsData, PersonEventsResponse$1 as PersonEventsResponse, types$6_PersonRef as PersonRef };
 }
 
 /**
@@ -2269,8 +2280,10 @@ declare class EventRequest {
 }
 
 declare class EventsRequest {
+    readonly category: string | null;
     readonly options: PaginationOptions;
-    constructor(options?: PaginationOptions);
+    /** @param category Optional `?category=` filter, e.g. `"birth"`. */
+    constructor(options?: PaginationOptions, category?: string | null);
     path(): string;
     toQuery(): QueryParams;
 }
