@@ -54,6 +54,8 @@ describe("pray requests", () => {
 
   it("builds slug item paths with encoding", () => {
     expect(new PrayRequests.SalaatRequest("salat-al-tasbih").path()).toBe("/salaats/salat-al-tasbih");
+    expect(new PrayRequests.ObservanceRequest("laylat-al-raghaib").path()).toBe("/observances/laylat-al-raghaib");
+    expect(new PrayRequests.ObservancesRequest().path()).toBe("/observances");
     expect(new PrayRequests.SalawaatRequest("salawat-al-anbiya").path()).toBe("/salawaats/salawat-al-anbiya");
     expect(new PrayRequests.AdhkaarRequest("subhanallahi-milal-mizan").path()).toBe(
       "/adhkaars/subhanallahi-milal-mizan"

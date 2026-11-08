@@ -6,6 +6,8 @@ import type {
   DaysResponse,
   MonthResponse,
   MonthsResponse,
+  ObservanceResponse,
+  ObservancesResponse,
   PraySearchResponse,
   RecitationResponse,
   RecitationsResponse,
@@ -22,6 +24,8 @@ import type {
   DuaRequest,
   DuasRequest,
   MonthsRequest,
+  ObservanceRequest,
+  ObservancesRequest,
   SalaatRequest,
   SalaatsRequest,
   SalawaatRequest,
@@ -75,6 +79,16 @@ export class PrayClient {
   /** `GET /days` — all day records (summaries) in calendar order. */
   days(request: DaysRequest): Promise<DaysResponse> {
     return this.http.getJson(request.path(), request.toQuery());
+  }
+
+  /** `GET /observances` — days fixed by a weekday rule (the first Friday of Rajab), in calendar order. */
+  observances(request: ObservancesRequest): Promise<ObservancesResponse> {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+
+  /** `GET /observances/{slug}` — the full observance, its recitations expanded. */
+  observance(request: ObservanceRequest): Promise<ObservanceResponse> {
+    return this.http.getJson(request.path());
   }
 
   /** `GET /salaats` — prayer summaries. */

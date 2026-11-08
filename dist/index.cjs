@@ -1634,6 +1634,14 @@ var _PrayClient = class _PrayClient {
   days(request) {
     return this.http.getJson(request.path(), request.toQuery());
   }
+  /** `GET /observances` — days fixed by a weekday rule (the first Friday of Rajab), in calendar order. */
+  observances(request) {
+    return this.http.getJson(request.path(), request.toQuery());
+  }
+  /** `GET /observances/{slug}` — the full observance, its recitations expanded. */
+  observance(request) {
+    return this.http.getJson(request.path());
+  }
   /** `GET /salaats` — prayer summaries. */
   salaats(request) {
     return this.http.getJson(request.path(), request.toQuery());
@@ -3275,6 +3283,8 @@ __export(requests_exports8, {
   DuaRequest: () => DuaRequest,
   DuasRequest: () => DuasRequest,
   MonthsRequest: () => MonthsRequest,
+  ObservanceRequest: () => ObservanceRequest,
+  ObservancesRequest: () => ObservancesRequest,
   PaginationOptions: () => PaginationOptions2,
   SalaatRequest: () => SalaatRequest,
   SalaatsRequest: () => SalaatsRequest,
@@ -3390,6 +3400,29 @@ var DuasRequest = class {
 var MonthsRequest = class {
   path() {
     return "/months";
+  }
+};
+
+// src/pray/requests/ObservanceRequest.ts
+var ObservanceRequest = class {
+  constructor(slug) {
+    this.slug = slug;
+  }
+  path() {
+    return `/observances/${encodeURIComponent(this.slug)}`;
+  }
+};
+
+// src/pray/requests/ObservancesRequest.ts
+var ObservancesRequest = class {
+  constructor(options = new PaginationOptions2()) {
+    this.options = options;
+  }
+  path() {
+    return "/observances";
+  }
+  toQuery() {
+    return this.options.toQuery();
   }
 };
 

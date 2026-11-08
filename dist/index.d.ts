@@ -2855,6 +2855,8 @@ interface MonthDetail {
     url: string;
     description?: ProseMap;
     days: MonthDayRef[];
+    /** Days fixed by a weekday rule that fall in this month. */
+    observances?: MonthObservance[];
     salaats: MonthSalaat[];
     salawaats: MonthRecitation[];
     adhkaars: MonthRecitation[];
@@ -3030,13 +3032,58 @@ interface RecitationMonth extends MonthRef {
     url: string;
 }
 /** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
+/**
+ * Where an observance falls: the first or last given weekday of its month.
+ * Resolve it against the Hijri calendar you use, so its method and any day
+ * shift apply.
+ */
+interface ObservanceRule {
+    position: "first" | "last";
+    weekday: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
+}
+/** `night`: kept the evening before the day the rule finds. `day`: kept on that day. */
+type Observed = "night" | "day";
+/** An observance as embedded in a month detail. */
+interface MonthObservance {
+    slug: string;
+    observed: Observed;
+    rule: ObservanceRule;
+    name: LocalizedText;
+    url: string;
+}
+/** An observance summary as returned by `/observances`. */
+interface ObservanceSummary extends MonthObservance {
+    id: string;
+    month: {
+        number: number;
+        name: LocalizedText;
+    };
+}
+/** A full observance (`/observances/{slug}`); recitations expand like a day's. */
+interface ObservanceDetail extends Omit<ObservanceSummary, "month"> {
+    month: MonthSummary;
+    timing?: LocalizedText;
+    description?: ProseMap;
+    what_to_do?: ProseMap;
+    what_to_recite?: ProseMap;
+    salaats: DaySalaat[];
+    salawaats: DayRecitation[];
+    adhkaars: DayRecitation[];
+    duas: DayRecitation[];
+}
 interface PraySearchResult {
+    /** month, day, observance, salaat, salawaat, adhkaar or dua. */
     type: string;
     matched_in: string[];
     id: string;
     slug: string;
     name: LocalizedText;
     highlights?: Highlights;
+    /** Days and observances. */
+    month?: {
+        number: number;
+        name: LocalizedText;
+    };
     url: string;
 }
 type MonthsResponse = Envelope<MonthSummary[]>;
@@ -3044,6 +3091,8 @@ type MonthResponse = Envelope<MonthDetail>;
 type CalendarTodayResponse = Envelope<CalendarToday>;
 type DayResponse = Envelope<DayDetail>;
 type DaysResponse = ListEnvelope<DaySummary>;
+type ObservancesResponse = ListEnvelope<ObservanceSummary>;
+type ObservanceResponse = Envelope<ObservanceDetail>;
 type SalaatsResponse = ListEnvelope<SalaatSummary>;
 type SalaatResponse = Envelope<SalaatDetail>;
 type RecitationsResponse = ListEnvelope<RecitationSummary>;
@@ -3064,12 +3113,19 @@ type types$3_Highlights = Highlights;
 type types$3_HijriDate = HijriDate;
 type types$3_MonthDayRef = MonthDayRef;
 type types$3_MonthDetail = MonthDetail;
+type types$3_MonthObservance = MonthObservance;
 type types$3_MonthRecitation = MonthRecitation;
 type types$3_MonthRef = MonthRef;
 type types$3_MonthResponse = MonthResponse;
 type types$3_MonthSalaat = MonthSalaat;
 type types$3_MonthSummary = MonthSummary;
 type types$3_MonthsResponse = MonthsResponse;
+type types$3_ObservanceDetail = ObservanceDetail;
+type types$3_ObservanceResponse = ObservanceResponse;
+type types$3_ObservanceRule = ObservanceRule;
+type types$3_ObservanceSummary = ObservanceSummary;
+type types$3_ObservancesResponse = ObservancesResponse;
+type types$3_Observed = Observed;
 type types$3_PraySearchResponse = PraySearchResponse;
 type types$3_PraySearchResult = PraySearchResult;
 type types$3_PrayerTime = PrayerTime;
@@ -3088,7 +3144,7 @@ type types$3_SalaatSummary = SalaatSummary;
 type types$3_SalaatsResponse = SalaatsResponse;
 type types$3_UpcomingDay = UpcomingDay;
 declare namespace types$3 {
-  export type { types$3_CalendarDate as CalendarDate, types$3_CalendarToday as CalendarToday, types$3_CalendarTodayResponse as CalendarTodayResponse, types$3_DayDetail as DayDetail, types$3_DayEvent as DayEvent, types$3_DayRecitation as DayRecitation, types$3_DayResponse as DayResponse, types$3_DaySalaat as DaySalaat, types$3_DaySummary as DaySummary, types$3_DaysResponse as DaysResponse, types$3_Highlights as Highlights, types$3_HijriDate as HijriDate, types$3_MonthDayRef as MonthDayRef, types$3_MonthDetail as MonthDetail, types$3_MonthRecitation as MonthRecitation, types$3_MonthRef as MonthRef, types$3_MonthResponse as MonthResponse, types$3_MonthSalaat as MonthSalaat, types$3_MonthSummary as MonthSummary, types$3_MonthsResponse as MonthsResponse, types$3_PraySearchResponse as PraySearchResponse, types$3_PraySearchResult as PraySearchResult, types$3_PrayerTime as PrayerTime, types$3_RecitationDayRef as RecitationDayRef, types$3_RecitationDetail as RecitationDetail, types$3_RecitationMonth as RecitationMonth, types$3_RecitationResponse as RecitationResponse, types$3_RecitationSummary as RecitationSummary, types$3_RecitationsResponse as RecitationsResponse, types$3_SalaatDay as SalaatDay, types$3_SalaatDayRef as SalaatDayRef, types$3_SalaatDetail as SalaatDetail, types$3_SalaatMonth as SalaatMonth, types$3_SalaatResponse as SalaatResponse, types$3_SalaatSummary as SalaatSummary, types$3_SalaatsResponse as SalaatsResponse, types$3_UpcomingDay as UpcomingDay };
+  export type { types$3_CalendarDate as CalendarDate, types$3_CalendarToday as CalendarToday, types$3_CalendarTodayResponse as CalendarTodayResponse, types$3_DayDetail as DayDetail, types$3_DayEvent as DayEvent, types$3_DayRecitation as DayRecitation, types$3_DayResponse as DayResponse, types$3_DaySalaat as DaySalaat, types$3_DaySummary as DaySummary, types$3_DaysResponse as DaysResponse, types$3_Highlights as Highlights, types$3_HijriDate as HijriDate, types$3_MonthDayRef as MonthDayRef, types$3_MonthDetail as MonthDetail, types$3_MonthObservance as MonthObservance, types$3_MonthRecitation as MonthRecitation, types$3_MonthRef as MonthRef, types$3_MonthResponse as MonthResponse, types$3_MonthSalaat as MonthSalaat, types$3_MonthSummary as MonthSummary, types$3_MonthsResponse as MonthsResponse, types$3_ObservanceDetail as ObservanceDetail, types$3_ObservanceResponse as ObservanceResponse, types$3_ObservanceRule as ObservanceRule, types$3_ObservanceSummary as ObservanceSummary, types$3_ObservancesResponse as ObservancesResponse, types$3_Observed as Observed, types$3_PraySearchResponse as PraySearchResponse, types$3_PraySearchResult as PraySearchResult, types$3_PrayerTime as PrayerTime, types$3_RecitationDayRef as RecitationDayRef, types$3_RecitationDetail as RecitationDetail, types$3_RecitationMonth as RecitationMonth, types$3_RecitationResponse as RecitationResponse, types$3_RecitationSummary as RecitationSummary, types$3_RecitationsResponse as RecitationsResponse, types$3_SalaatDay as SalaatDay, types$3_SalaatDayRef as SalaatDayRef, types$3_SalaatDetail as SalaatDetail, types$3_SalaatMonth as SalaatMonth, types$3_SalaatResponse as SalaatResponse, types$3_SalaatSummary as SalaatSummary, types$3_SalaatsResponse as SalaatsResponse, types$3_UpcomingDay as UpcomingDay };
 }
 
 declare class AdhkaarRequest {
@@ -3154,6 +3210,19 @@ declare class MonthsRequest {
     path(): string;
 }
 
+declare class ObservanceRequest {
+    readonly slug: string;
+    constructor(slug: string);
+    path(): string;
+}
+
+declare class ObservancesRequest {
+    readonly options: PaginationOptions;
+    constructor(options?: PaginationOptions);
+    path(): string;
+    toQuery(): QueryParams;
+}
+
 declare class SalaatRequest {
     readonly slug: string;
     constructor(slug: string);
@@ -3212,6 +3281,10 @@ type index$3_DuasRequest = DuasRequest;
 declare const index$3_DuasRequest: typeof DuasRequest;
 type index$3_MonthsRequest = MonthsRequest;
 declare const index$3_MonthsRequest: typeof MonthsRequest;
+type index$3_ObservanceRequest = ObservanceRequest;
+declare const index$3_ObservanceRequest: typeof ObservanceRequest;
+type index$3_ObservancesRequest = ObservancesRequest;
+declare const index$3_ObservancesRequest: typeof ObservancesRequest;
 type index$3_PaginationOptions = PaginationOptions;
 declare const index$3_PaginationOptions: typeof PaginationOptions;
 type index$3_SalaatRequest = SalaatRequest;
@@ -3223,7 +3296,7 @@ declare const index$3_SalawaatRequest: typeof SalawaatRequest;
 type index$3_SalawaatsRequest = SalawaatsRequest;
 declare const index$3_SalawaatsRequest: typeof SalawaatsRequest;
 declare namespace index$3 {
-  export { index$3_AdhkaarRequest as AdhkaarRequest, index$3_AdhkaarsRequest as AdhkaarsRequest, index$3_CalendarDayRequest as CalendarDayRequest, index$3_CalendarMonthRequest as CalendarMonthRequest, index$3_CalendarTodayRequest as CalendarTodayRequest, index$3_DaysRequest as DaysRequest, index$3_DuaRequest as DuaRequest, index$3_DuasRequest as DuasRequest, index$3_MonthsRequest as MonthsRequest, index$3_PaginationOptions as PaginationOptions, index$3_SalaatRequest as SalaatRequest, index$3_SalaatsRequest as SalaatsRequest, index$3_SalawaatRequest as SalawaatRequest, index$3_SalawaatsRequest as SalawaatsRequest, SearchRequest$2 as SearchRequest };
+  export { index$3_AdhkaarRequest as AdhkaarRequest, index$3_AdhkaarsRequest as AdhkaarsRequest, index$3_CalendarDayRequest as CalendarDayRequest, index$3_CalendarMonthRequest as CalendarMonthRequest, index$3_CalendarTodayRequest as CalendarTodayRequest, index$3_DaysRequest as DaysRequest, index$3_DuaRequest as DuaRequest, index$3_DuasRequest as DuasRequest, index$3_MonthsRequest as MonthsRequest, index$3_ObservanceRequest as ObservanceRequest, index$3_ObservancesRequest as ObservancesRequest, index$3_PaginationOptions as PaginationOptions, index$3_SalaatRequest as SalaatRequest, index$3_SalaatsRequest as SalaatsRequest, index$3_SalawaatRequest as SalawaatRequest, index$3_SalawaatsRequest as SalawaatsRequest, SearchRequest$2 as SearchRequest };
 }
 
 declare class PrayClient {
@@ -3243,6 +3316,10 @@ declare class PrayClient {
     calendarDay(request: CalendarDayRequest): Promise<DayResponse>;
     /** `GET /days` — all day records (summaries) in calendar order. */
     days(request: DaysRequest): Promise<DaysResponse>;
+    /** `GET /observances` — days fixed by a weekday rule (the first Friday of Rajab), in calendar order. */
+    observances(request: ObservancesRequest): Promise<ObservancesResponse>;
+    /** `GET /observances/{slug}` — the full observance, its recitations expanded. */
+    observance(request: ObservanceRequest): Promise<ObservanceResponse>;
     /** `GET /salaats` — prayer summaries. */
     salaats(request: SalaatsRequest): Promise<SalaatsResponse>;
     /** `GET /salaats/{slug}` — the full prayer record. */

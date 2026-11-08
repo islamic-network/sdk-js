@@ -47,6 +47,8 @@ export interface MonthDetail {
   url: string;
   description?: ProseMap;
   days: MonthDayRef[];
+  /** Days fixed by a weekday rule that fall in this month. */
+  observances?: MonthObservance[];
   salaats: MonthSalaat[];
   salawaats: MonthRecitation[];
   adhkaars: MonthRecitation[];
@@ -242,13 +244,57 @@ export interface RecitationMonth extends MonthRef {
 }
 
 /** A `/search?q=` hit; `matched_in` lists the language-keyed paths that matched. */
+/**
+ * Where an observance falls: the first or last given weekday of its month.
+ * Resolve it against the Hijri calendar you use, so its method and any day
+ * shift apply.
+ */
+export interface ObservanceRule {
+  position: "first" | "last";
+  weekday: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
+}
+
+/** `night`: kept the evening before the day the rule finds. `day`: kept on that day. */
+export type Observed = "night" | "day";
+
+/** An observance as embedded in a month detail. */
+export interface MonthObservance {
+  slug: string;
+  observed: Observed;
+  rule: ObservanceRule;
+  name: LocalizedText;
+  url: string;
+}
+
+/** An observance summary as returned by `/observances`. */
+export interface ObservanceSummary extends MonthObservance {
+  id: string;
+  month: { number: number; name: LocalizedText };
+}
+
+/** A full observance (`/observances/{slug}`); recitations expand like a day's. */
+export interface ObservanceDetail extends Omit<ObservanceSummary, "month"> {
+  month: MonthSummary;
+  timing?: LocalizedText;
+  description?: ProseMap;
+  what_to_do?: ProseMap;
+  what_to_recite?: ProseMap;
+  salaats: DaySalaat[];
+  salawaats: DayRecitation[];
+  adhkaars: DayRecitation[];
+  duas: DayRecitation[];
+}
+
 export interface PraySearchResult {
+  /** month, day, observance, salaat, salawaat, adhkaar or dua. */
   type: string;
   matched_in: string[];
   id: string;
   slug: string;
   name: LocalizedText;
   highlights?: Highlights;
+  /** Days and observances. */
+  month?: { number: number; name: LocalizedText };
   url: string;
 }
 
@@ -257,6 +303,8 @@ export type MonthResponse = Envelope<MonthDetail>;
 export type CalendarTodayResponse = Envelope<CalendarToday>;
 export type DayResponse = Envelope<DayDetail>;
 export type DaysResponse = ListEnvelope<DaySummary>;
+export type ObservancesResponse = ListEnvelope<ObservanceSummary>;
+export type ObservanceResponse = Envelope<ObservanceDetail>;
 export type SalaatsResponse = ListEnvelope<SalaatSummary>;
 export type SalaatResponse = Envelope<SalaatDetail>;
 export type RecitationsResponse = ListEnvelope<RecitationSummary>;

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+- **Pray observances**: `PrayClient.observances()` and `observance()` with
+  `PrayRequests.ObservancesRequest` / `ObservanceRequest`, and the types
+  `ObservanceRule`, `Observed`, `MonthObservance`, `ObservanceSummary` and
+  `ObservanceDetail`. Observances are blessed days fixed by a weekday rule
+  (the first Friday of Rajab); resolve `rule` against your own Hijri calendar.
+- `MonthDetail.observances`, and `PraySearchResult.month` (days and
+  observances). Search results can now have type `observance`.
+
 ## 0.11.0
 
 Breaking: the retired 7x geocoding parameter is replaced.
