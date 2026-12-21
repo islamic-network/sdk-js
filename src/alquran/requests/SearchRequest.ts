@@ -8,7 +8,7 @@ export class SearchRequest {
   }
 
   path(): string {
-    return `/search/${this.query}/all`;
+    return `/search/${encodeURIComponent(this.query)}/all`;
   }
 
   toHeaders(): Record<string, string> {
