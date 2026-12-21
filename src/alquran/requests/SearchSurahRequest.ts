@@ -8,7 +8,7 @@ export class SearchSurahRequest {
   }
 
   path(): string {
-    return `/search/${this.query}/${this.surahNumber}`;
+    return `/search/${encodeURIComponent(this.query)}/${this.surahNumber}`;
   }
 
   toHeaders(): Record<string, string> {

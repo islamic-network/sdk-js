@@ -13,7 +13,7 @@ export class SearchSurahLanguageRequest {
   }
 
   path(): string {
-    return `/search/${this.query}/${this.surahNumber}/${this.language}`;
+    return `/search/${encodeURIComponent(this.query)}/${this.surahNumber}/${encodeURIComponent(this.language)}`;
   }
 
   toHeaders(): Record<string, string> {
